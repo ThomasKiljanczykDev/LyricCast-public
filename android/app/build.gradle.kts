@@ -148,7 +148,9 @@ android {
         }
     }
     namespace = "dev.thomas_kiljanczyk.lyriccast"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 }
 
 baselineProfile {
@@ -172,7 +174,9 @@ dependencies {
     implementation(projects.core.cast)
     implementation(projects.core.playback)
     implementation(projects.core.sync)
-    implementation(projects.core.tutorial)
+    implementation(libs.onboard.tour)
+    implementation(libs.onboard.intro)
+    implementation(libs.androidx.compose.material.iconsExtended)
 
     implementation(projects.feature.category.impl)
     implementation(projects.feature.main.impl)

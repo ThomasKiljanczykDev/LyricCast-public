@@ -50,15 +50,15 @@ import androidx.window.core.layout.WindowSizeClass
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.CategoryItem
 import dev.thomas_kiljanczyk.lyriccast.core.model.enums.NameValidationState
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourAnchor
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.tourAnchor
 import dev.thomas_kiljanczyk.lyriccast.core.ui.components.CategoryDropdown
 import dev.thomas_kiljanczyk.lyriccast.core.ui.components.LyricCastTextField
 import dev.thomas_kiljanczyk.lyriccast.core.ui.preview.PreviewData
+import dev.thomas_kiljanczyk.lyriccast.core.ui.tutorial.TourAnchor
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.currentWindowSizeClass
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.isHeightCompact
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.isWidthExpanded
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.R
+import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
 import java.util.UUID
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList

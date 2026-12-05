@@ -1,66 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Titles -->
-    <string name="title_settings">Ustawienia</string>
-    <string name="title_setlist_editor">Edytor list</string>
-    <string name="title_controls">Sterowanie</string>
-
     <!-- Hints -->
-    <string name="hint_song_category">Kategoria</string>
     <string name="hint_session_name">Nazwa sesji</string>
 
-    <!-- Option/Action Menu -->
-
-    <!-- Main Activity -->
-    <string name="main_activity_import_incorrect_file_format">Niewłaściwy format pliku</string>
-    <string name="main_activity_export_saving_json">Zapisywanie do tymczasowego katalogu …</string>
-    <string name="main_activity_export_saving_zip">Zapisywanie paczki zip …</string>
-    <string name="main_activity_export_deleting_temp">Usuwanie tymczasowego katalogu …</string>
-    <string name="export_saving_json">Zapisywanie danych JSON…</string>
-    <string name="export_creating_zip">Tworzenie pliku ZIP…</string>
-    <string name="export_cleaning_temp">Usuwanie plików tymczasowych…</string>
-
-    <!-- Song/Setlist Controls -->
-    <string name="controls_previous">Poprzedni</string>
-    <string name="controls_next">Następny</string>
-
-    <!-- Category Manager -->
-    <string name="category_manager_name_already_used">Nazwa kategorii jest już zajęta</string>
-    <string name="category_manager_enter_name">Proszę podać nazwę kategorii</string>
-    <string name="category_manager_save_failed">Nie udało się zapisać kategorii</string>
-    <string name="category_manager_delete_failed">Nie udało się usunąć kategorii</string>
-
-    <!-- Setlist Editor -->
-    <string name="setlist_editor_hint_selected">Zaznaczone</string>
-    <string name="setlist_editor_empty_warning">Puste listy są niedozwolone!</string>
-    <string name="setlist_editor_name_already_used">Nazwa listy już zajęta</string>
-    <string name="setlist_editor_enter_name">Proszę podać nazwę listy</string>
-    <string name="setlist_editor_save_failed">Nie udało się zapisać listy</string>
-    <string name="setlist_editor_must_have_songs">Lista musi zawierać co najmniej jedną piosenkę</string>
-    <string name="setlist_editor_delete_failed">Nie udało się usunąć list</string>
-
-    <!-- Category -->
-    <string name="category_all">WSZYSTKIE</string>
-    <string name="category_label">Kategoria</string>
+    <!-- Start Session Dialog -->
     <string name="dialog_fragment_start_session_title">Rozpoczynanie sesji</string>
     <string name="dialog_fragment_start_session_missing_permissions">" Odrzuciłeś uprawnienia wymagane dla funkcji sesji. Proszę włączyć je w ustawieniach."</string>
     <string name="dialog_fragment_start_session_start">Rozpocznij</string>
     <string name="dialog_fragment_start_session_session_start_failed">Rozpoczęcie sesji nie powiodło się</string>
     <string name="dialog_fragment_start_session_session_start_missing_permissions">Rozpoczęcie sesji nie powiodło się z powodu brakujących uprawnień</string>
     <string name="dialog_fragment_start_session_error_empty_name">Proszę podać nazwę sesji</string>
-    <string name="navigate_up">Wróć</string>
-    <string name="category_manager_name_too_long">Nazwa kategorii przekracza maksymalną długość %d znaków</string>
-    <string name="field_error">Błąd pola</string>
-
-    <!-- Delete Operations -->
-    <string name="delete_songs_failed">Usuwanie piosenki nie powiodło się</string>
-    <string name="delete_setlists_failed">Usuwanie listy nie powiodło się</string>
-
-    <!-- Missing translations -->
-    <string name="no_songs_in_setlist">Brak piosenek na liście. Dotknij + aby dodać piosenki.</string>
-    <string name="drag_handle">Uchwyt do przeciągania</string>
-    <string name="all_categories">Wszystkie kategorie</string>
-    <string name="category">Kategoria</string>
-    <string name="show_selected_only">Pokaż tylko zaznaczone</string>
 </resources>
 

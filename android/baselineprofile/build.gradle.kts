@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "dev.thomas_kiljanczyk.lyriccast.baselineprofile"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     kotlin {
         jvmToolchain(17)

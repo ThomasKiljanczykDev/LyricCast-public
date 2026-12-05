@@ -1,7 +1,6 @@
 package dev.thomas_kiljanczyk.lyriccast.tutorial
 
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -10,9 +9,10 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.SettingsRepository
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.CURRENT_ONBOARDING_VERSION
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.OnboardingOutcome
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.decideOnboarding
+import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.CURRENT_ONBOARDING_VERSION
+import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.OnboardingOutcome
+import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.decideOnboarding
+import dev.thomas_kiljanczyk.onboard.tour.TourState
 import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -28,8 +28,9 @@ enum class TutorialPhase {
 /**
  * Owns tutorial progress for the lifetime of the Activity.
  *
- * Progress is deliberately not persisted, so a process death restarts the tutorial rather than
- * restoring a navigation position.
+ * [tourState] lives here rather than in `rememberTourState`:
+ * it survives Activity recreation but not process death,
+ * so a process death restarts the tutorial rather than restoring a navigation position.
  */
 @HiltViewModel
 class TutorialViewModel @Inject constructor(
@@ -41,8 +42,8 @@ class TutorialViewModel @Inject constructor(
     var phase by mutableStateOf(TutorialPhase.LOADING)
         private set
 
-    var stepIndex by mutableIntStateOf(0)
-        private set
+    /** Steps are set from composition, where their navigation callbacks are built. */
+    val tourState = TourState()
 
     init {
         viewModelScope.launch {
@@ -55,10 +56,7 @@ class TutorialViewModel @Inject constructor(
                 }
 
                 phase = when (decideOnboarding(completedVersion, hasContent)) {
-                    OnboardingOutcome.RUN -> {
-                        stepIndex = 0
-                        TutorialPhase.CAROUSEL
-                    }
+                    OnboardingOutcome.RUN -> TutorialPhase.CAROUSEL
 
                     OnboardingOutcome.SKIP_AND_RECORD -> {
                         recordCompleted()
@@ -72,19 +70,11 @@ class TutorialViewModel @Inject constructor(
     }
 
     fun startTour() {
-        stepIndex = 0
+        tourState.start()
         phase = TutorialPhase.TOUR
     }
 
-    fun nextStep(stepCount: Int) {
-        if (stepIndex >= stepCount - 1) {
-            finish()
-        } else {
-            stepIndex++
-        }
-    }
-
-    /** Ends the tutorial for good. Also used for back during the tour. */
+    /** Ends the tutorial for good, whether the user completed or skipped it. */
     fun finish() {
         phase = TutorialPhase.NONE
         viewModelScope.launch { recordCompleted() }

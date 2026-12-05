@@ -10,10 +10,4 @@ object TestTags {
     const val ADD_EDIT_CATEGORY_DIALOG = "add_edit_category_dialog"
     const val MAIN_MENU_BUTTON = "main_menu_button"
     const val MAIN_MENU_MANAGE_CATEGORIES = "main_menu_manage_categories"
-
-    // Used by core/tutorial's onboarding carousel.
-    const val ONBOARDING_PAGER = "onboarding_pager"
-    const val ONBOARDING_SKIP_BUTTON = "onboarding_skip_button"
-    const val ONBOARDING_NEXT_BUTTON = "onboarding_next_button"
-    const val ONBOARDING_PREVIOUS_BUTTON = "onboarding_previous_button"
 }

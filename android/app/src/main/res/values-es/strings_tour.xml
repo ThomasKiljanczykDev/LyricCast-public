@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_main_tabs_title">Canciones y repertorios</string>
+    <string name="tour_main_tabs_body">Aquí está tu biblioteca. Canciones contiene todo lo que has añadido; Repertorios contiene las secuencias que creas con ellas.</string>
+    <string name="tour_main_fab_title">Añade algo nuevo</string>
+    <string name="tour_main_fab_body">Escribe una canción desde cero o crea un repertorio eligiendo canciones de tu biblioteca y ordenándolas.</string>
+    <string name="tour_main_overflow_title">El menú principal</string>
+    <string name="tour_main_overflow_body">Importar es la forma más rápida de llenar la app: lee archivos de OpenSong y copias de seguridad de LyricCast. Exportar guarda tu trabajo en un archivo. Los elementos eliminados también están aquí, así que deshacer un borrado accidental es fácil.</string>
+    <string name="tour_main_categories_title">Organiza con categorías</string>
+    <string name="tour_main_categories_body">Crea categorías con colores y asígnalas a las canciones para que una biblioteca grande siga siendo fácil de buscar.</string>
+    <string name="tour_main_settings_title">Ajustes</string>
+    <string name="tour_main_settings_body">Colores de la presentación, tamaño de letra, tema y valores por defecto de la sesión.</string>
+    <string name="tour_main_cast_title">Transmite a una pantalla</string>
+    <string name="tour_main_cast_body">El icono de transmisión aparece en la barra superior siempre que hay un dispositivo Google Cast en la misma red Wi-Fi. Tócalo para llevar la letra a la tele.</string>
+    <string name="tour_main_sessions_title">Presenta en varios dispositivos</string>
+    <string name="tour_main_sessions_body">Inicia una sesión aquí para que este dispositivo dirija: otros dispositivos cercanos con LyricCast pueden seguir lo que muestras, sin necesitar su propia copia de tus canciones. Para seguir a otra persona, usa la pestaña Sesión.</string>
+    <string name="tour_song_editor_title_title">Ponle nombre a la canción</string>
+    <string name="tour_song_editor_title_body">El título es lo que buscarás más adelante, así que hazlo reconocible. La letra va en el campo de abajo: cada bloque se convierte en una pantalla al presentar.</string>
+    <string name="tour_song_editor_structure_title">Ordena las secciones</string>
+    <string name="tour_song_editor_structure_body">Define el orden en que se muestran los versos y los estribillos, incluidas las repeticiones, sin duplicar el texto.</string>
+    <string name="tour_song_editor_save_title">Guardar</string>
+    <string name="tour_song_editor_save_body">Guardar añade la canción a tu biblioteca; salir sin guardar la descarta. Asignarle una categoría antes facilita encontrarla cuando la biblioteca crezca.</string>
+    <string name="tour_setlist_editor_name_title">Ponle nombre al repertorio</string>
+    <string name="tour_setlist_editor_name_body">Algo que reconozcas después: una fecha o el nombre del evento funcionan bien.</string>
+    <string name="tour_setlist_editor_picker_title">Elige y ordena las canciones</string>
+    <string name="tour_setlist_editor_picker_body">Elige canciones de tu biblioteca y arrástralas al orden que quieras. Esta lista está vacía hasta que añadas alguna canción.</string>
+    <string name="tour_settings_appearance_title">Cómo se ve la letra</string>
+    <string name="tour_settings_appearance_body">El color de fondo, el color de la letra y el tamaño máximo de fuente definen lo que aparece en la tele o en el dispositivo que sigue la sesión.</string>
+    <string name="tour_settings_blank_title">Empezar en negro</string>
+    <string name="tour_settings_blank_body">Con esta opción activada, la pantalla sigue vacía al abrir una canción, así que no aparece nada antes de que estés listo.</string>
+    <string name="tour_settings_donate_title">¿Te gusta LyricCast?</string>
+    <string name="tour_settings_donate_body">Si te resulta útil, puedes invitarme a un café para apoyar el desarrollo.</string>
+</resources>

@@ -35,6 +35,10 @@ Machine-facing summary for AI coding agents working in this repo.
   "per the user", "phase 2") — `style > ForbiddenComment` in the same config rejects these.
 - **detekt is the Kotlin style gate**, with ktlint inside it — no standalone ktlint or Spotless. There
   is no baseline file, on purpose: tune the config or fix the source, never freeze a finding.
+- **Tutorial:** the guided tour and the intro carousel come from the Onboard library
+  (`libs.onboard.*`). Change the engine in
+  [ThomasKiljanczykDev/Onboard](https://github.com/ThomasKiljanczykDev/Onboard); this repo keeps only
+  the steps, slides, text and anchor keys.
 
 ## Boundaries
 

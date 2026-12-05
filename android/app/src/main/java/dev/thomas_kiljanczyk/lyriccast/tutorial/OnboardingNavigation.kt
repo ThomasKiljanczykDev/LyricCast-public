@@ -2,9 +2,15 @@ package dev.thomas_kiljanczyk.lyriccast.tutorial
 
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.OnboardingCarousel
+import dev.thomas_kiljanczyk.onboard.intro.IntroCarousel
+import dev.thomas_kiljanczyk.onboard.intro.IntroPage
 import kotlinx.serialization.Serializable
 
 /**
@@ -25,6 +31,14 @@ fun NavGraphBuilder.onboardingScreen(
     composable<OnboardingRoute>(
         exitTransition = { fadeOut(tween(ONBOARDING_TRANSITION_MILLIS)) }
     ) {
-        OnboardingCarousel(onComplete = onComplete, onSkip = onSkip)
+        // Skip also ends the tour: the user skipped onboarding, not only the slides.
+        IntroCarousel(pageCount = introSlides.size, onComplete = onComplete, onSkip = onSkip) { page ->
+            val slide = introSlides[page]
+            IntroPage(
+                illustration = { Icon(slide.icon, contentDescription = null, modifier = Modifier.fillMaxSize()) },
+                title = { Text(stringResource(slide.titleRes)) },
+                body = { Text(stringResource(slide.bodyRes)) }
+            )
+        }
     }
 }

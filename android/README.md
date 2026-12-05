@@ -106,8 +106,13 @@ A session host cannot join another session.
 
 ## First-run onboarding
 
-New installs are greeted with a short onboarding carousel introducing the app before landing on the
-main screen.
+New installs are greeted with a short intro carousel, then a guided tour that spotlights the main
+screen, the song and setlist editors, and Settings. Settings → "Show tutorial again" replays both.
+
+The carousel and the tour come from [Onboard](https://github.com/ThomasKiljanczykDev/Onboard)
+(`dev.thomas-kiljanczyk:onboard-intro`, `dev.thomas-kiljanczyk:onboard-tour`). The app keeps only
+its slides, steps and text (`app/.../tutorial/`), the anchor keys (`core/ui/.../tutorial/TourAnchor.kt`)
+and the "show onboarding?" decision (`core/model/.../onboarding/OnboardingDecision.kt`).
 
 ## Settings
 
@@ -175,7 +180,7 @@ This project consists of:
 * `core/*` - foundation and cross-cutting modules with no feature-specific UI, e.g. `common`,
   `model`, `database` (Room), `data`, `domain`, `data-transfer` (LyricCast/OpenSong format
   converters), `designsystem`, `ui`, `datastore-proto`, `session`, `nearby`, `cast`, `playback`,
-  `sync` (import/deep-link plumbing), `tutorial` (onboarding), plus `testing`/`data-test` and the
+  `sync` (import/deep-link plumbing), plus `testing`/`data-test` and the
   `*-test` fixture modules used by the modules above
 * `feature/*/impl` - one module per user-facing feature area (`category`, `main`, `session`,
   `setlist`, `settings`, `song`), each owning its own screens, ViewModels, and navigation routes

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">Witaj w LyricCast</string>
+    <string name="onboarding_slide_welcome_body">LyricCast wyświetla teksty pieśni na dużym ekranie. Zbuduj bibliotekę, ułóż pieśni w zestawy i prezentuj je na telewizorze lub na innych urządzeniach — bez specjalnego sprzętu.</string>
+    <string name="onboarding_slide_library_title">Zbuduj bibliotekę pieśni</string>
+    <string name="onboarding_slide_library_body">Zaimportuj archiwum OpenSong albo kopię zapasową LyricCast, aby zacząć w kilka sekund, lub napisz pieśni samodzielnie. Kategorie pomagają zapanować nad dużą biblioteką.</string>
+    <string name="onboarding_slide_setlists_title">Planuj z zestawami</string>
+    <string name="onboarding_slide_setlists_body">Zestaw to uporządkowana lista pieśni na jedno nabożeństwo lub wydarzenie. Przygotuj go wcześniej, a potem prezentuj od początku do końca bez szukania kolejnej pieśni.</string>
+    <string name="onboarding_slide_cast_title">Przesyłaj na telewizor</string>
+    <string name="onboarding_slide_cast_body">Wysyłaj teksty na dowolne urządzenie Google Cast w tej samej sieci Wi-Fi. Ikona przesyłania pojawia się na górnym pasku, gdy odbiornik zostanie znaleziony.</string>
+    <string name="onboarding_slide_sessions_title">Prezentuj na wielu urządzeniach</string>
+    <string name="onboarding_slide_sessions_body">Nie masz urządzenia Cast? Rozpocznij sesję, a inne telefony lub tablety w pobliżu będą śledzić ją synchronicznie — jedno urządzenie prowadzi, reszta nadąża automatycznie.</string>
+    <string name="onboarding_slide_presenting_title">Prezentuj po swojemu</string>
+    <string name="onboarding_slide_presenting_body">Podczas nabożeństwa przechodź między zwrotkami, wygaszaj ekran między pieśniami i podążaj za tekstem. Kolory, rozmiar czcionki i wygaszanie na starcie znajdziesz w ustawieniach.</string>
+</resources>

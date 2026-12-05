@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">Benvenuto in LyricCast</string>
+    <string name="onboarding_slide_welcome_body">LyricCast porta i testi dei canti su un grande schermo. Crea una raccolta, organizza i canti in scalette e proiettali su un TV o su altri dispositivi — senza hardware dedicato.</string>
+    <string name="onboarding_slide_library_title">Crea la tua raccolta di canti</string>
+    <string name="onboarding_slide_library_body">Importa un archivio OpenSong o un backup LyricCast per iniziare in pochi secondi, oppure scrivi i canti da te. Le categorie tengono ordinata una raccolta ampia.</string>
+    <string name="onboarding_slide_setlists_title">Pianifica con le scalette</string>
+    <string name="onboarding_slide_setlists_body">Una scaletta è la sequenza ordinata dei canti per un culto o un evento. Preparala in anticipo e presentala dall\'inizio alla fine senza cercare il canto successivo.</string>
+    <string name="onboarding_slide_cast_title">Trasmetti su un TV</string>
+    <string name="onboarding_slide_cast_body">Invia i testi a qualsiasi dispositivo Google Cast sulla stessa rete Wi-Fi. L\'icona Cast compare nella barra superiore appena viene trovato un ricevitore.</string>
+    <string name="onboarding_slide_sessions_title">Presenta su più dispositivi</string>
+    <string name="onboarding_slide_sessions_body">Nessun dispositivo Cast? Avvia una sessione e lascia che altri telefoni o tablet vicini seguano in sincronia — un dispositivo guida, gli altri si allineano da soli.</string>
+    <string name="onboarding_slide_presenting_title">Presenta a modo tuo</string>
+    <string name="onboarding_slide_presenting_body">Durante il culto scorri le strofe, svuota lo schermo tra un canto e l\'altro e segui il testo. Colori, dimensione del carattere e schermo vuoto all\'avvio si trovano nelle Impostazioni.</string>
+</resources>

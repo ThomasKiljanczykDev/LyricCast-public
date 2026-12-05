@@ -39,13 +39,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import dev.thomas_kiljanczyk.lyriccast.core.cast.ui.CastButton
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.LocalTourExpansion
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourAnchor
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourExpandable
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.tourAnchor
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.tourSpotlight
 import dev.thomas_kiljanczyk.lyriccast.core.ui.testing.TestTags
+import dev.thomas_kiljanczyk.lyriccast.core.ui.tutorial.TourAnchor
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.R
+import dev.thomas_kiljanczyk.onboard.tour.LocalTourState
+import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
+import dev.thomas_kiljanczyk.onboard.tour.tourSpotlight
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,8 +56,9 @@ fun MainScreenTopBar(
     onStartSession: () -> Unit
 ) {
     var showMenu by remember { mutableStateOf(false) }
-    val menuForcedOpenByTour =
-        LocalTourExpansion.current.isForcedOpen(TourExpandable.MAIN_OVERFLOW_MENU)
+    val tourAnchors = LocalTourState.current?.currentStep?.anchors.orEmpty()
+    val menuForcedOpenByTour = tourAnchors.any { it in overflowMenuAnchors }
+    val tourSpotlightColor = MaterialTheme.colorScheme.secondaryContainer
 
     // The menu draws in its own window above the tour overlay,
     // so the overlay cannot swallow taps on its items.
@@ -123,7 +123,7 @@ fun MainScreenTopBar(
                         },
                         modifier = Modifier
                             .tourAnchor(TourAnchor.MAIN_MENU_SETTINGS)
-                            .tourSpotlight(TourAnchor.MAIN_MENU_SETTINGS)
+                            .tourSpotlight(TourAnchor.MAIN_MENU_SETTINGS, tourSpotlightColor)
                             .then(tourGuard),
                         leadingIcon = {
                             Icon(
@@ -142,7 +142,7 @@ fun MainScreenTopBar(
                         modifier = Modifier
                             .testTag(TestTags.MAIN_MENU_MANAGE_CATEGORIES)
                             .tourAnchor(TourAnchor.MAIN_MENU_CATEGORIES)
-                            .tourSpotlight(TourAnchor.MAIN_MENU_CATEGORIES)
+                            .tourSpotlight(TourAnchor.MAIN_MENU_CATEGORIES, tourSpotlightColor)
                             .then(tourGuard),
                         leadingIcon = {
                             Icon(
@@ -160,7 +160,7 @@ fun MainScreenTopBar(
                         },
                         modifier = Modifier
                             .tourAnchor(TourAnchor.MAIN_MENU_IMPORT)
-                            .tourSpotlight(TourAnchor.MAIN_MENU_IMPORT)
+                            .tourSpotlight(TourAnchor.MAIN_MENU_IMPORT, tourSpotlightColor)
                             .then(tourGuard),
                         leadingIcon = {
                             Icon(
@@ -178,7 +178,7 @@ fun MainScreenTopBar(
                         },
                         modifier = Modifier
                             .tourAnchor(TourAnchor.MAIN_MENU_EXPORT)
-                            .tourSpotlight(TourAnchor.MAIN_MENU_EXPORT)
+                            .tourSpotlight(TourAnchor.MAIN_MENU_EXPORT, tourSpotlightColor)
                             .then(tourGuard),
                         leadingIcon = {
                             Icon(
@@ -305,3 +305,13 @@ fun SetlistsActionModeTopBar(
         )
     )
 }
+
+/** The tour holds the menu open while a step points at it or inside it. */
+private val overflowMenuAnchors = setOf(
+    TourAnchor.MAIN_OVERFLOW,
+    TourAnchor.MAIN_MENU_IMPORT,
+    TourAnchor.MAIN_MENU_EXPORT,
+    TourAnchor.MAIN_MENU_CATEGORIES,
+    TourAnchor.MAIN_MENU_SOFT_DELETE,
+    TourAnchor.MAIN_MENU_SETTINGS
+)

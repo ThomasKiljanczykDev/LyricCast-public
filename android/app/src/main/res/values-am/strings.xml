@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_fragment_start_session_title">ክፍለ ጊዜ ጀምር</string>
+    <string name="hint_session_name">የክፍለ ጊዜ ስም</string>
+    <string name="dialog_fragment_start_session_start">ጀምር</string>
+    <string name="dialog_fragment_start_session_error_empty_name">እባክዎ ስሙን ያስገቡ</string>
+    <string name="dialog_fragment_start_session_missing_permissions">ለክፍለ ጊዜ ባህሪው የሚያስፈልጉትን ፈቃዶች ውድቅ አድርገዋል። እባክዎ በቅንብሮች ውስጥ ያንቁዋቸው።</string>
+    <string name="dialog_fragment_start_session_session_start_failed">ክፍለ ጊዜውን መጀመር አልተቻለም</string>
+    <string name="dialog_fragment_start_session_session_start_missing_permissions">በጎደለ ፈቃድ ምክንያት ክፍለ ጊዜውን መጀመር አልተቻለም</string>
+</resources>

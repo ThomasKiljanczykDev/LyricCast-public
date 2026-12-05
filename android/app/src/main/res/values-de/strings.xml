@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_fragment_start_session_title">Sitzung starten</string>
+    <string name="hint_session_name">Sitzungsname</string>
+    <string name="dialog_fragment_start_session_start">Starten</string>
+    <string name="dialog_fragment_start_session_error_empty_name">Gib einen Namen ein</string>
+    <string name="dialog_fragment_start_session_missing_permissions">Du hast die für Sitzungen nötigen Berechtigungen abgelehnt. Aktiviere sie in den Einstellungen.</string>
+    <string name="dialog_fragment_start_session_session_start_failed">Sitzung konnte nicht gestartet werden</string>
+    <string name="dialog_fragment_start_session_session_start_missing_permissions">Sitzung konnte wegen fehlender Berechtigung nicht gestartet werden</string>
+</resources>

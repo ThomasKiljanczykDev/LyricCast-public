@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">Karibu kwenye LyricCast</string>
+    <string name="onboarding_slide_welcome_body">LyricCast huweka maneno ya nyimbo kwenye skrini kubwa. Jenga maktaba, panga nyimbo katika orodha, na uzionyeshe kwenye TV au vifaa vingine — bila kuhitaji vifaa maalum.</string>
+    <string name="onboarding_slide_library_title">Jenga maktaba yako ya nyimbo</string>
+    <string name="onboarding_slide_library_body">Ingiza kumbukumbu ya OpenSong au nakala rudufu ya LyricCast ili kuanza kwa sekunde chache, au andika nyimbo mwenyewe. Kategoria husaidia maktaba kubwa kubaki rahisi kudhibiti.</string>
+    <string name="onboarding_slide_setlists_title">Panga kwa orodha za nyimbo</string>
+    <string name="onboarding_slide_setlists_body">Orodha ya nyimbo ni mfuatano uliopangwa wa nyimbo za ibada au tukio moja. Iandae mapema, kisha uiendeshe mwanzo hadi mwisho bila kutafuta wimbo unaofuata.</string>
+    <string name="onboarding_slide_cast_title">Tuma kwenye TV</string>
+    <string name="onboarding_slide_cast_body">Tuma maneno kwa kifaa chochote cha Google Cast kilicho kwenye mtandao ule ule wa Wi-Fi. Aikoni ya Cast huonekana kwenye upau wa juu kifaa cha kupokea kinapopatikana.</string>
+    <string name="onboarding_slide_sessions_title">Onyesha kwenye vifaa vingi</string>
+    <string name="onboarding_slide_sessions_body">Huna kifaa cha Cast? Anzisha kipindi na uache simu au tableti zilizo karibu zifuatilie kwa wakati mmoja — kifaa kimoja huongoza, vingine hufuata vyenyewe.</string>
+    <string name="onboarding_slide_presenting_title">Onyesha kwa njia yako</string>
+    <string name="onboarding_slide_presenting_body">Wakati wa ibada, pitia beti, acha skrini tupu kati ya nyimbo, na fuata maandishi. Rangi, ukubwa wa maandishi na skrini tupu wakati wa kuanza vyote vipo kwenye Mipangilio.</string>
+</resources>

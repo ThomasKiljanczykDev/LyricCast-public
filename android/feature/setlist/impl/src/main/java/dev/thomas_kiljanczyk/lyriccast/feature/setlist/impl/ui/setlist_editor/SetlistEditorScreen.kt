@@ -47,14 +47,14 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.window.core.layout.WindowSizeClass
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.enums.NameValidationState
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourAnchor
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.tourAnchor
 import dev.thomas_kiljanczyk.lyriccast.core.ui.components.LyricCastTextField
+import dev.thomas_kiljanczyk.lyriccast.core.ui.tutorial.TourAnchor
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.currentWindowSizeClass
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.isWidthExpanded
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.setlist_editor.songs.SetlistSongSelectionDialog
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.shared.preview.SetlistPreviewData
+import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
 import java.util.UUID
 import kotlinx.coroutines.launch
 

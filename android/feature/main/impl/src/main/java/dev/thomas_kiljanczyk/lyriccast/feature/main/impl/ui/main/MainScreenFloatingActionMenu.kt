@@ -22,11 +22,10 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.LocalTourExpansion
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourAnchor
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourExpandable
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.tourAnchor
+import dev.thomas_kiljanczyk.lyriccast.core.ui.tutorial.TourAnchor
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.R
+import dev.thomas_kiljanczyk.onboard.tour.LocalTourState
+import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -37,8 +36,8 @@ fun MainScreenFloatingActionMenu(
     onAddSetlist: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val effectiveExpanded =
-        expanded || LocalTourExpansion.current.isForcedOpen(TourExpandable.MAIN_FAB_MENU)
+    val tourAnchors = LocalTourState.current?.currentStep?.anchors.orEmpty()
+    val effectiveExpanded = expanded || tourAnchors.any { it in fabMenuAnchors }
 
     FloatingActionButtonMenu(
         // Anchored on the menu so the spotlight covers the toggle and its items.
@@ -88,3 +87,11 @@ fun MainScreenFloatingActionMenu(
         )
     }
 }
+
+/** The tour holds the menu open while a step points at it or inside it. */
+private val fabMenuAnchors = setOf(
+    TourAnchor.MAIN_FAB,
+    TourAnchor.MAIN_FAB_MENU,
+    TourAnchor.MAIN_FAB_ADD_SONG,
+    TourAnchor.MAIN_FAB_ADD_SETLIST
+)

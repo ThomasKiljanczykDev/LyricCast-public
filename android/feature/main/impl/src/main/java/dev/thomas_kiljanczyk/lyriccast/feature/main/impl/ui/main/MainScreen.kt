@@ -60,9 +60,8 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.NearbyPermissions
 import dev.thomas_kiljanczyk.lyriccast.core.sync.ImportInput
 import dev.thomas_kiljanczyk.lyriccast.core.sync.PendingImport
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourAnchor
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.tourAnchor
 import dev.thomas_kiljanczyk.lyriccast.core.ui.components.ProgressDialog
+import dev.thomas_kiljanczyk.lyriccast.core.ui.tutorial.TourAnchor
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.currentWindowSizeClass
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.isWidthExpanded
 import dev.thomas_kiljanczyk.lyriccast.datatransfer.enums.ImportFormat
@@ -74,6 +73,7 @@ import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.setlists.SetlistsScr
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.songs.SongsScreen
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.songs.SongsScreenState
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.songs.SongsScreenViewModel
+import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
 import java.util.UUID
 import kotlinx.coroutines.launch
 

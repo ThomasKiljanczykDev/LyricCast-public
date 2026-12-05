@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_fragment_start_session_title">Iniciar sesión</string>
+    <string name="hint_session_name">Nombre de la sesión</string>
+    <string name="dialog_fragment_start_session_start">Iniciar</string>
+    <string name="dialog_fragment_start_session_error_empty_name">Introduce el nombre</string>
+    <string name="dialog_fragment_start_session_missing_permissions">Has rechazado los permisos necesarios para la función de sesión. Actívalos en los ajustes.</string>
+    <string name="dialog_fragment_start_session_session_start_failed">No se pudo iniciar la sesión</string>
+    <string name="dialog_fragment_start_session_session_start_missing_permissions">No se pudo iniciar la sesión porque falta un permiso</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">Chào mừng đến với LyricCast</string>
+    <string name="onboarding_slide_welcome_body">LyricCast đưa lời bài hát lên màn hình lớn. Hãy xây dựng thư viện, sắp xếp bài hát thành danh sách và trình chiếu lên TV hoặc các thiết bị khác — không cần thiết bị chuyên dụng.</string>
+    <string name="onboarding_slide_library_title">Xây dựng thư viện bài hát</string>
+    <string name="onboarding_slide_library_body">Nhập kho OpenSong hoặc bản sao lưu LyricCast để bắt đầu trong vài giây, hoặc tự soạn bài hát. Thể loại giúp thư viện lớn vẫn dễ quản lý.</string>
+    <string name="onboarding_slide_setlists_title">Lên kế hoạch bằng danh sách bài</string>
+    <string name="onboarding_slide_setlists_body">Danh sách bài là chuỗi bài hát theo thứ tự cho một buổi thờ phượng hay sự kiện. Hãy chuẩn bị trước rồi trình chiếu từ đầu đến cuối mà không phải tìm bài kế tiếp.</string>
+    <string name="onboarding_slide_cast_title">Truyền lên TV</string>
+    <string name="onboarding_slide_cast_body">Gửi lời bài hát tới mọi thiết bị Google Cast trong cùng mạng Wi-Fi. Biểu tượng Cast xuất hiện trên thanh trên cùng khi tìm thấy thiết bị nhận.</string>
+    <string name="onboarding_slide_sessions_title">Trình chiếu trên nhiều thiết bị</string>
+    <string name="onboarding_slide_sessions_body">Không có thiết bị Cast? Hãy bắt đầu một phiên để điện thoại hoặc máy tính bảng ở gần theo dõi đồng bộ — một thiết bị dẫn, các thiết bị còn lại tự bám theo.</string>
+    <string name="onboarding_slide_presenting_title">Trình chiếu theo cách của bạn</string>
+    <string name="onboarding_slide_presenting_body">Trong buổi thờ phượng, bạn có thể chuyển từng phiên khúc, làm trống màn hình giữa các bài và theo dõi nội dung. Màu sắc, cỡ chữ và tùy chọn màn hình trống khi mở đều nằm trong Cài đặt.</string>
+</resources>

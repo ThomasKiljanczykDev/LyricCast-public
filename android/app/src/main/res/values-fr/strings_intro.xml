@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">Bienvenue dans LyricCast</string>
+    <string name="onboarding_slide_welcome_body">LyricCast affiche les paroles de vos chants sur grand écran. Constituez une bibliothèque, organisez les chants en listes et projetez-les sur un téléviseur ou sur d\'autres appareils, sans matériel dédié.</string>
+    <string name="onboarding_slide_library_title">Constituez votre bibliothèque</string>
+    <string name="onboarding_slide_library_body">Importez une archive OpenSong ou une sauvegarde LyricCast pour démarrer en quelques secondes, ou saisissez vos chants vous-même. Les catégories gardent une grande bibliothèque maniable.</string>
+    <string name="onboarding_slide_setlists_title">Préparez vos listes</string>
+    <string name="onboarding_slide_setlists_body">Une liste est une suite ordonnée de chants pour un culte ou un événement. Préparez-la à l\'avance, puis déroulez-la du début à la fin sans chercher le chant suivant.</string>
+    <string name="onboarding_slide_cast_title">Diffusez sur un téléviseur</string>
+    <string name="onboarding_slide_cast_body">Envoyez les paroles vers n\'importe quel appareil Google Cast du même réseau Wi-Fi. L\'icône Cast apparaît dans la barre du haut dès qu\'un récepteur est détecté.</string>
+    <string name="onboarding_slide_sessions_title">Présentez sur plusieurs appareils</string>
+    <string name="onboarding_slide_sessions_body">Pas d\'appareil Cast ? Démarrez une session et laissez les autres téléphones ou tablettes à proximité suivre en synchronisation : un appareil mène, les autres suivent automatiquement.</string>
+    <string name="onboarding_slide_presenting_title">Présentez à votre façon</string>
+    <string name="onboarding_slide_presenting_body">Pendant le culte, faites défiler les couplets, videz l\'écran entre les chants et suivez le texte. Couleurs, taille de police et écran vide au démarrage se règlent dans les paramètres.</string>
+</resources>

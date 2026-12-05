@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">欢迎使用 LyricCast</string>
+    <string name="onboarding_slide_welcome_body">LyricCast 把诗歌歌词投到大屏幕上。建立曲库，把诗歌编成歌单，再投放到电视或其他设备——无需专用硬件。</string>
+    <string name="onboarding_slide_library_title">建立你的诗歌曲库</string>
+    <string name="onboarding_slide_library_body">导入 OpenSong 归档或 LyricCast 备份，几秒即可上手，也可以自己录入。分类让庞大的曲库依然好管理。</string>
+    <string name="onboarding_slide_setlists_title">用歌单做计划</string>
+    <string name="onboarding_slide_setlists_body">歌单就是一次礼拜或活动中按顺序排好的诗歌。提前准备好，就能从头到尾顺畅进行，不必现找下一首。</string>
+    <string name="onboarding_slide_cast_title">投屏到电视</string>
+    <string name="onboarding_slide_cast_body">把歌词发送到同一 Wi-Fi 网络下的任意 Google Cast 设备。找到接收设备后，顶栏会出现投屏图标。</string>
+    <string name="onboarding_slide_sessions_title">多设备同步呈现</string>
+    <string name="onboarding_slide_sessions_body">没有投屏设备？开启一个会话，让附近的手机或平板同步跟随——一台设备主导，其余自动跟上。</string>
+    <string name="onboarding_slide_presenting_title">按你的方式呈现</string>
+    <string name="onboarding_slide_presenting_body">礼拜中可以逐段翻页、在两首诗歌之间黑屏，并逐页跟随。颜色、字号和启动时黑屏都在设置里。</string>
+</resources>
