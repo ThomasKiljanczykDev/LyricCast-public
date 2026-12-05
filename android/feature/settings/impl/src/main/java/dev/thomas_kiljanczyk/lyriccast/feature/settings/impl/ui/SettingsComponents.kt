@@ -24,8 +24,10 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -263,6 +265,11 @@ fun SettingsSlider(
     modifier: Modifier = Modifier
 ) {
     val interactionSource = remember { MutableInteractionSource() }
+    val sliderState = rememberSliderState(value = value, trackRange = valueRange)
+
+    LaunchedEffect(value) {
+        sliderState.value = value
+    }
 
     Column(
         modifier = modifier
@@ -280,9 +287,8 @@ fun SettingsSlider(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Slider(
-                value = value,
+                state = sliderState,
                 onValueChange = onValueChange,
-                valueRange = valueRange,
                 interactionSource = interactionSource,
                 modifier = Modifier.weight(1f),
                 thumb = {

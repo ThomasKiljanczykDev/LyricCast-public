@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_fragment_start_session_title">Avvia sessione</string>
+    <string name="hint_session_name">Nome della sessione</string>
+    <string name="dialog_fragment_start_session_start">Avvia</string>
+    <string name="dialog_fragment_start_session_error_empty_name">Inserisci il nome</string>
+    <string name="dialog_fragment_start_session_missing_permissions">Hai rifiutato le autorizzazioni necessarie per la funzione sessione. Attivale nelle impostazioni.</string>
+    <string name="dialog_fragment_start_session_session_start_failed">Impossibile avviare la sessione</string>
+    <string name="dialog_fragment_start_session_session_start_missing_permissions">Impossibile avviare la sessione per un\'autorizzazione mancante</string>
+</resources>

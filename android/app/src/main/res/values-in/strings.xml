@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_fragment_start_session_title">Mulai sesi</string>
+    <string name="hint_session_name">Nama sesi</string>
+    <string name="dialog_fragment_start_session_start">Mulai</string>
+    <string name="dialog_fragment_start_session_error_empty_name">Masukkan nama</string>
+    <string name="dialog_fragment_start_session_missing_permissions">Anda menolak izin yang diperlukan fitur sesi. Aktifkan izin tersebut di pengaturan.</string>
+    <string name="dialog_fragment_start_session_session_start_failed">Gagal memulai sesi</string>
+    <string name="dialog_fragment_start_session_session_start_missing_permissions">Gagal memulai sesi karena izin tidak ada</string>
+</resources>

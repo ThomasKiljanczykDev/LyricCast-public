@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">Willkommen bei LyricCast</string>
+    <string name="onboarding_slide_welcome_body">LyricCast bringt Liedtexte auf den großen Bildschirm. Lege eine Bibliothek an, ordne Lieder zu Setlists und zeige sie auf dem Fernseher oder auf anderen Geräten — ganz ohne eigene Technik.</string>
+    <string name="onboarding_slide_library_title">Baue deine Liedbibliothek auf</string>
+    <string name="onboarding_slide_library_body">Importiere ein OpenSong-Archiv oder ein LyricCast-Backup und leg in Sekunden los — oder schreibe die Lieder selbst. Kategorien halten auch eine große Bibliothek übersichtlich.</string>
+    <string name="onboarding_slide_setlists_title">Plane mit Setlists</string>
+    <string name="onboarding_slide_setlists_body">Eine Setlist ist eine geordnete Abfolge von Liedern für einen Gottesdienst oder eine Veranstaltung. Bereite sie vorher vor und spiele sie von vorne bis hinten durch, ohne das nächste Lied zu suchen.</string>
+    <string name="onboarding_slide_cast_title">Auf den Fernseher übertragen</string>
+    <string name="onboarding_slide_cast_body">Sende Liedtexte an jedes Google-Cast-Gerät im selben WLAN. Das Cast-Symbol erscheint in der oberen Leiste, sobald ein Empfänger gefunden wurde.</string>
+    <string name="onboarding_slide_sessions_title">Auf mehreren Geräten präsentieren</string>
+    <string name="onboarding_slide_sessions_body">Kein Cast-Gerät zur Hand? Starte eine Sitzung, und andere Handys oder Tablets in der Nähe folgen synchron — ein Gerät führt, der Rest zieht automatisch mit.</string>
+    <string name="onboarding_slide_presenting_title">Präsentiere, wie es dir passt</string>
+    <string name="onboarding_slide_presenting_body">Blättere während des Gottesdienstes durch die Strophen, schalte den Bildschirm zwischen den Liedern leer und folge dem Text. Farben, Schriftgröße und der leere Start-Bildschirm stehen in den Einstellungen.</string>
+</resources>

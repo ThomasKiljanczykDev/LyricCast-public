@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">Welcome to LyricCast</string>
+    <string name="onboarding_slide_welcome_body">LyricCast puts song lyrics on a big screen. Build a library, arrange songs into setlists, and present them to a TV or to other devices — no dedicated hardware needed.</string>
+    <string name="onboarding_slide_library_title">Build your song library</string>
+    <string name="onboarding_slide_library_body">Import an OpenSong archive or a LyricCast backup to get started in seconds, or write songs yourself. Categories keep a large library manageable.</string>
+    <string name="onboarding_slide_setlists_title">Plan with setlists</string>
+    <string name="onboarding_slide_setlists_body">A setlist is an ordered run of songs for one service or event. Prepare it ahead of time, then present it start to finish without hunting for the next song.</string>
+    <string name="onboarding_slide_cast_title">Cast to a TV</string>
+    <string name="onboarding_slide_cast_body">Send lyrics to any Google Cast device on the same Wi-Fi network. The Cast icon appears in the top bar once a receiver is found.</string>
+    <string name="onboarding_slide_sessions_title">Present across devices</string>
+    <string name="onboarding_slide_sessions_body">No Cast device? Start a session and let other phones or tablets nearby follow along in sync — one device leads, the rest keep up automatically.</string>
+    <string name="onboarding_slide_presenting_title">Present your way</string>
+    <string name="onboarding_slide_presenting_body">During a service, step through verses, blank the screen between songs, and follow along. Colours, font size and blank-on-start all live in Settings.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_fragment_start_session_title">Démarrer une session</string>
+    <string name="hint_session_name">Nom de la session</string>
+    <string name="dialog_fragment_start_session_start">Démarrer</string>
+    <string name="dialog_fragment_start_session_error_empty_name">Saisissez le nom</string>
+    <string name="dialog_fragment_start_session_missing_permissions">Vous avez refusé les autorisations nécessaires à la fonction de session. Activez-les dans les paramètres.</string>
+    <string name="dialog_fragment_start_session_session_start_failed">Impossible de démarrer la session</string>
+    <string name="dialog_fragment_start_session_session_start_missing_permissions">Impossible de démarrer la session : autorisation manquante</string>
+</resources>

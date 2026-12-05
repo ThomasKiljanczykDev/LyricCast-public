@@ -2,12 +2,12 @@ package dev.thomas_kiljanczyk.lyriccast.ui
 
 import android.content.Intent
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.ReportDrawnWhen
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -16,18 +16,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.SettingsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ThemeOption
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourHost
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.rememberTourAnchorRegistry
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.navigation.MainRoute
 import dev.thomas_kiljanczyk.lyriccast.navigation.LyricCastNavHost
 import dev.thomas_kiljanczyk.lyriccast.navigation.rememberLyricCastAppState
 import dev.thomas_kiljanczyk.lyriccast.tutorial.OnboardingRoute
 import dev.thomas_kiljanczyk.lyriccast.tutorial.TutorialPhase
 import dev.thomas_kiljanczyk.lyriccast.tutorial.TutorialViewModel
-import dev.thomas_kiljanczyk.lyriccast.tutorial.cardPositionFor
-import dev.thomas_kiljanczyk.lyriccast.tutorial.drawsSpotlightFor
-import dev.thomas_kiljanczyk.lyriccast.tutorial.expandableFor
 import dev.thomas_kiljanczyk.lyriccast.tutorial.rememberTourSteps
+import dev.thomas_kiljanczyk.onboard.tour.TourHost
 import kotlinx.coroutines.flow.SharedFlow
 
 @Composable
@@ -97,47 +93,16 @@ private fun TutorialAwareNavHost(
     }
 
     val steps = rememberTourSteps(appState)
-    val isTouring = tutorialViewModel.phase == TutorialPhase.TOUR
-    val currentStep = steps.getOrNull(tutorialViewModel.stepIndex).takeIf { isTouring }
-
-    // The tour ends on Settings,
-    // so finishing has to unwind the screens it navigated through.
-    val endTutorial: () -> Unit = {
-        tutorialViewModel.finish()
-        navController.popBackStack(MainRoute, inclusive = false)
-    }
-
-    val advanceTutorial: () -> Unit = {
-        if (tutorialViewModel.stepIndex >= steps.size - 1) {
-            endTutorial()
-        } else {
-            tutorialViewModel.nextStep(steps.size)
-        }
-    }
-
-    // On becoming current rather than while drawing,
-    // so the anchor gets a layout pass to publish its bounds before the overlay looks.
-    LaunchedEffect(currentStep) {
-        currentStep?.onEnter?.invoke()
-    }
-
-    BackHandler(enabled = isTouring, onBack = endTutorial)
-
-    val registry = rememberTourAnchorRegistry()
-    val forcedExpandable = expandableFor(currentStep?.anchor)
+    SideEffect { tutorialViewModel.tourState.steps = steps }
 
     TourHost(
-        registry = registry,
-        step = currentStep,
-        stepIndex = tutorialViewModel.stepIndex,
-        stepCount = steps.size,
-        onNext = advanceTutorial,
-        onSkip = endTutorial,
-        onAnchorMissing = { advanceTutorial() },
+        state = tutorialViewModel.tourState,
         modifier = modifier,
-        expansion = { it == forcedExpandable },
-        cardPosition = cardPositionFor(forcedExpandable),
-        drawSpotlight = drawsSpotlightFor(currentStep?.anchor)
+        // The tour ends on Settings, so finishing has to unwind the screens it navigated through.
+        onFinish = {
+            tutorialViewModel.finish()
+            navController.popBackStack(MainRoute, inclusive = false)
+        }
     ) {
         LyricCastNavHost(
             appState = appState,

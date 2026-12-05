@@ -12,10 +12,10 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.SettingsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
+import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.REPLAY_REQUESTED_VERSION
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ColorOption
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ControlButtonHeightOption
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ThemeOption
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.REPLAY_REQUESTED_VERSION
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.LanguageOption
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.LocaleManager
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.SettingsConstants

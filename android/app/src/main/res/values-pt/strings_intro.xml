@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">Bem-vindo ao LyricCast</string>
+    <string name="onboarding_slide_welcome_body">O LyricCast coloca a letra das músicas em uma tela grande. Monte uma biblioteca, organize as músicas em repertórios e apresente-as na TV ou em outros aparelhos — sem equipamento dedicado.</string>
+    <string name="onboarding_slide_library_title">Monte sua biblioteca de músicas</string>
+    <string name="onboarding_slide_library_body">Importe um arquivo OpenSong ou um backup do LyricCast para começar em segundos, ou escreva as músicas você mesmo. As categorias mantêm uma biblioteca grande sob controle.</string>
+    <string name="onboarding_slide_setlists_title">Planeje com repertórios</string>
+    <string name="onboarding_slide_setlists_body">Um repertório é uma sequência ordenada de músicas para um culto ou evento. Prepare-o com antecedência e apresente do início ao fim sem procurar a próxima música.</string>
+    <string name="onboarding_slide_cast_title">Transmita para a TV</string>
+    <string name="onboarding_slide_cast_body">Envie a letra para qualquer aparelho Google Cast na mesma rede Wi-Fi. O ícone de transmissão aparece na barra superior assim que um receptor é encontrado.</string>
+    <string name="onboarding_slide_sessions_title">Apresente em vários aparelhos</string>
+    <string name="onboarding_slide_sessions_body">Não tem um aparelho Cast? Inicie uma sessão e deixe outros celulares ou tablets por perto acompanharem em sincronia — um aparelho conduz e os demais seguem automaticamente.</string>
+    <string name="onboarding_slide_presenting_title">Apresente do seu jeito</string>
+    <string name="onboarding_slide_presenting_body">Durante o culto, avance pelos versos, escureça a tela entre as músicas e acompanhe o texto. Cores, tamanho da fonte e tela escura ao iniciar ficam nas configurações.</string>
+</resources>

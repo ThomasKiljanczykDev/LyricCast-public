@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">Selamat datang di LyricCast</string>
+    <string name="onboarding_slide_welcome_body">LyricCast menampilkan lirik lagu di layar besar. Bangun perpustakaan, susun lagu ke dalam daftar lagu, lalu tampilkan ke TV atau ke perangkat lain — tanpa perangkat keras khusus.</string>
+    <string name="onboarding_slide_library_title">Bangun perpustakaan lagu Anda</string>
+    <string name="onboarding_slide_library_body">Impor arsip OpenSong atau cadangan LyricCast untuk mulai dalam hitungan detik, atau tulis lagu sendiri. Kategori membuat perpustakaan besar tetap mudah dikelola.</string>
+    <string name="onboarding_slide_setlists_title">Rencanakan dengan daftar lagu</string>
+    <string name="onboarding_slide_setlists_body">Daftar lagu adalah rangkaian lagu yang terurut untuk satu ibadah atau acara. Siapkan lebih dulu, lalu tampilkan dari awal sampai akhir tanpa mencari lagu berikutnya.</string>
+    <string name="onboarding_slide_cast_title">Transmisikan ke TV</string>
+    <string name="onboarding_slide_cast_body">Kirim lirik ke perangkat Google Cast mana pun di jaringan Wi-Fi yang sama. Ikon Cast muncul di bilah atas begitu penerima ditemukan.</string>
+    <string name="onboarding_slide_sessions_title">Tampilkan di beberapa perangkat</string>
+    <string name="onboarding_slide_sessions_body">Tidak punya perangkat Cast? Mulai sesi dan biarkan ponsel atau tablet lain di sekitar mengikuti secara serempak — satu perangkat memimpin, sisanya menyesuaikan otomatis.</string>
+    <string name="onboarding_slide_presenting_title">Tampilkan sesuai gaya Anda</string>
+    <string name="onboarding_slide_presenting_body">Saat ibadah, telusuri bait demi bait, kosongkan layar di antara lagu, dan ikuti teksnya. Warna, ukuran huruf, dan layar kosong saat mulai ada di Pengaturan.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">ወደ LyricCast እንኳን በደህና መጡ</string>
+    <string name="onboarding_slide_welcome_body">LyricCast የመዝሙር ግጥሞችን ወደ ትልቅ ስክሪን ያወጣል። ቤተ መጻሕፍት ይገንቡ፣ መዝሙሮችን በዝርዝሮች ያደራጁ፣ ወደ ቴሌቪዥን ወይም ወደ ሌሎች መሣሪያዎች ያቅርቡ — ልዩ መሣሪያ አያስፈልግም።</string>
+    <string name="onboarding_slide_library_title">የመዝሙር ቤተ መጻሕፍትዎን ይገንቡ</string>
+    <string name="onboarding_slide_library_body">በሰከንዶች ውስጥ ለመጀመር የOpenSong መዝገብ ወይም የLyricCast ምትኬ ያስገቡ፣ ወይም መዝሙሮችን ራስዎ ይጻፉ። ምድቦች ትልቅ ቤተ መጻሕፍትን ለማስተዳደር ይረዳሉ።</string>
+    <string name="onboarding_slide_setlists_title">በመዝሙር ዝርዝሮች ያቅዱ</string>
+    <string name="onboarding_slide_setlists_body">የመዝሙር ዝርዝር ለአንድ አምልኮ ወይም ዝግጅት በቅደም ተከተል የተደረደሩ መዝሙሮች ናቸው። አስቀድመው ያዘጋጁት፣ ከዚያም ቀጣዩን መዝሙር ሳይፈልጉ ከመጀመሪያ እስከ መጨረሻ ያቅርቡ።</string>
+    <string name="onboarding_slide_cast_title">ወደ ቴሌቪዥን አሰራጭ</string>
+    <string name="onboarding_slide_cast_body">ግጥሞችን በተመሳሳይ የWi-Fi አውታረ መረብ ላይ ወዳለ ማንኛውም የGoogle Cast መሣሪያ ይላኩ። ተቀባይ ሲገኝ የCast አዶ በላይኛው መደርደሪያ ላይ ይታያል።</string>
+    <string name="onboarding_slide_sessions_title">በበርካታ መሣሪያዎች ላይ ያቅርቡ</string>
+    <string name="onboarding_slide_sessions_body">የCast መሣሪያ የለም? ክፍለ ጊዜ ይጀምሩ እና በአቅራቢያ ያሉ ሌሎች ስልኮች ወይም ታብሌቶች በተመሳሳይ ጊዜ እንዲከተሉ ያድርጉ — አንድ መሣሪያ ይመራል፣ የቀሩት በራሳቸው ይከተላሉ።</string>
+    <string name="onboarding_slide_presenting_title">በእርስዎ መንገድ ያቅርቡ</string>
+    <string name="onboarding_slide_presenting_body">በአምልኮ ወቅት ስንኞችን ያሳልፉ፣ በመዝሙሮች መካከል ስክሪኑን ባዶ ያድርጉ፣ ይከተሉ። ቀለሞች፣ የፊደል መጠን እና በመነሻ ላይ ባዶ ስክሪን ሁሉም በቅንብሮች ውስጥ ናቸው።</string>
+</resources>

@@ -7,7 +7,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.SettingsRep
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
 import dev.thomas_kiljanczyk.lyriccast.core.model.Setlist
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.CURRENT_ONBOARDING_VERSION
+import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.CURRENT_ONBOARDING_VERSION
 import javax.inject.Inject
 import javax.inject.Singleton
 

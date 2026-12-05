@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_fragment_start_session_title">Simulan ang sesyon</string>
+    <string name="hint_session_name">Pangalan ng sesyon</string>
+    <string name="dialog_fragment_start_session_start">Simulan</string>
+    <string name="dialog_fragment_start_session_error_empty_name">Ilagay ang pangalan</string>
+    <string name="dialog_fragment_start_session_missing_permissions">Tinanggihan mo ang mga pahintulot na kailangan ng feature ng sesyon. I-enable ang mga ito sa mga setting.</string>
+    <string name="dialog_fragment_start_session_session_start_failed">Hindi nasimulan ang sesyon</string>
+    <string name="dialog_fragment_start_session_session_start_missing_permissions">Hindi nasimulan ang sesyon dahil may kulang na pahintulot</string>
+</resources>

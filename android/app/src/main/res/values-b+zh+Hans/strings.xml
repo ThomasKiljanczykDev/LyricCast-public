@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_fragment_start_session_title">开始会话</string>
+    <string name="hint_session_name">会话名称</string>
+    <string name="dialog_fragment_start_session_start">开始</string>
+    <string name="dialog_fragment_start_session_error_empty_name">请输入名称</string>
+    <string name="dialog_fragment_start_session_missing_permissions">你拒绝了会话功能所需的权限。请在设置中开启。</string>
+    <string name="dialog_fragment_start_session_session_start_failed">无法开始会话</string>
+    <string name="dialog_fragment_start_session_session_start_missing_permissions">缺少权限，无法开始会话</string>
+</resources>

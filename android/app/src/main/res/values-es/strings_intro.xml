@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">Te damos la bienvenida a LyricCast</string>
+    <string name="onboarding_slide_welcome_body">LyricCast muestra la letra de las canciones en una pantalla grande. Crea una biblioteca, organiza las canciones en repertorios y preséntalas en la tele o en otros dispositivos, sin equipos dedicados.</string>
+    <string name="onboarding_slide_library_title">Crea tu biblioteca de canciones</string>
+    <string name="onboarding_slide_library_body">Importa un archivo de OpenSong o una copia de seguridad de LyricCast para empezar en segundos, o escribe las canciones tú mismo. Las categorías mantienen manejable una biblioteca grande.</string>
+    <string name="onboarding_slide_setlists_title">Planifica con repertorios</string>
+    <string name="onboarding_slide_setlists_body">Un repertorio es una secuencia ordenada de canciones para un culto o un evento. Prepáralo con antelación y preséntalo de principio a fin sin buscar la siguiente canción.</string>
+    <string name="onboarding_slide_cast_title">Transmite a la tele</string>
+    <string name="onboarding_slide_cast_body">Envía la letra a cualquier dispositivo Google Cast de la misma red Wi-Fi. El icono de transmisión aparece en la barra superior en cuanto se encuentra un receptor.</string>
+    <string name="onboarding_slide_sessions_title">Presenta en varios dispositivos</string>
+    <string name="onboarding_slide_sessions_body">¿No tienes un dispositivo Cast? Inicia una sesión y deja que otros móviles o tablets cercanos sigan la presentación sincronizados: un dispositivo dirige y el resto va al mismo ritmo.</string>
+    <string name="onboarding_slide_presenting_title">Presenta a tu manera</string>
+    <string name="onboarding_slide_presenting_body">Durante el culto, avanza por los versos, deja la pantalla en negro entre canciones y sigue el texto. Los colores, el tamaño de letra y la pantalla en negro al empezar están en los ajustes.</string>
+</resources>

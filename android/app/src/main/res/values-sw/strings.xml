@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_fragment_start_session_title">Anzisha kipindi</string>
+    <string name="hint_session_name">Jina la kipindi</string>
+    <string name="dialog_fragment_start_session_start">Anzisha</string>
+    <string name="dialog_fragment_start_session_error_empty_name">Tafadhali weka jina</string>
+    <string name="dialog_fragment_start_session_missing_permissions">Umekataa ruhusa zinazohitajika kwa kipengele cha kipindi. Tafadhali ziwashe kwenye mipangilio.</string>
+    <string name="dialog_fragment_start_session_session_start_failed">Imeshindwa kuanzisha kipindi</string>
+    <string name="dialog_fragment_start_session_session_start_missing_permissions">Imeshindwa kuanzisha kipindi kwa sababu ya ruhusa inayokosekana</string>
+</resources>

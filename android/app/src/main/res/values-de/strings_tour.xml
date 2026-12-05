@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_main_tabs_title">Lieder und Setlists</string>
+    <string name="tour_main_tabs_body">Hier liegt deine Bibliothek. Unter Lieder steht alles, was du hinzugefügt hast; unter Setlists die Abläufe, die du daraus baust.</string>
+    <string name="tour_main_fab_title">Etwas Neues hinzufügen</string>
+    <string name="tour_main_fab_body">Schreibe ein Lied von Grund auf, oder baue eine Setlist, indem du Lieder aus deiner Bibliothek auswählst und in eine Reihenfolge bringst.</string>
+    <string name="tour_main_overflow_title">Das Hauptmenü</string>
+    <string name="tour_main_overflow_body">Import ist der schnellste Weg, die App zu füllen — er liest OpenSong-Archive und LyricCast-Backups. Export sichert deine Arbeit in eine Datei. Auch gelöschte Elemente liegen hier, ein Versehen lässt sich also leicht rückgängig machen.</string>
+    <string name="tour_main_categories_title">Mit Kategorien ordnen</string>
+    <string name="tour_main_categories_body">Lege farbige Kategorien an und weise sie Liedern zu, damit eine große Bibliothek durchsuchbar bleibt.</string>
+    <string name="tour_main_settings_title">Einstellungen</string>
+    <string name="tour_main_settings_body">Präsentationsfarben, Schriftgröße, Design und Sitzungsvorgaben.</string>
+    <string name="tour_main_cast_title">Auf einen Bildschirm übertragen</string>
+    <string name="tour_main_cast_body">Das Cast-Symbol erscheint in der oberen Leiste, sobald ein Google-Cast-Gerät im selben WLAN ist. Tippe darauf, um den Liedtext auf den Fernseher zu bringen.</string>
+    <string name="tour_main_sessions_title">Auf mehreren Geräten präsentieren</string>
+    <string name="tour_main_sessions_body">Starte hier eine Sitzung, damit dieses Gerät führt — andere Geräte in der Nähe mit LyricCast folgen dem, was du zeigst, ganz ohne eigene Kopie deiner Lieder. Um stattdessen jemandem zu folgen, nutze den Tab Sitzung.</string>
+    <string name="tour_song_editor_title_title">Benenne das Lied</string>
+    <string name="tour_song_editor_title_body">Nach dem Titel suchst du später, also mach ihn wiedererkennbar. Der Liedtext kommt in das Feld darunter — jeder Block wird beim Präsentieren zu einem Bildschirm.</string>
+    <string name="tour_song_editor_structure_title">Ordne die Abschnitte</string>
+    <string name="tour_song_editor_structure_body">Lege fest, in welcher Reihenfolge Strophen und Refrains erscheinen, Wiederholungen eingeschlossen — ohne den Text zu duplizieren.</string>
+    <string name="tour_song_editor_save_title">Speichern</string>
+    <string name="tour_song_editor_save_body">Speichern fügt das Lied deiner Bibliothek hinzu; ohne Speichern zu verlassen verwirft es. Eine Kategorie vorher zuzuweisen macht es leichter auffindbar, wenn die Bibliothek wächst.</string>
+    <string name="tour_setlist_editor_name_title">Benenne die Setlist</string>
+    <string name="tour_setlist_editor_name_body">Etwas, das du später wiedererkennst — ein Datum oder ein Veranstaltungsname eignen sich gut.</string>
+    <string name="tour_setlist_editor_picker_title">Lieder auswählen und ordnen</string>
+    <string name="tour_setlist_editor_picker_body">Wähle Lieder aus deiner Bibliothek und zieh sie in die gewünschte Reihenfolge. Diese Liste bleibt leer, bis du Lieder hinzugefügt hast.</string>
+    <string name="tour_settings_appearance_title">Wie der Liedtext aussieht</string>
+    <string name="tour_settings_appearance_body">Hintergrundfarbe, Schriftfarbe und maximale Schriftgröße bestimmen, was auf dem Fernseher oder dem folgenden Gerät erscheint.</string>
+    <string name="tour_settings_blank_title">Leer starten</string>
+    <string name="tour_settings_blank_body">Ist das aktiv, bleibt der Bildschirm beim Öffnen eines Liedes leer — es erscheint nichts, bevor du bereit bist.</string>
+    <string name="tour_settings_donate_title">Gefällt dir LyricCast?</string>
+    <string name="tour_settings_donate_body">Wenn sie dir nützt, spendier mir gern einen Kaffee, um die Entwicklung zu unterstützen.</string>
+</resources>

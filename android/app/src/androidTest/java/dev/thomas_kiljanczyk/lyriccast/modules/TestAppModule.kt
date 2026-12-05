@@ -20,7 +20,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.cast.SlidePresentationBus
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.playback.PlaybackController
 import dev.thomas_kiljanczyk.lyriccast.core.session.SessionMessageCodec
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.CURRENT_ONBOARDING_VERSION
+import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.CURRENT_ONBOARDING_VERSION
 import dev.thomas_kiljanczyk.lyriccast.datastore.proto.AppSettings
 import dev.thomas_kiljanczyk.lyriccast.di.AppModule
 import dev.thomas_kiljanczyk.lyriccast.shared.misc.PlaybackControllerImpl

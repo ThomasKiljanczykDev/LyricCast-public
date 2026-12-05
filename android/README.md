@@ -3,6 +3,7 @@
 [<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="70" title="Coming soon!" alt="Get it on Google Play. Coming soon!">](https://play.google.com/store/apps/details?id=dev.thomas_kiljanczyk.lyriccast)
 
 [![CI android](https://github.com/ThomasKiljanczykDev/LyricCast-public/actions/workflows/ci-android.yml/badge.svg)](https://github.com/ThomasKiljanczykDev/LyricCast-public/actions/workflows/ci-android.yml)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/thomas.kiljanczyk.dev)
 
 # LyricCast Android Client
 
@@ -106,8 +107,13 @@ A session host cannot join another session.
 
 ## First-run onboarding
 
-New installs are greeted with a short onboarding carousel introducing the app before landing on the
-main screen.
+New installs are greeted with a short intro carousel, then a guided tour that spotlights the main
+screen, the song and setlist editors, and Settings. Settings → "Show tutorial again" replays both.
+
+The carousel and the tour come from [Onboard](https://github.com/ThomasKiljanczykDev/Onboard)
+(`dev.thomas-kiljanczyk:onboard-intro`, `dev.thomas-kiljanczyk:onboard-tour`). The app keeps only
+its slides, steps and text (`app/.../tutorial/`), the anchor keys (`core/ui/.../tutorial/TourAnchor.kt`)
+and the "show onboarding?" decision (`core/model/.../onboarding/OnboardingDecision.kt`).
 
 ## Settings
 
@@ -175,7 +181,7 @@ This project consists of:
 * `core/*` - foundation and cross-cutting modules with no feature-specific UI, e.g. `common`,
   `model`, `database` (Room), `data`, `domain`, `data-transfer` (LyricCast/OpenSong format
   converters), `designsystem`, `ui`, `datastore-proto`, `session`, `nearby`, `cast`, `playback`,
-  `sync` (import/deep-link plumbing), `tutorial` (onboarding), plus `testing`/`data-test` and the
+  `sync` (import/deep-link plumbing), plus `testing`/`data-test` and the
   `*-test` fixture modules used by the modules above
 * `feature/*/impl` - one module per user-facing feature area (`category`, `main`, `session`,
   `setlist`, `settings`, `song`), each owning its own screens, ViewModels, and navigation routes
@@ -297,3 +303,7 @@ The app supports Material 3 theming with two color schemes:
 
 Both themes support dark mode with proper contrast ratios and accessibility considerations. The
 Compose theming system ensures consistent styling across all screens and components.
+
+# Support
+
+If *LyricCast* helps you, you can [buy me a coffee](https://buymeacoffee.com/thomas.kiljanczyk.dev).

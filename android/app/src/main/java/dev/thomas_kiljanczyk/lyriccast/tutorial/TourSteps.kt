@@ -1,28 +1,26 @@
 package dev.thomas_kiljanczyk.lyriccast.tutorial
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.R
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourAnchor
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourCardPosition
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourExpandable
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.TourStep
+import androidx.compose.ui.res.stringResource
+import dev.thomas_kiljanczyk.lyriccast.R
+import dev.thomas_kiljanczyk.lyriccast.core.ui.tutorial.TourAnchor
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.navigation.MainRoute
 import dev.thomas_kiljanczyk.lyriccast.navigation.LyricCastAppState
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
+import dev.thomas_kiljanczyk.onboard.tour.TourCardPosition
+import dev.thomas_kiljanczyk.onboard.tour.TourStep
 
 /**
- * The guided tour:
- * Main → song editor → setlist editor → Settings.
+ * The guided tour: Main → song editor → setlist editor → Settings. Lives in `:app` because it
+ * is the only layer that sees every feature; every step targets chrome that exists on a fresh
+ * install, so none of it depends on the user already having songs.
  *
- * Lives in `:app` because it is the only layer that sees every feature.
- *
- * Every step targets chrome that exists on a fresh install,
- * so nothing here depends on the user already having songs.
+ * Overflow menu items sit in a popup above the overlay, so their steps set `anchorInPopup`.
+ * Steps inside a menu pin the card to the edge the menu grows away from.
  */
 @Composable
-fun rememberTourSteps(appState: LyricCastAppState): ImmutableList<TourStep> =
+fun rememberTourSteps(appState: LyricCastAppState): List<TourStep> =
     remember(appState) {
         // Return to Main first, so the tour never stacks two editors.
         // Nothing has been typed, so nothing is lost.
@@ -30,175 +28,122 @@ fun rememberTourSteps(appState: LyricCastAppState): ImmutableList<TourStep> =
             appState.navController.popBackStack(MainRoute, inclusive = false)
         }
 
-        persistentListOf(
+        listOf(
             TourStep(
-                id = "main_tabs",
-                titleRes = R.string.tour_main_tabs_title,
-                bodyRes = R.string.tour_main_tabs_body,
+                key = "main_tabs",
                 anchor = TourAnchor.MAIN_TABS,
-                onEnter = toMain
+                onEnter = toMain,
+                title = { Text(stringResource(R.string.tour_main_tabs_title)) },
+                body = { Text(stringResource(R.string.tour_main_tabs_body)) }
             ),
             TourStep(
-                id = "main_fab",
-                titleRes = R.string.tour_main_fab_title,
-                bodyRes = R.string.tour_main_fab_body,
-                anchor = TourAnchor.MAIN_FAB_MENU
+                key = "main_fab",
+                anchor = TourAnchor.MAIN_FAB_MENU,
+                cardPosition = TourCardPosition.Top,
+                title = { Text(stringResource(R.string.tour_main_fab_title)) },
+                body = { Text(stringResource(R.string.tour_main_fab_body)) }
             ),
             TourStep(
-                id = "main_overflow",
-                titleRes = R.string.tour_main_overflow_title,
-                bodyRes = R.string.tour_main_overflow_body,
-                anchor = TourAnchor.MAIN_OVERFLOW
+                key = "main_overflow",
+                anchor = TourAnchor.MAIN_OVERFLOW,
+                cardPosition = TourCardPosition.Bottom,
+                title = { Text(stringResource(R.string.tour_main_overflow_title)) },
+                body = { Text(stringResource(R.string.tour_main_overflow_body)) }
             ),
             TourStep(
-                id = "main_categories",
-                titleRes = R.string.tour_main_categories_title,
-                bodyRes = R.string.tour_main_categories_body,
-                anchor = TourAnchor.MAIN_MENU_CATEGORIES
+                key = "main_categories",
+                anchor = TourAnchor.MAIN_MENU_CATEGORIES,
+                anchorInPopup = true,
+                cardPosition = TourCardPosition.Bottom,
+                title = { Text(stringResource(R.string.tour_main_categories_title)) },
+                body = { Text(stringResource(R.string.tour_main_categories_body)) }
             ),
             TourStep(
-                id = "main_settings",
-                titleRes = R.string.tour_main_settings_title,
-                bodyRes = R.string.tour_main_settings_body,
-                anchor = TourAnchor.MAIN_MENU_SETTINGS
+                key = "main_settings",
+                anchor = TourAnchor.MAIN_MENU_SETTINGS,
+                anchorInPopup = true,
+                cardPosition = TourCardPosition.Bottom,
+                title = { Text(stringResource(R.string.tour_main_settings_title)) },
+                body = { Text(stringResource(R.string.tour_main_settings_body)) }
             ),
             TourStep(
-                id = "main_cast",
-                titleRes = R.string.tour_main_cast_title,
-                bodyRes = R.string.tour_main_cast_body,
+                key = "main_cast",
                 anchor = TourAnchor.MAIN_CAST_BUTTON,
                 // The Cast button hides until a receiver is discovered,
                 // common indoors on first run,
                 // and casting is too central to silently drop.
-                keepWhenAnchorMissing = true
+                keepWhenAnchorMissing = true,
+                title = { Text(stringResource(R.string.tour_main_cast_title)) },
+                body = { Text(stringResource(R.string.tour_main_cast_body)) }
             ),
             TourStep(
-                id = "main_sessions",
-                titleRes = R.string.tour_main_sessions_title,
-                bodyRes = R.string.tour_main_sessions_body,
-                anchor = TourAnchor.MAIN_SESSION_BUTTON
+                key = "main_sessions",
+                anchor = TourAnchor.MAIN_SESSION_BUTTON,
+                title = { Text(stringResource(R.string.tour_main_sessions_title)) },
+                body = { Text(stringResource(R.string.tour_main_sessions_body)) }
             ),
 
             TourStep(
-                id = "song_editor_title",
-                titleRes = R.string.tour_song_editor_title_title,
-                bodyRes = R.string.tour_song_editor_title_body,
+                key = "song_editor_title",
                 anchor = TourAnchor.SONG_EDITOR_TITLE,
-                onEnter = { appState.navigateToSongEditor(null) }
+                onEnter = { appState.navigateToSongEditor(null) },
+                title = { Text(stringResource(R.string.tour_song_editor_title_title)) },
+                body = { Text(stringResource(R.string.tour_song_editor_title_body)) }
             ),
             TourStep(
-                id = "song_editor_structure",
-                titleRes = R.string.tour_song_editor_structure_title,
-                bodyRes = R.string.tour_song_editor_structure_body,
-                anchor = TourAnchor.SONG_EDITOR_STRUCTURE
+                key = "song_editor_structure",
+                anchor = TourAnchor.SONG_EDITOR_STRUCTURE,
+                title = { Text(stringResource(R.string.tour_song_editor_structure_title)) },
+                body = { Text(stringResource(R.string.tour_song_editor_structure_body)) }
             ),
             TourStep(
-                id = "song_editor_save",
-                titleRes = R.string.tour_song_editor_save_title,
-                bodyRes = R.string.tour_song_editor_save_body,
-                anchor = TourAnchor.SONG_EDITOR_SAVE
+                key = "song_editor_save",
+                anchor = TourAnchor.SONG_EDITOR_SAVE,
+                title = { Text(stringResource(R.string.tour_song_editor_save_title)) },
+                body = { Text(stringResource(R.string.tour_song_editor_save_body)) }
             ),
 
             TourStep(
-                id = "setlist_editor_name",
-                titleRes = R.string.tour_setlist_editor_name_title,
-                bodyRes = R.string.tour_setlist_editor_name_body,
+                key = "setlist_editor_name",
                 anchor = TourAnchor.SETLIST_EDITOR_NAME,
                 onEnter = {
                     toMain()
                     appState.navigateToSetlistEditor(null, null)
-                }
+                },
+                title = { Text(stringResource(R.string.tour_setlist_editor_name_title)) },
+                body = { Text(stringResource(R.string.tour_setlist_editor_name_body)) }
             ),
             TourStep(
-                id = "setlist_editor_picker",
-                titleRes = R.string.tour_setlist_editor_picker_title,
-                bodyRes = R.string.tour_setlist_editor_picker_body,
+                key = "setlist_editor_picker",
                 anchor = TourAnchor.SETLIST_EDITOR_SONG_PICKER,
                 // Empty on a fresh install,
                 // but the explanation of ordering still matters.
-                keepWhenAnchorMissing = true
+                keepWhenAnchorMissing = true,
+                title = { Text(stringResource(R.string.tour_setlist_editor_picker_title)) },
+                body = { Text(stringResource(R.string.tour_setlist_editor_picker_body)) }
             ),
 
             TourStep(
-                id = "settings_appearance",
-                titleRes = R.string.tour_settings_appearance_title,
-                bodyRes = R.string.tour_settings_appearance_body,
+                key = "settings_appearance",
                 anchor = TourAnchor.SETTINGS_APPEARANCE,
                 onEnter = {
                     toMain()
                     appState.navigateToSettings()
-                }
+                },
+                title = { Text(stringResource(R.string.tour_settings_appearance_title)) },
+                body = { Text(stringResource(R.string.tour_settings_appearance_body)) }
             ),
             TourStep(
-                id = "settings_blank",
-                titleRes = R.string.tour_settings_blank_title,
-                bodyRes = R.string.tour_settings_blank_body,
-                anchor = TourAnchor.SETTINGS_BLANK_ON_START
+                key = "settings_blank",
+                anchor = TourAnchor.SETTINGS_BLANK_ON_START,
+                title = { Text(stringResource(R.string.tour_settings_blank_title)) },
+                body = { Text(stringResource(R.string.tour_settings_blank_body)) }
             ),
             TourStep(
-                id = "settings_donate",
-                titleRes = R.string.tour_settings_donate_title,
-                bodyRes = R.string.tour_settings_donate_body,
-                anchor = TourAnchor.SETTINGS_DONATE
+                key = "settings_donate",
+                anchor = TourAnchor.SETTINGS_DONATE,
+                title = { Text(stringResource(R.string.tour_settings_donate_title)) },
+                body = { Text(stringResource(R.string.tour_settings_donate_body)) }
             )
         )
     }
-
-/**
- * Which collapsible container, if any, must be open for [anchor] to have bounds.
- *
- * Derived from the anchor rather than stored on the step,
- * so the two cannot drift.
- * The container's own trigger opens it too,
- * so that step shows the options it reveals rather than a closed control.
- */
-fun expandableFor(anchor: TourAnchor?): TourExpandable? = when (anchor) {
-    TourAnchor.MAIN_OVERFLOW,
-    TourAnchor.MAIN_MENU_IMPORT,
-    TourAnchor.MAIN_MENU_EXPORT,
-    TourAnchor.MAIN_MENU_CATEGORIES,
-    TourAnchor.MAIN_MENU_SOFT_DELETE,
-    TourAnchor.MAIN_MENU_SETTINGS -> TourExpandable.MAIN_OVERFLOW_MENU
-
-    TourAnchor.MAIN_FAB,
-    TourAnchor.MAIN_FAB_MENU,
-    TourAnchor.MAIN_FAB_ADD_SONG,
-    TourAnchor.MAIN_FAB_ADD_SETLIST -> TourExpandable.MAIN_FAB_MENU
-
-    else -> null
-}
-
-/**
- * Where to put the tooltip card for a step that forces [expandable] open.
- *
- * An open menu draws above the tour overlay,
- * so a card beside the control that opened it would be hidden.
- * Pin to the edge the menu grows away from.
- */
-fun cardPositionFor(expandable: TourExpandable?): TourCardPosition = when (expandable) {
-    // Drops down from the top app bar.
-    TourExpandable.MAIN_OVERFLOW_MENU -> TourCardPosition.BOTTOM
-
-    // Expands upwards from the floating action button.
-    TourExpandable.MAIN_FAB_MENU -> TourCardPosition.TOP
-
-    null -> TourCardPosition.AUTO
-}
-
-/**
- * Whether the scrim can cut a hole around [anchor].
- *
- * Overflow items sit in a popup drawn above the overlay,
- * so a cutout only puts a bright hole behind an already undimmed menu;
- * those items highlight themselves instead.
- * The FAB menu is inline content and cuts out like anything else.
- */
-fun drawsSpotlightFor(anchor: TourAnchor?): Boolean = when (anchor) {
-    TourAnchor.MAIN_MENU_IMPORT,
-    TourAnchor.MAIN_MENU_EXPORT,
-    TourAnchor.MAIN_MENU_CATEGORIES,
-    TourAnchor.MAIN_MENU_SOFT_DELETE,
-    TourAnchor.MAIN_MENU_SETTINGS -> false
-
-    else -> true
-}

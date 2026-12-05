@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_fragment_start_session_title">Bắt đầu phiên</string>
+    <string name="hint_session_name">Tên phiên</string>
+    <string name="dialog_fragment_start_session_start">Bắt đầu</string>
+    <string name="dialog_fragment_start_session_error_empty_name">Vui lòng nhập tên</string>
+    <string name="dialog_fragment_start_session_missing_permissions">Bạn đã từ chối các quyền cần thiết cho tính năng phiên. Vui lòng bật chúng trong cài đặt.</string>
+    <string name="dialog_fragment_start_session_session_start_failed">Không thể bắt đầu phiên</string>
+    <string name="dialog_fragment_start_session_session_start_missing_permissions">Không thể bắt đầu phiên do thiếu quyền</string>
+</resources>

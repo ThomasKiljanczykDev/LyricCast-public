@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_slide_welcome_title">Maligayang pagdating sa LyricCast</string>
+    <string name="onboarding_slide_welcome_body">Inilalagay ng LyricCast ang liriko ng awit sa malaking screen. Gumawa ng library, isaayos ang mga awit sa mga setlist, at ipakita ang mga ito sa TV o sa ibang device — walang kailangang espesyal na kagamitan.</string>
+    <string name="onboarding_slide_library_title">Buuin ang iyong library ng awit</string>
+    <string name="onboarding_slide_library_body">Mag-import ng OpenSong archive o LyricCast backup para makapagsimula agad, o isulat mismo ang mga awit. Nananatiling madaling hanapin ang malaking library dahil sa mga kategorya.</string>
+    <string name="onboarding_slide_setlists_title">Magplano gamit ang mga setlist</string>
+    <string name="onboarding_slide_setlists_body">Ang setlist ay isang nakaayos na serye ng mga awit para sa isang serbisyo o okasyon. Ihanda ito nang maaga, tapos ipakita mula simula hanggang huli nang hindi na naghahanap ng susunod na awit.</string>
+    <string name="onboarding_slide_cast_title">I-cast sa TV</string>
+    <string name="onboarding_slide_cast_body">Ipadala ang liriko sa kahit anong Google Cast device sa parehong Wi-Fi. Lalabas ang Cast icon sa itaas kapag may nakitang receiver.</string>
+    <string name="onboarding_slide_sessions_title">Magpakita sa maraming device</string>
+    <string name="onboarding_slide_sessions_body">Walang Cast device? Magsimula ng sesyon at hayaang sumabay ang ibang phone o tablet sa paligid — isang device ang nangunguna, awtomatikong sumusunod ang iba.</string>
+    <string name="onboarding_slide_presenting_title">Magpakita sa paraang gusto mo</string>
+    <string name="onboarding_slide_presenting_body">Sa serbisyo, sundan ang mga talata, gawing blangko ang screen sa pagitan ng mga awit, at sumunod. Ang kulay, laki ng font, at blangkong simula ay nasa Mga setting.</string>
+</resources>

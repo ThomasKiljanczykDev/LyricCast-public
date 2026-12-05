@@ -17,7 +17,9 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
             configureDetekt()
 
             extensions.configure<LibraryExtension> {
-                compileSdk = 37
+                compileSdk {
+                    version = release(37) { minorApiLevel = 1 }
+                }
 
                 defaultConfig {
                     minSdk = 29

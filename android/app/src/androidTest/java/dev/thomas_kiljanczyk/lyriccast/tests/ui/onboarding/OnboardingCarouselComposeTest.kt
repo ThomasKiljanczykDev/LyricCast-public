@@ -14,12 +14,13 @@ import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.R
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.REPLAY_REQUESTED_VERSION
-import dev.thomas_kiljanczyk.lyriccast.core.tutorial.onboardingSlides
+import dev.thomas_kiljanczyk.lyriccast.R
+import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.REPLAY_REQUESTED_VERSION
+import dev.thomas_kiljanczyk.lyriccast.tutorial.introSlides
 import dev.thomas_kiljanczyk.lyriccast.core.ui.testing.TestTags
 import dev.thomas_kiljanczyk.lyriccast.modules.TestAppModule
 import dev.thomas_kiljanczyk.lyriccast.ui.main.MainActivity
+import dev.thomas_kiljanczyk.onboard.intro.R as IntroR
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -66,7 +67,7 @@ class OnboardingCarouselComposeTest {
         composeTestRule.onNodeWithText(context.getString(R.string.onboarding_slide_welcome_title))
             .assertIsDisplayed()
 
-        composeTestRule.onNodeWithTag(TestTags.ONBOARDING_NEXT_BUTTON).performClick()
+        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_next)).performClick()
 
         composeTestRule.onNodeWithText(context.getString(R.string.onboarding_slide_library_title))
             .assertIsDisplayed()
@@ -74,7 +75,7 @@ class OnboardingCarouselComposeTest {
 
     @Test
     fun systemBackReturnsToThePreviousSlide() {
-        composeTestRule.onNodeWithTag(TestTags.ONBOARDING_NEXT_BUTTON).performClick()
+        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_next)).performClick()
         composeTestRule.onNodeWithText(context.getString(R.string.onboarding_slide_library_title))
             .assertIsDisplayed()
 
@@ -86,33 +87,33 @@ class OnboardingCarouselComposeTest {
 
     @Test
     fun backButtonIsDisabledOnTheFirstSlideOnly() {
-        composeTestRule.onNodeWithTag(TestTags.ONBOARDING_PREVIOUS_BUTTON).assertIsNotEnabled()
+        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_previous)).assertIsNotEnabled()
 
-        composeTestRule.onNodeWithTag(TestTags.ONBOARDING_NEXT_BUTTON).performClick()
-        composeTestRule.onNodeWithTag(TestTags.ONBOARDING_PREVIOUS_BUTTON).assertIsEnabled()
+        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_next)).performClick()
+        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_previous)).assertIsEnabled()
 
-        composeTestRule.onNodeWithTag(TestTags.ONBOARDING_PREVIOUS_BUTTON).performClick()
+        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_previous)).performClick()
 
         composeTestRule.onNodeWithText(context.getString(R.string.onboarding_slide_welcome_title))
             .assertIsDisplayed()
-        composeTestRule.onNodeWithTag(TestTags.ONBOARDING_PREVIOUS_BUTTON).assertIsNotEnabled()
+        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_previous)).assertIsNotEnabled()
     }
 
     @Test
     fun lastSlideOffersToStart() {
-        repeat(onboardingSlides.size - 1) {
-            composeTestRule.onNodeWithTag(TestTags.ONBOARDING_NEXT_BUTTON).performClick()
+        repeat(introSlides.size - 1) {
+            composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_next)).performClick()
         }
 
-        composeTestRule.onNodeWithText(context.getString(R.string.tutorial_get_started))
+        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_get_started))
             .assertIsDisplayed()
     }
 
     @Test
     fun skipLeavesTheCarousel() {
-        composeTestRule.onNodeWithTag(TestTags.ONBOARDING_SKIP_BUTTON).performClick()
+        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_skip)).performClick()
 
-        composeTestRule.onNodeWithTag(TestTags.ONBOARDING_PAGER).assertDoesNotExist()
+        composeTestRule.onNodeWithText(context.getString(R.string.onboarding_slide_welcome_title)).assertDoesNotExist()
         composeTestRule.onNodeWithTag(TestTags.MAIN_MENU_BUTTON).assertIsDisplayed()
     }
 }
