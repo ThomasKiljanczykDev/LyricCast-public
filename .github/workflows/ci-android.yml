@@ -2,13 +2,8 @@ name: CI android
 
 on:
   workflow_dispatch:
+  # No paths filter: `CI android passed` must report on every PR. The `changes` job filters instead.
   pull_request:
-    paths:
-      - 'android/**'
-      - '.github/workflows/ci-android.yml'
-      - '.github/actions/android-setup/**'
-      - '.github/actions/free-disk-space/**'
-      - '.editorconfig'
   # Run on pushes to main so the Gradle build/lint cache is populated on the default branch.
   # gradle/actions/setup-gradle only WRITES the cache on the default branch, so without this PRs
   # always start cold. The expensive emulator matrix is skipped on push (see instrumented-tests).
@@ -34,8 +29,31 @@ defaults:
     working-directory: android
 
 jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      # Push and dispatch runs are already path-filtered or deliberate, so they always build.
+      android: ${{ github.event_name != 'pull_request' || steps.filter.outputs.android == 'true' }}
+    steps:
+      - uses: dorny/paths-filter@v4
+        id: filter
+        if: ${{ github.event_name == 'pull_request' }}
+        with:
+          filters: |
+            android:
+              - 'android/**'
+              - '.github/workflows/ci-android.yml'
+              - '.github/actions/android-setup/**'
+              - '.github/actions/free-disk-space/**'
+              - '.editorconfig'
+
   lint:
     name: Lint
+    needs: changes
+    if: ${{ needs.changes.outputs.android == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -46,6 +64,8 @@ jobs:
   # Sibling of `lint`, not chained to it: detekt is a separate gate and the two are independent.
   detekt:
     name: Detekt
+    needs: changes
+    if: ${{ needs.changes.outputs.android == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -163,3 +183,18 @@ jobs:
           name: instrumented-test-reports-${{ matrix.label }}
           path: 'android/**/build/reports/androidTests/'
           if-no-files-found: ignore
+
+  # The required status check. Downstream jobs skip when lint/detekt skip; skipped counts as passed.
+  ci-passed:
+    name: CI android passed
+    needs: [changes, lint, detekt, assemble, unit-tests, instrumented-tests]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if any job failed or was cancelled
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        # No checkout here, so the workflow's default `android` directory does not exist.
+        working-directory: .
+        run: |
+          echo "::error::Job results: ${{ join(needs.*.result, ', ') }}"
+          exit 1
