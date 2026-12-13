@@ -28,6 +28,8 @@
     <string name="tour_settings_appearance_body">Kolor tła, kolor czcionki i maksymalny rozmiar czcionki decydują o tym, co pojawia się na telewizorze lub urządzeniu śledzącym.</string>
     <string name="tour_settings_blank_title">Zacznij od pustego ekranu</string>
     <string name="tour_settings_blank_body">Gdy ta opcja jest włączona, ekran pozostaje pusty po otwarciu pieśni, więc nic nie pojawia się, zanim będziesz gotowy.</string>
+    <string name="tour_settings_feedback_title">Powiedz nam, co poprawić</string>
+    <string name="tour_settings_feedback_body">Coś nie działa albo brakuje Ci funkcji? „Wyślij opinię” otwiera e-mail z dołączonymi już informacjami o aplikacji i urządzeniu.</string>
     <string name="tour_settings_donate_title">Podoba Ci się LyricCast?</string>
     <string name="tour_settings_donate_body">Jeśli aplikacja jest dla Ciebie przydatna, możesz postawić mi kawę, aby wesprzeć jej rozwój.</string>
 </resources>

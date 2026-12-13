@@ -25,6 +25,11 @@
     <string name="preference_color_pink">분홍</string>
     <string name="preference_show_tutorial_title">튜토리얼 다시 보기</string>
     <string name="preference_show_tutorial_summary">소개와 안내 투어를 다시 재생합니다</string>
+    <string name="preference_feedback_title">의견 보내기</string>
+    <string name="preference_feedback_summary">버그를 신고하거나 기능을 제안하세요</string>
+    <string name="feedback_email_subject">LyricCast 의견</string>
+    <string name="feedback_email_details_heading">앱 정보(삭제해도 됩니다)</string>
+    <string name="feedback_email_copied">이메일 주소 복사됨: %1$s</string>
     <string name="preference_donate_title">커피 한 잔 사주기</string>
     <string name="preference_donate_summary">이 앱의 개발을 후원합니다</string>
 </resources>

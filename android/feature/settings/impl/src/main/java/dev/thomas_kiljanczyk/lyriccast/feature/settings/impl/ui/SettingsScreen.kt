@@ -1,6 +1,7 @@
 
 package dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.ui
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -16,6 +17,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -43,6 +46,9 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.components.Loading
 import dev.thomas_kiljanczyk.lyriccast.core.ui.tutorial.TourAnchor
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.LanguageOption
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.SUPPORT_EMAIL
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.copySupportEmail
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.feedbackEmailIntent
 import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.toImmutableList
@@ -135,10 +141,13 @@ fun SettingsScreen(
     onMaxFontSizeChange: (Int) -> Unit,
     onReplayTutorial: () -> Unit
 ) {
+    val scope = rememberCoroutineScope()
+    val snackbarHostState = remember { SnackbarHostState() }
     Scaffold(
         topBar = {
             SettingsTopBar(onNavigateUp = onNavigateUp)
-        }
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -177,6 +186,25 @@ fun SettingsScreen(
                             title = stringResource(R.string.preference_show_tutorial_title),
                             subtitle = stringResource(R.string.preference_show_tutorial_summary),
                             onClick = onReplayTutorial
+                        )
+                    }
+                    item {
+                        val context = LocalContext.current
+                        val subject = stringResource(R.string.feedback_email_subject)
+                        val detailsHeading = stringResource(R.string.feedback_email_details_heading)
+                        val copiedMessage = stringResource(R.string.feedback_email_copied, SUPPORT_EMAIL)
+                        SettingsRowButton(
+                            title = stringResource(R.string.preference_feedback_title),
+                            subtitle = stringResource(R.string.preference_feedback_summary),
+                            onClick = {
+                                try {
+                                    context.startActivity(feedbackEmailIntent(context, subject, detailsHeading))
+                                } catch (_: ActivityNotFoundException) {
+                                    copySupportEmail(context)
+                                    scope.launch { snackbarHostState.showSnackbar(copiedMessage) }
+                                }
+                            },
+                            modifier = Modifier.tourAnchor(TourAnchor.SETTINGS_FEEDBACK)
                         )
                     }
                     item {

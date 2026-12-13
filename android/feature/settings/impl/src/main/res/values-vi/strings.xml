@@ -25,6 +25,11 @@
     <string name="preference_color_pink">Hồng</string>
     <string name="preference_show_tutorial_title">Xem lại hướng dẫn</string>
     <string name="preference_show_tutorial_summary">Phát lại phần giới thiệu và tham quan có hướng dẫn</string>
+    <string name="preference_feedback_title">Gửi phản hồi</string>
+    <string name="preference_feedback_summary">Báo lỗi hoặc đề xuất tính năng</string>
+    <string name="feedback_email_subject">Phản hồi về LyricCast</string>
+    <string name="feedback_email_details_heading">Thông tin ứng dụng (bạn có thể xóa)</string>
+    <string name="feedback_email_copied">Đã sao chép địa chỉ email: %1$s</string>
     <string name="preference_donate_title">Mời tôi một ly cà phê</string>
     <string name="preference_donate_summary">Hỗ trợ việc phát triển ứng dụng này</string>
 </resources>

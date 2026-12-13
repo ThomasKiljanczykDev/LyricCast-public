@@ -28,6 +28,8 @@
     <string name="tour_settings_appearance_body">배경색, 글자색, 최대 글자 크기가 TV나 따라오는 기기에 표시되는 모습을 결정합니다.</string>
     <string name="tour_settings_blank_title">빈 화면으로 시작</string>
     <string name="tour_settings_blank_body">이 설정을 켜면 찬양을 열어도 화면이 비어 있어, 준비되기 전에는 아무것도 보이지 않습니다.</string>
+    <string name="tour_settings_feedback_title">고칠 점을 알려 주세요</string>
+    <string name="tour_settings_feedback_body">버그를 발견했거나 필요한 기능이 있나요? “의견 보내기”를 누르면 앱 및 기기 정보가 미리 입력된 이메일이 열립니다.</string>
     <string name="tour_settings_donate_title">LyricCast가 마음에 드시나요?</string>
     <string name="tour_settings_donate_body">도움이 되었다면 커피 한 잔으로 개발을 후원해 주세요.</string>
 </resources>

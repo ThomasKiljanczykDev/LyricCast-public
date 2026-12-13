@@ -28,6 +28,8 @@
     <string name="tour_settings_appearance_body">背景色、字体颜色和最大字号决定电视或跟随设备上的呈现效果。</string>
     <string name="tour_settings_blank_title">启动时黑屏</string>
     <string name="tour_settings_blank_body">开启后，打开诗歌时屏幕保持空白，在你准备好之前不会显示任何内容。</string>
+    <string name="tour_settings_feedback_title">告诉我们需要修复什么</string>
+    <string name="tour_settings_feedback_body">发现错误或缺少功能？“发送反馈”会打开一封已附上应用和设备详情的电子邮件。</string>
     <string name="tour_settings_donate_title">喜欢 LyricCast 吗？</string>
     <string name="tour_settings_donate_body">如果它对你有用，欢迎请我喝杯咖啡，支持后续开发。</string>
 </resources>

@@ -28,6 +28,8 @@
     <string name="tour_settings_appearance_body">Màu nền, màu chữ và cỡ chữ tối đa quyết định nội dung hiển thị trên TV hoặc thiết bị đang theo dõi.</string>
     <string name="tour_settings_blank_title">Mở đầu bằng màn hình trống</string>
     <string name="tour_settings_blank_body">Khi bật, màn hình vẫn trống lúc bạn mở một bài hát, nên không có gì hiện ra trước khi bạn sẵn sàng.</string>
+    <string name="tour_settings_feedback_title">Hãy cho chúng tôi biết cần sửa gì</string>
+    <string name="tour_settings_feedback_body">Gặp lỗi hoặc thiếu tính năng? “Gửi phản hồi” sẽ mở một email đã kèm sẵn thông tin ứng dụng và thiết bị.</string>
     <string name="tour_settings_donate_title">Bạn thấy LyricCast hữu ích?</string>
     <string name="tour_settings_donate_body">Nếu ứng dụng có ích cho bạn, hãy mời tôi một ly cà phê để hỗ trợ phát triển.</string>
 </resources>

@@ -28,6 +28,8 @@
     <string name="tour_settings_appearance_body">Warna latar, warna huruf, dan ukuran huruf maksimum menentukan apa yang tampil di TV atau di perangkat yang mengikuti.</string>
     <string name="tour_settings_blank_title">Mulai dengan layar kosong</string>
     <string name="tour_settings_blank_body">Jika dinyalakan, layar tetap kosong saat Anda membuka lagu, sehingga tidak ada yang tampil sebelum Anda siap.</string>
+    <string name="tour_settings_feedback_title">Beri tahu kami apa yang perlu diperbaiki</string>
+    <string name="tour_settings_feedback_body">Menemukan bug atau butuh fitur baru? “Kirim masukan” membuka email yang sudah berisi detail aplikasi dan perangkat Anda.</string>
     <string name="tour_settings_donate_title">Suka dengan LyricCast?</string>
     <string name="tour_settings_donate_body">Kalau bermanfaat bagi Anda, pertimbangkan untuk mentraktir saya kopi guna mendukung pengembangannya.</string>
 </resources>

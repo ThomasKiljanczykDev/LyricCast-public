@@ -28,6 +28,8 @@
     <string name="tour_settings_appearance_body">Rangi ya mandharinyuma, rangi ya maandishi na ukubwa wa juu wa maandishi hudhibiti kinachoonekana kwenye TV au kifaa kinachofuata.</string>
     <string name="tour_settings_blank_title">Anza na skrini tupu</string>
     <string name="tour_settings_blank_body">Ukiwasha hii, skrini hubaki tupu unapofungua wimbo, hivyo hakuna kinachoonekana kabla hujawa tayari.</string>
+    <string name="tour_settings_feedback_title">Tuambie cha kurekebisha</string>
+    <string name="tour_settings_feedback_body">Umepata hitilafu au unakosa kipengele? “Tuma maoni” hufungua barua pepe ambayo tayari ina maelezo ya programu na kifaa.</string>
     <string name="tour_settings_donate_title">Unafurahia LyricCast?</string>
     <string name="tour_settings_donate_body">Ikiwa inakusaidia, fikiria kuninunulia kahawa ili kuunga mkono maendeleo yake.</string>
 </resources>
