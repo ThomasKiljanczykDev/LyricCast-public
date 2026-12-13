@@ -36,6 +36,11 @@
     <string name="preference_color_pink">Różowy</string>
     <string name="preference_show_tutorial_title">Pokaż samouczek ponownie</string>
     <string name="preference_show_tutorial_summary">Odtwórz wprowadzenie i przewodnik po aplikacji</string>
+    <string name="preference_feedback_title">Wyślij opinię</string>
+    <string name="preference_feedback_summary">Zgłoś błąd lub zaproponuj funkcję</string>
+    <string name="feedback_email_subject">Opinia o LyricCast</string>
+    <string name="feedback_email_details_heading">Informacje o aplikacji (możesz je usunąć)</string>
+    <string name="feedback_email_copied">Skopiowano adres e-mail: %1$s</string>
     <string name="preference_donate_title">Postaw mi kawę</string>
     <string name="preference_donate_summary">Wesprzyj rozwój aplikacji</string>
 </resources>

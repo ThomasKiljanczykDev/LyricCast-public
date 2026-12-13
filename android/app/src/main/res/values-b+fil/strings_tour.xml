@@ -28,6 +28,8 @@
     <string name="tour_settings_appearance_body">Ang kulay ng background, kulay ng font, at pinakamalaking laki ng font ang nagtatakda ng lalabas sa TV o sa sumusunod na device.</string>
     <string name="tour_settings_blank_title">Magsimulang blangko</string>
     <string name="tour_settings_blank_body">Kapag naka-on ito, mananatiling walang laman ang screen kapag binuksan mo ang isang awit, kaya walang lalabas hangga\'t hindi ka pa handa.</string>
+    <string name="tour_settings_feedback_title">Sabihin sa amin kung ano ang aayusin</string>
+    <string name="tour_settings_feedback_body">May nakitang bug o may kulang na feature? Ang “Magpadala ng feedback” ay nagbubukas ng email na may kasama nang detalye ng app at device mo.</string>
     <string name="tour_settings_donate_title">Nagugustuhan mo ba ang LyricCast?</string>
     <string name="tour_settings_donate_body">Kung nakakatulong ito sa iyo, puwede mo akong ipagbili ng kape para suportahan ang pagpapaunlad nito.</string>
 </resources>

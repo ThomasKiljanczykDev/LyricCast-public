@@ -28,6 +28,8 @@
     <string name="tour_settings_appearance_body">El color de fondo, el color de la letra y el tamaño máximo de fuente definen lo que aparece en la tele o en el dispositivo que sigue la sesión.</string>
     <string name="tour_settings_blank_title">Empezar en negro</string>
     <string name="tour_settings_blank_body">Con esta opción activada, la pantalla sigue vacía al abrir una canción, así que no aparece nada antes de que estés listo.</string>
+    <string name="tour_settings_feedback_title">Dinos qué arreglar</string>
+    <string name="tour_settings_feedback_body">¿Has encontrado un error o echas en falta una función? «Enviar comentarios» abre un correo con los datos de la app y del dispositivo ya incluidos.</string>
     <string name="tour_settings_donate_title">¿Te gusta LyricCast?</string>
     <string name="tour_settings_donate_body">Si te resulta útil, puedes invitarme a un café para apoyar el desarrollo.</string>
 </resources>

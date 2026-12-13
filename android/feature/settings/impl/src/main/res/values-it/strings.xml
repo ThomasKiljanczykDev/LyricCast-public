@@ -25,6 +25,11 @@
     <string name="preference_color_pink">Rosa</string>
     <string name="preference_show_tutorial_title">Mostra di nuovo il tutorial</string>
     <string name="preference_show_tutorial_summary">Rivedi l\'introduzione e la visita guidata</string>
+    <string name="preference_feedback_title">Invia feedback</string>
+    <string name="preference_feedback_summary">Segnala un bug o suggerisci una funzione</string>
+    <string name="feedback_email_subject">Feedback su LyricCast</string>
+    <string name="feedback_email_details_heading">Dettagli dell’app (puoi rimuoverli)</string>
+    <string name="feedback_email_copied">Indirizzo email copiato: %1$s</string>
     <string name="preference_donate_title">Offrimi un caffè</string>
     <string name="preference_donate_summary">Sostieni lo sviluppo di questa app</string>
 </resources>

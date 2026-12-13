@@ -28,6 +28,8 @@
     <string name="tour_settings_appearance_body">Hintergrundfarbe, Schriftfarbe und maximale Schriftgröße bestimmen, was auf dem Fernseher oder dem folgenden Gerät erscheint.</string>
     <string name="tour_settings_blank_title">Leer starten</string>
     <string name="tour_settings_blank_body">Ist das aktiv, bleibt der Bildschirm beim Öffnen eines Liedes leer — es erscheint nichts, bevor du bereit bist.</string>
+    <string name="tour_settings_feedback_title">Sag uns, was wir beheben sollen</string>
+    <string name="tour_settings_feedback_body">Fehler gefunden oder fehlt dir eine Funktion? „Feedback senden“ öffnet eine E-Mail, in der App- und Gerätedetails schon eingetragen sind.</string>
     <string name="tour_settings_donate_title">Gefällt dir LyricCast?</string>
     <string name="tour_settings_donate_body">Wenn sie dir nützt, spendier mir gern einen Kaffee, um die Entwicklung zu unterstützen.</string>
 </resources>

@@ -140,6 +140,12 @@ fun rememberTourSteps(appState: LyricCastAppState): List<TourStep> =
                 body = { Text(stringResource(R.string.tour_settings_blank_body)) }
             ),
             TourStep(
+                key = "settings_feedback",
+                anchor = TourAnchor.SETTINGS_FEEDBACK,
+                title = { Text(stringResource(R.string.tour_settings_feedback_title)) },
+                body = { Text(stringResource(R.string.tour_settings_feedback_body)) }
+            ),
+            TourStep(
                 key = "settings_donate",
                 anchor = TourAnchor.SETTINGS_DONATE,
                 title = { Text(stringResource(R.string.tour_settings_donate_title)) },

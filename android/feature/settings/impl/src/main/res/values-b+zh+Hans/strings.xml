@@ -25,6 +25,11 @@
     <string name="preference_color_pink">粉色</string>
     <string name="preference_show_tutorial_title">再次查看教程</string>
     <string name="preference_show_tutorial_summary">重新播放简介和引导教程</string>
+    <string name="preference_feedback_title">发送反馈</string>
+    <string name="preference_feedback_summary">报告错误或建议新功能</string>
+    <string name="feedback_email_subject">LyricCast 反馈</string>
+    <string name="feedback_email_details_heading">应用详情（可删除）</string>
+    <string name="feedback_email_copied">已复制电子邮件地址：%1$s</string>
     <string name="preference_donate_title">请我喝杯咖啡</string>
     <string name="preference_donate_summary">支持本应用的开发</string>
 </resources>

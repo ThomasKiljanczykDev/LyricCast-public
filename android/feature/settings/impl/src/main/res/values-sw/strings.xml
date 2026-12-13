@@ -25,6 +25,11 @@
     <string name="preference_color_pink">Waridi</string>
     <string name="preference_show_tutorial_title">Onyesha mafunzo tena</string>
     <string name="preference_show_tutorial_summary">Rudia utangulizi na ziara ya mwongozo</string>
+    <string name="preference_feedback_title">Tuma maoni</string>
+    <string name="preference_feedback_summary">Ripoti hitilafu au pendekeza kipengele</string>
+    <string name="feedback_email_subject">Maoni kuhusu LyricCast</string>
+    <string name="feedback_email_details_heading">Maelezo ya programu (unaweza kuyaondoa)</string>
+    <string name="feedback_email_copied">Anwani ya barua pepe imenakiliwa: %1$s</string>
     <string name="preference_donate_title">Ninunulie kahawa</string>
     <string name="preference_donate_summary">Unga mkono maendeleo ya programu hii</string>
 </resources>

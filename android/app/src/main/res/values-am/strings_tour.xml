@@ -28,6 +28,8 @@
     <string name="tour_settings_appearance_body">የጀርባ ቀለም፣ የፊደል ቀለም እና ከፍተኛው የፊደል መጠን በቴሌቪዥኑ ወይም በሚከተለው መሣሪያ ላይ የሚታየውን ይወስናሉ።</string>
     <string name="tour_settings_blank_title">በባዶ ስክሪን ጀምር</string>
     <string name="tour_settings_blank_body">ይህ ሲበራ መዝሙር ሲከፍቱ ስክሪኑ ባዶ ሆኖ ይቆያል፣ ስለዚህ ዝግጁ ከመሆንዎ በፊት ምንም አይታይም።</string>
+    <string name="tour_settings_feedback_title">ምን መስተካከል እንዳለበት ይንገሩን</string>
+    <string name="tour_settings_feedback_body">ስህተት አገኙ ወይስ የጎደለ ባህሪ አለ? “አስተያየት ይላኩ” የመተግበሪያ እና የመሣሪያ ዝርዝሮች አስቀድመው የተጨመሩበት ኢሜይል ይከፍታል።</string>
     <string name="tour_settings_donate_title">LyricCast ወደዱት?</string>
     <string name="tour_settings_donate_body">ጠቃሚ ሆኖ ካገኙት፣ ልማቱን ለመደገፍ ቡና ቢገዙልኝ ደስ ይለኛል።</string>
 </resources>

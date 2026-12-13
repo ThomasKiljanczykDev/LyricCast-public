@@ -28,6 +28,8 @@
     <string name="tour_settings_appearance_body">La couleur de fond, la couleur du texte et la taille de police maximale déterminent ce qui s\'affiche sur le téléviseur ou sur l\'appareil qui suit.</string>
     <string name="tour_settings_blank_title">Démarrer sur un écran vide</string>
     <string name="tour_settings_blank_body">Avec cette option, l\'écran reste vide à l\'ouverture d\'un chant : rien ne s\'affiche avant que vous soyez prêt.</string>
+    <string name="tour_settings_feedback_title">Dites-nous quoi corriger</string>
+    <string name="tour_settings_feedback_body">Un bug ou une fonctionnalité manquante ? « Envoyer des commentaires » ouvre un e-mail avec les détails de l’app et de l’appareil déjà ajoutés.</string>
     <string name="tour_settings_donate_title">LyricCast vous plaît ?</string>
     <string name="tour_settings_donate_body">Si elle vous est utile, offrez-moi un café pour soutenir son développement.</string>
 </resources>
