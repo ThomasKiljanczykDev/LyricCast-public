@@ -58,7 +58,7 @@ uiautomator = "2.4.0"
 benchmarkMacroJunit4 = "1.4.1"
 baselineprofile = "1.5.0-rc02"
 profileinstaller = "1.4.1"
-onboard = "0.2.0"
+onboard = "0.4.2"
 foundationLayout = "1.13.1"
 composeScreenshot = "0.0.1-alpha16"
 

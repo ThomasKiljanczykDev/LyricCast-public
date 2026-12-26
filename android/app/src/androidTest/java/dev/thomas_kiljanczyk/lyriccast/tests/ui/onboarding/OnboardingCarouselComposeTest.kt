@@ -20,7 +20,7 @@ import dev.thomas_kiljanczyk.lyriccast.tutorial.introSlides
 import dev.thomas_kiljanczyk.lyriccast.core.ui.testing.TestTags
 import dev.thomas_kiljanczyk.lyriccast.modules.TestAppModule
 import dev.thomas_kiljanczyk.lyriccast.ui.main.MainActivity
-import dev.thomas_kiljanczyk.onboard.intro.R as IntroR
+import dev.thomas_kiljanczyk.onboard.intro.IntroTestTags
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -67,7 +67,7 @@ class OnboardingCarouselComposeTest {
         composeTestRule.onNodeWithText(context.getString(R.string.onboarding_slide_welcome_title))
             .assertIsDisplayed()
 
-        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_next)).performClick()
+        composeTestRule.onNodeWithTag(IntroTestTags.NEXT).performClick()
 
         composeTestRule.onNodeWithText(context.getString(R.string.onboarding_slide_library_title))
             .assertIsDisplayed()
@@ -75,7 +75,7 @@ class OnboardingCarouselComposeTest {
 
     @Test
     fun systemBackReturnsToThePreviousSlide() {
-        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_next)).performClick()
+        composeTestRule.onNodeWithTag(IntroTestTags.NEXT).performClick()
         composeTestRule.onNodeWithText(context.getString(R.string.onboarding_slide_library_title))
             .assertIsDisplayed()
 
@@ -87,31 +87,30 @@ class OnboardingCarouselComposeTest {
 
     @Test
     fun backButtonIsDisabledOnTheFirstSlideOnly() {
-        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_previous)).assertIsNotEnabled()
+        composeTestRule.onNodeWithTag(IntroTestTags.BACK).assertIsNotEnabled()
 
-        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_next)).performClick()
-        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_previous)).assertIsEnabled()
+        composeTestRule.onNodeWithTag(IntroTestTags.NEXT).performClick()
+        composeTestRule.onNodeWithTag(IntroTestTags.BACK).assertIsEnabled()
 
-        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_previous)).performClick()
+        composeTestRule.onNodeWithTag(IntroTestTags.BACK).performClick()
 
         composeTestRule.onNodeWithText(context.getString(R.string.onboarding_slide_welcome_title))
             .assertIsDisplayed()
-        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_previous)).assertIsNotEnabled()
+        composeTestRule.onNodeWithTag(IntroTestTags.BACK).assertIsNotEnabled()
     }
 
     @Test
-    fun lastSlideOffersToStart() {
-        repeat(introSlides.size - 1) {
-            composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_next)).performClick()
+    fun nextOnTheLastSlideLeavesTheCarousel() {
+        repeat(introSlides.size) {
+            composeTestRule.onNodeWithTag(IntroTestTags.NEXT).performClick()
         }
 
-        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_get_started))
-            .assertIsDisplayed()
+        composeTestRule.onNodeWithTag(IntroTestTags.NEXT).assertDoesNotExist()
     }
 
     @Test
     fun skipLeavesTheCarousel() {
-        composeTestRule.onNodeWithText(context.getString(IntroR.string.onboard_intro_skip)).performClick()
+        composeTestRule.onNodeWithTag(IntroTestTags.SKIP).performClick()
 
         composeTestRule.onNodeWithText(context.getString(R.string.onboarding_slide_welcome_title)).assertDoesNotExist()
         composeTestRule.onNodeWithTag(TestTags.MAIN_MENU_BUTTON).assertIsDisplayed()
