@@ -27,7 +27,6 @@ class SongControlsViewModel @Inject constructor(
 
     override fun onCleared() {
         playbackController.unbind(castContext)
-        super.onCleared()
     }
 
     suspend fun loadSong(songId: UUID) {

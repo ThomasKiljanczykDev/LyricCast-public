@@ -9,8 +9,6 @@
     <string name="hint_session_name">Session name</string>
 
     <!-- Song/Setlist Controls -->
-    <string name="controls_on" translatable="false">ON</string>
-    <string name="controls_off" translatable="false">OFF</string>
 
     <!-- Start Session Dialog -->
     <string name="dialog_fragment_start_session_title">Start session</string>

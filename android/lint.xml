@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Version updates arrive without a code change, so they must not fail the build. -->
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <!-- Slow, and the code has no thread annotations. -->
+    <issue id="ThreadConstraint" severity="ignore" />
+    <!-- For lint-rule authors. -->
+    <issue id="UElementAsPsi" severity="ignore" />
+    <!-- Style suggestion only. -->
+    <issue id="UseKtx" severity="ignore" />
+    <!-- AAPT2 does not link an adaptive icon from an unqualified mipmap-anydpi folder. -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="**/res/mipmap-anydpi-v26" />
+    </issue>
+</lint>

@@ -39,11 +39,22 @@ object PreviewData {
         id = UUIDv7.randomUUID(),
         title = "Amazing Grace",
         lyricsMap = persistentMapOf(
-            "Verse 1" to "Amazing grace how sweet the sound\nThat saved a wretch like me\n" +
-                "I once was lost but now am found\nWas blind but now I see",
-            "Verse 2" to "'Twas grace that taught my heart to fear\nAnd grace my fears relieved\n" +
-                "How precious did that grace appear\nThe hour I first believed",
-            "Chorus" to "Amazing grace how sweet the sound\nThat saved a wretch like me"
+            "Verse 1" to """
+                Amazing grace how sweet the sound
+                That saved a wretch like me
+                I once was lost but now am found
+                Was blind but now I see
+            """.trimIndent(),
+            "Verse 2" to """
+                'Twas grace that taught my heart to fear
+                And grace my fears relieved
+                How precious did that grace appear
+                The hour I first believed
+            """.trimIndent(),
+            "Chorus" to """
+                Amazing grace how sweet the sound
+                That saved a wretch like me
+            """.trimIndent()
         ),
         presentation = persistentListOf("Verse 1", "Chorus", "Verse 2", "Chorus"),
         category = hymnsCategory
@@ -53,14 +64,24 @@ object PreviewData {
         id = UUIDv7.randomUUID(),
         title = "How Great Thou Art",
         lyricsMap = persistentMapOf(
-            "Verse 1" to "O Lord my God when I in awesome wonder\n" +
-                "Consider all the worlds thy hands have made\n" +
-                "I see the stars I hear the rolling thunder\nThy power throughout the universe displayed",
-            "Chorus" to "Then sings my soul my Savior God to thee\nHow great thou art how great thou art\n" +
-                "Then sings my soul my Savior God to thee\nHow great thou art how great thou art",
-            "Verse 2" to "When through the woods and forest glades I wander\n" +
-                "And hear the birds sing sweetly in the trees\n" +
-                "When I look down from lofty mountain grandeur\nAnd hear the brook and feel the gentle breeze"
+            "Verse 1" to """
+                O Lord my God when I in awesome wonder
+                Consider all the worlds thy hands have made
+                I see the stars I hear the rolling thunder
+                Thy power throughout the universe displayed
+            """.trimIndent(),
+            "Chorus" to """
+                Then sings my soul my Savior God to thee
+                How great thou art how great thou art
+                Then sings my soul my Savior God to thee
+                How great thou art how great thou art
+            """.trimIndent(),
+            "Verse 2" to """
+                When through the woods and forest glades I wander
+                And hear the birds sing sweetly in the trees
+                When I look down from lofty mountain grandeur
+                And hear the brook and feel the gentle breeze
+            """.trimIndent()
         ),
         presentation = persistentListOf("Verse 1", "Chorus", "Verse 2", "Chorus"),
         category = hymnsCategory
@@ -70,14 +91,24 @@ object PreviewData {
         id = UUIDv7.randomUUID(),
         title = "Be Still My Soul",
         lyricsMap = persistentMapOf(
-            "Verse 1" to "Be still my soul the Lord is on thy side\n" +
-                "Bear patiently the cross of grief or pain\n" +
-                "Leave to thy God to order and provide\nIn every change He faithful will remain",
-            "Verse 2" to "Be still my soul thy God doth undertake\nTo guide the future as He has the past\n" +
-                "Thy hope thy confidence let nothing shake\nAll now mysterious shall be bright at last",
-            "Chorus" to "Be still my soul when dearest friends depart\n" +
-                "And all is darkened in the vale of tears\n" +
-                "Then shalt thou better know His love His heart\nWho comes to soothe thy sorrow and thy fears"
+            "Verse 1" to """
+                Be still my soul the Lord is on thy side
+                Bear patiently the cross of grief or pain
+                Leave to thy God to order and provide
+                In every change He faithful will remain
+            """.trimIndent(),
+            "Verse 2" to """
+                Be still my soul thy God doth undertake
+                To guide the future as He has the past
+                Thy hope thy confidence let nothing shake
+                All now mysterious shall be bright at last
+            """.trimIndent(),
+            "Chorus" to """
+                Be still my soul when dearest friends depart
+                And all is darkened in the vale of tears
+                Then shalt thou better know His love His heart
+                Who comes to soothe thy sorrow and thy fears
+            """.trimIndent()
         ),
         presentation = persistentListOf("Verse 1", "Chorus", "Verse 2", "Chorus"),
         category = hymnsCategory
@@ -163,9 +194,14 @@ object PreviewData {
     // Demo data for the rendered README screenshots. Kept apart from the preview fixtures above:
     // those carry placeholder rows and uncategorised songs, which are fine in the IDE and wrong in
     // a README. Lyrics are Lorem ipsum so they read the same in every locale.
-    const val sampleLyrics: String =
-        "Lorem ipsum\ndolor sit amet\nconsectetur adipiscing elit\n" +
-            "sed do eiusmod tempor incididunt\nut labore et dolore"
+    val sampleLyrics: String =
+        """
+            Lorem ipsum
+            dolor sit amet
+            consectetur adipiscing elit
+            sed do eiusmod tempor incididunt
+            ut labore et dolore
+        """.trimIndent()
 
     val goodStuffCategory = CategoryItem(Category(name = "GOOD STUFF", color = -12490271))
     val favoritesCategory = CategoryItem(Category(name = "FAVORITES", color = -2448096))
