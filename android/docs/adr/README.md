@@ -5,3 +5,4 @@
 - [0003. Metro for dependency injection](0003-metro-for-dependency-injection.md)
 - [0004. Navigation 3](0004-navigation-3.md)
 - [0005. Persistence on multiplatform libraries](0005-persistence-on-multiplatform-libraries.md)
+- [0006. Kotlin Multiplatform with Android and JVM targets](0006-kotlin-multiplatform.md)

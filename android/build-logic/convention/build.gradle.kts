@@ -38,6 +38,10 @@ gradlePlugin {
             id = "lyriccast.android.feature"
             implementationClass = "AndroidFeatureConventionPlugin"
         }
+        register("kmpLibrary") {
+            id = "lyriccast.kmp.library"
+            implementationClass = "KmpLibraryConventionPlugin"
+        }
         register("metro") {
             id = "lyriccast.metro"
             implementationClass = "MetroConventionPlugin"
