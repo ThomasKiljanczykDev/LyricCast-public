@@ -2,14 +2,10 @@ plugins {
     alias(libs.plugins.lyriccast.kmp.library)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.lyriccast.metro)
+    alias(libs.plugins.lyriccast.compose.resources)
 }
 
 kotlin {
-    android {
-        // Validation, error and export messages.
-        androidResources.enable = true
-    }
-
     sourceSets {
         commonMain.dependencies {
             implementation(projects.core.common)

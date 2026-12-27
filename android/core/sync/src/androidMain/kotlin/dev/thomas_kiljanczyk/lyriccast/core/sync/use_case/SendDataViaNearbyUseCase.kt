@@ -9,7 +9,11 @@ import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.SyncTimeoutException
 import dev.thomas_kiljanczyk.lyriccast.core.session.SessionMessageCodec
 import dev.thomas_kiljanczyk.lyriccast.core.session.encode
-import dev.thomas_kiljanczyk.lyriccast.core.sync.R
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.Res
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_connecting
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_data_sent
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_preparing_data
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_starting_broadcast
 import dev.thomas_kiljanczyk.lyriccast.core.sync.toSyncMessage
 import dev.zacsweers.metro.Inject
 import kotlin.time.Duration.Companion.seconds
@@ -20,6 +24,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import org.jetbrains.compose.resources.StringResource
 
 /**
  * Use case for sending all application data via GMS Nearby Connections.
@@ -39,17 +44,17 @@ class SendDataViaNearbyUseCase(
     /**
      * Sends the whole application database via GMS Nearby.
      */
-    operator fun invoke(deviceName: String): Flow<Int> = flow {
-        emit(R.string.sync_preparing_data)
+    operator fun invoke(deviceName: String): Flow<StringResource> = flow {
+        emit(Res.string.sync_preparing_data)
 
         val exportData = withContext(ioDispatcher) {
             dataTransferRepository.getDatabaseTransferData()
         }
 
-        emit(R.string.sync_starting_broadcast)
+        emit(Res.string.sync_starting_broadcast)
 
         Log.d(TAG, "Waiting for receiver device to connect...")
-        emit(R.string.sync_connecting)
+        emit(Res.string.sync_connecting)
 
         val connected = withTimeoutOrNull(CONNECTION_TIMEOUT) {
             try {
@@ -80,6 +85,6 @@ class SendDataViaNearbyUseCase(
 
         payloadTransport.broadcast(codec.encode(syncMessage))
 
-        emit(R.string.sync_data_sent)
+        emit(Res.string.sync_data_sent)
     }
 }

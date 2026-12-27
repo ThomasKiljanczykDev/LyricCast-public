@@ -34,6 +34,8 @@ Machine-facing summary for AI coding agents working in this repo.
 - Never write a comment that narrates the conversation that produced the change (e.g. "as requested",
   "per the user", "phase 2") — `style > ForbiddenComment` in the same config rejects these.
 - **Multiplatform modules** (`lyriccast.kmp.library`): `commonMain`, `jvmSharedMain` (JDK), `androidMain`.
+- **Strings** of `core:*` and `feature:*` are in `src/commonMain/composeResources`, every shipped locale;
+  `:app` uses Android resources. Format arguments are positional (`%1$s`).
 - **Lint warnings fail the build.** Switch a rule off only in `android/lint.xml`, with its reason.
   Decisions are recorded in [`android/docs/adr/`](android/docs/adr/README.md).
 - **detekt is the Kotlin style gate**, with ktlint inside it — no standalone ktlint or Spotless. There

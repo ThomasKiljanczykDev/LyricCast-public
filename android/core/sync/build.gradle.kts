@@ -1,15 +1,11 @@
 plugins {
     alias(libs.plugins.lyriccast.kmp.library)
     alias(libs.plugins.lyriccast.metro)
+    alias(libs.plugins.lyriccast.compose.resources)
     alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
-    android {
-        // Sync progress and error messages.
-        androidResources.enable = true
-    }
-
     sourceSets {
         commonMain.dependencies {
             api(projects.core.nearby)

@@ -1,5 +1,6 @@
 package dev.thomas_kiljanczyk.lyriccast.ui.shared.menu.gms_nearby_session.dialog
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -8,7 +9,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.common.api.ApiException
 import dev.thomas_kiljanczyk.lyriccast.R
-import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.AdvertisingState
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.TransportConfig
@@ -22,7 +22,9 @@ import kotlinx.coroutines.flow.onEach
 
 interface StartSessionServerDialogState {
     val sessionName: String
-    val sessionNameError: UiText?
+
+    @get:StringRes
+    val sessionNameError: Int?
     val isSessionNameValid: Boolean
     val isStartingSession: Boolean
     val advertisingState: AdvertisingState
@@ -37,7 +39,7 @@ class MutableStartSessionServerDialogState : StartSessionServerDialogState {
 
     override val sessionNameError by derivedStateOf {
         if (sessionName.trim().isBlank()) {
-            UiText.StringResource(R.string.dialog_fragment_start_session_error_empty_name)
+            R.string.dialog_fragment_start_session_error_empty_name
         } else {
             null
         }

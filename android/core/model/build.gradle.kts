@@ -10,11 +10,11 @@ kotlin {
             api(projects.core.common)
 
             api(libs.kotlinx.collections.immutable)
-            implementation(libs.androidx.compose.runtime)
+            implementation(libs.compose.runtime)
+            // api: UiText carries a StringResource.
+            api(libs.compose.components.resources)
+            api(libs.androidx.annotation)
             implementation(libs.kotlinx.serialization.protobuf)
-        }
-        androidMain.dependencies {
-            implementation(libs.androidx.compose.ui)
         }
     }
 }

@@ -9,7 +9,7 @@ README is the only consumer of these renders. They are English, phone-sized and 
 per shot.
 
 Demo data comes from
-[`ScreenshotData`](../../core/ui/src/main/java/dev/thomas_kiljanczyk/lyriccast/core/ui/preview/ScreenshotData.kt)
+[`ScreenshotData`](../../core/ui/src/commonMain/kotlin/dev/thomas_kiljanczyk/lyriccast/core/ui/preview/ScreenshotData.kt)
 in `core:ui`, which is where it has to live -- a `screenshotTest` source set cannot be depended on
 from another module. Titles and category names are string resources, so a render at another locale
 translates the *data* and not just the UI chrome; lyrics stay as `PreviewData.sampleLyrics`, which

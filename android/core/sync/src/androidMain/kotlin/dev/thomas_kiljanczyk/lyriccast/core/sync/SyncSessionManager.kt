@@ -11,6 +11,13 @@ import dev.thomas_kiljanczyk.lyriccast.core.nearby.SyncTimeoutException
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.TransportConfig
 import dev.thomas_kiljanczyk.lyriccast.core.session.SessionMessageCodec
 import dev.thomas_kiljanczyk.lyriccast.core.session.decode
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.Res
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_connected_waiting_data
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_connecting
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_error_expired
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_error_import_failed
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_error_send_failed
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_starting_broadcast
 import dev.thomas_kiljanczyk.lyriccast.core.sync.use_case.ReceiveDataViaNearbyUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.sync.use_case.SendDataViaNearbyUseCase
 import dev.zacsweers.metro.AppScope
@@ -114,7 +121,7 @@ class SyncSessionManager(
         _state.update {
             it.copy(
                 isSending = true,
-                progressMessage = UiText.StringResource(R.string.sync_starting_broadcast),
+                progressMessage = UiText.StringResource(Res.string.sync_starting_broadcast),
                 isProgressComplete = false,
                 hasError = false
             )
@@ -133,7 +140,7 @@ class SyncSessionManager(
                 Log.e(TAG, "Sync timeout", e)
                 _state.update {
                     it.copy(
-                        progressMessage = UiText.StringResource(R.string.sync_error_expired),
+                        progressMessage = UiText.StringResource(Res.string.sync_error_expired),
                         hasError = true,
                         isProgressComplete = true
                     )
@@ -142,7 +149,7 @@ class SyncSessionManager(
                 Log.e(TAG, "Error sending sync message", e)
                 _state.update {
                     it.copy(
-                        progressMessage = UiText.StringResource(R.string.sync_error_send_failed),
+                        progressMessage = UiText.StringResource(Res.string.sync_error_send_failed),
                         hasError = true,
                         isProgressComplete = true
                     )
@@ -201,7 +208,7 @@ class SyncSessionManager(
         _state.update {
             it.copy(
                 selectedDeviceId = endpointId,
-                progressMessage = UiText.StringResource(R.string.sync_connecting),
+                progressMessage = UiText.StringResource(Res.string.sync_connecting),
                 isProgressComplete = false,
                 hasError = false
             )
@@ -253,7 +260,7 @@ class SyncSessionManager(
                     if (current.selectedDeviceId == event.endpointId) {
                         _state.update {
                             it.copy(
-                                progressMessage = UiText.StringResource(R.string.sync_error_send_failed),
+                                progressMessage = UiText.StringResource(Res.string.sync_error_send_failed),
                                 hasError = true,
                                 isProgressComplete = true
                             )
@@ -264,7 +271,7 @@ class SyncSessionManager(
                     Log.d(TAG, "Sync connection successful with ${event.endpointId}")
                     if (_state.value.selectedDeviceId == event.endpointId) {
                         _state.update {
-                            it.copy(progressMessage = UiText.StringResource(R.string.sync_connected_waiting_data))
+                            it.copy(progressMessage = UiText.StringResource(Res.string.sync_connected_waiting_data))
                         }
                     }
                 }
@@ -327,7 +334,7 @@ class SyncSessionManager(
             Log.e(TAG, "Error importing data", e)
             _state.update {
                 it.copy(
-                    progressMessage = UiText.StringResource(R.string.sync_error_import_failed),
+                    progressMessage = UiText.StringResource(Res.string.sync_error_import_failed),
                     isProgressComplete = true
                 )
             }

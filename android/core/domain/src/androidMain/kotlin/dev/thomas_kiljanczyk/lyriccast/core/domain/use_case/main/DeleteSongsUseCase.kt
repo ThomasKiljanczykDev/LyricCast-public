@@ -3,7 +3,8 @@ package dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.main
 import android.util.Log
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
-import dev.thomas_kiljanczyk.lyriccast.core.domain.R
+import dev.thomas_kiljanczyk.lyriccast.core.domain.resources.Res
+import dev.thomas_kiljanczyk.lyriccast.core.domain.resources.delete_songs_failed
 import dev.thomas_kiljanczyk.lyriccast.core.model.DeleteSongsResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.zacsweers.metro.Inject
@@ -38,7 +39,7 @@ class DeleteSongsUseCase(
             Log.e(TAG, "Failed to delete songs", e)
             DeleteSongsResult.Error(
                 e.message?.let { UiText.DynamicString(it) }
-                    ?: UiText.StringResource(R.string.delete_songs_failed)
+                    ?: UiText.StringResource(Res.string.delete_songs_failed)
             )
         }
     }

@@ -17,6 +17,7 @@ dependencies {
     compileOnly(libs.kotlin.gradlePlugin)
     compileOnly(libs.ksp.gradlePlugin)
     compileOnly(libs.compose.gradlePlugin)
+    compileOnly(libs.compose.multiplatform.gradlePlugin)
     compileOnly(libs.detekt.gradlePlugin)
 }
 
@@ -34,13 +35,21 @@ gradlePlugin {
             id = "lyriccast.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"
         }
-        register("androidFeature") {
-            id = "lyriccast.android.feature"
-            implementationClass = "AndroidFeatureConventionPlugin"
-        }
         register("kmpLibrary") {
             id = "lyriccast.kmp.library"
             implementationClass = "KmpLibraryConventionPlugin"
+        }
+        register("composeResources") {
+            id = "lyriccast.compose.resources"
+            implementationClass = "ComposeResourcesConventionPlugin"
+        }
+        register("kmpCompose") {
+            id = "lyriccast.kmp.compose"
+            implementationClass = "KmpComposeConventionPlugin"
+        }
+        register("kmpFeature") {
+            id = "lyriccast.kmp.feature"
+            implementationClass = "KmpFeatureConventionPlugin"
         }
         register("metro") {
             id = "lyriccast.metro"

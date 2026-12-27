@@ -1,23 +1,22 @@
 plugins {
-    alias(libs.plugins.lyriccast.android.feature)
+    alias(libs.plugins.lyriccast.kmp.feature)
     alias(libs.plugins.kotlin.serialization)
 }
 
-android {
-    namespace = "dev.thomas_kiljanczyk.lyriccast.feature.song.impl"
-}
-
-dependencies {
-    implementation(projects.core.common)
-    implementation(projects.core.model)
-    implementation(projects.core.data)
-    implementation(projects.core.domain)
-    implementation(projects.core.cast)
-    implementation(projects.core.playback)
-    implementation(libs.onboard.tour)
-
-    implementation(libs.androidx.compose.material3.adaptive)
-    implementation(libs.google.castFramework)
-
-    testImplementation(libs.kotlinx.coroutines.test)
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation(projects.core.common)
+            implementation(projects.core.model)
+            implementation(projects.core.data)
+            implementation(projects.core.domain)
+            implementation(projects.core.playback)
+            implementation(libs.onboard.tour)
+            implementation(libs.compose.material3.adaptive)
+        }
+        androidMain.dependencies {
+            implementation(projects.core.cast)
+            implementation(libs.google.castFramework)
+        }
+    }
 }

@@ -2,7 +2,8 @@ package dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.main
 
 import android.util.Log
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
-import dev.thomas_kiljanczyk.lyriccast.core.domain.R
+import dev.thomas_kiljanczyk.lyriccast.core.domain.resources.Res
+import dev.thomas_kiljanczyk.lyriccast.core.domain.resources.delete_setlists_failed
 import dev.thomas_kiljanczyk.lyriccast.core.model.DeleteSetlistsResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.zacsweers.metro.Inject
@@ -30,7 +31,7 @@ class DeleteSetlistsUseCase(
             Log.e(TAG, "Failed to delete setlists", e)
             DeleteSetlistsResult.Error(
                 e.message?.let { UiText.DynamicString(it) }
-                    ?: UiText.StringResource(R.string.delete_setlists_failed)
+                    ?: UiText.StringResource(Res.string.delete_setlists_failed)
             )
         }
     }

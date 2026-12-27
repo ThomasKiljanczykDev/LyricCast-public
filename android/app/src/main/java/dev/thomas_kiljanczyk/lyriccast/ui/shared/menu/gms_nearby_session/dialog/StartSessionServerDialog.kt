@@ -90,7 +90,9 @@ fun StartSessionServerDialog(
                     value = state.sessionName,
                     onValueChange = viewModel::updateSessionName,
                     label = stringResource(R.string.hint_session_name),
-                    errorText = if (!state.isSessionNameValid) state.sessionNameError?.asString() else null,
+                    errorText = state.sessionNameError
+                        ?.takeUnless { state.isSessionNameValid }
+                        ?.let { stringResource(it) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )

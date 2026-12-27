@@ -6,7 +6,13 @@ import dev.thomas_kiljanczyk.lyriccast.core.data.repository.messageRes
 import dev.thomas_kiljanczyk.lyriccast.core.model.ImportOptions
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.sync.GmsSyncMessage
-import dev.thomas_kiljanczyk.lyriccast.core.sync.R
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.Res
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_error_import_failed
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_error_no_data
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_error_version_mismatch
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_import_successful
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_importing_data
+import dev.thomas_kiljanczyk.lyriccast.core.sync.resources.sync_validating_data
 import dev.thomas_kiljanczyk.lyriccast.core.sync.toTransferData
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.flow.Flow
@@ -33,21 +39,21 @@ class ReceiveDataViaNearbyUseCase(
         importOptions: ImportOptions
     ): Flow<UiText> = flow {
         try {
-            emit(UiText.StringResource(R.string.sync_validating_data))
+            emit(UiText.StringResource(Res.string.sync_validating_data))
 
             if (syncMessage.version != GmsSyncMessage.CURRENT_VERSION) {
                 Log.e(TAG, "Unsupported sync message version: ${syncMessage.version}")
-                emit(UiText.StringResource(R.string.sync_error_version_mismatch))
+                emit(UiText.StringResource(Res.string.sync_error_version_mismatch))
                 return@flow
             }
 
             if (syncMessage.songDtos == null) {
                 Log.e(TAG, "Received sync message with no data")
-                emit(UiText.StringResource(R.string.sync_error_no_data))
+                emit(UiText.StringResource(Res.string.sync_error_no_data))
                 return@flow
             }
 
-            emit(UiText.StringResource(R.string.sync_importing_data))
+            emit(UiText.StringResource(Res.string.sync_importing_data))
 
             val transferData = syncMessage.toTransferData()
 
@@ -61,10 +67,10 @@ class ReceiveDataViaNearbyUseCase(
                 emit(UiText.StringResource(messageId.messageRes))
             }
 
-            emit(UiText.StringResource(R.string.sync_import_successful))
+            emit(UiText.StringResource(Res.string.sync_import_successful))
         } catch (e: Exception) {
             Log.e(TAG, "Error importing sync data", e)
-            emit(UiText.StringResource(R.string.sync_error_import_failed))
+            emit(UiText.StringResource(Res.string.sync_error_import_failed))
         }
     }
 }

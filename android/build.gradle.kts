@@ -13,5 +13,6 @@ plugins {
     alias(libs.plugins.google.googleServices) apply false
     alias(libs.plugins.firebase.crashlytics) apply false
     alias(libs.plugins.compose.compiler) apply false
+    alias(libs.plugins.compose.multiplatform) apply false
     alias(libs.plugins.detekt) apply false
 }
