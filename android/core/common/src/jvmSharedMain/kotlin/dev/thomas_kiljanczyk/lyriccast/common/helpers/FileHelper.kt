@@ -1,5 +1,6 @@
 package dev.thomas_kiljanczyk.lyriccast.common.helpers
 
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.common.zip.ZipStreamReader
 import dev.thomas_kiljanczyk.lyriccast.common.zip.ZipStreamWriter
 import java.io.File
@@ -10,10 +11,10 @@ import kotlinx.io.asSink
 import kotlinx.io.asSource
 
 object FileHelper {
-    private const val TAG = "FileHelper"
+    private val logger = Logger("FileHelper")
 
     fun unzip(inputStream: InputStream, targetLocation: String) {
-        logDebug(TAG, "Unzipping stream to '$targetLocation'")
+        logger.fine("Unzipping stream to '$targetLocation'")
 
         val target = File(targetLocation)
         createDirectory(target)
@@ -27,7 +28,7 @@ object FileHelper {
                 } else {
                     file.parentFile?.let(::createDirectory)
                     file.outputStream().use { reader.copyEntryTo(it.asSink()) }
-                    logDebug(TAG, "Unzipped file at ${file.path}")
+                    logger.fine("Unzipped file at ${file.path}")
                 }
             }
         }
@@ -43,7 +44,7 @@ object FileHelper {
     }
 
     fun zip(outputStream: OutputStream, sourceLocation: String): Boolean {
-        logDebug(TAG, "Zipping files from '$sourceLocation'")
+        logger.fine("Zipping files from '$sourceLocation'")
         val source = File(sourceLocation)
         createDirectory(source)
 
@@ -61,7 +62,7 @@ object FileHelper {
 
     private fun createDirectory(directory: File) {
         if (!directory.isDirectory && !directory.mkdirs()) {
-            logDebug(TAG, "'${directory.path}' directory creation failed")
+            logger.fine("'${directory.path}' directory creation failed")
         }
     }
 }

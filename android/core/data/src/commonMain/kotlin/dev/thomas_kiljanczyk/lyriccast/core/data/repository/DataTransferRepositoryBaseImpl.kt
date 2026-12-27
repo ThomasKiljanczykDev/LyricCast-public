@@ -1,6 +1,6 @@
 package dev.thomas_kiljanczyk.lyriccast.core.data.repository
 
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logDebug
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DataTransferMapper.toDto
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DataTransferMapper.toModel
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
@@ -23,7 +23,7 @@ abstract class DataTransferRepositoryBaseImpl(
 ) : DataTransferRepository {
 
     private companion object {
-        const val TAG = "DataTransferRepository"
+        val logger = Logger("DataTransferRepository")
     }
 
     final override suspend fun importData(
@@ -101,7 +101,7 @@ abstract class DataTransferRepositoryBaseImpl(
         }
 
         emit(ImportProgress.FINISHING)
-        logDebug(TAG, "Finished import")
+        logger.fine("Finished import")
     }.flowOn(defaultDispatcher)
 
     private suspend fun executeCategoryImport(

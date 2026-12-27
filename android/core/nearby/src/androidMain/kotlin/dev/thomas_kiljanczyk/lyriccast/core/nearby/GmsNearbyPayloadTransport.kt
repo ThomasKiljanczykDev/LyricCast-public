@@ -1,6 +1,5 @@
 package dev.thomas_kiljanczyk.lyriccast.core.nearby
 
-import android.util.Log
 import com.google.android.gms.nearby.connection.AdvertisingOptions
 import com.google.android.gms.nearby.connection.ConnectionInfo
 import com.google.android.gms.nearby.connection.ConnectionResolution
@@ -11,6 +10,7 @@ import com.google.android.gms.nearby.connection.EndpointDiscoveryCallback
 import com.google.android.gms.nearby.connection.Payload
 import com.google.android.gms.nearby.connection.Strategy
 import dev.thomas_kiljanczyk.lyriccast.common.di.ApplicationScope
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.session.ReceivedPayload
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
@@ -32,7 +32,7 @@ internal class GmsNearbyPayloadTransport(
     @param:ApplicationScope private val scope: CoroutineScope
 ) : PayloadTransport {
     companion object {
-        private const val TAG = "GmsNearbyPayloadTransport"
+        private val logger = Logger("GmsNearbyPayloadTransport")
     }
 
     private val _serverIsRunning = MutableStateFlow(false)
@@ -160,7 +160,7 @@ internal class GmsNearbyPayloadTransport(
 
     private inner class DiscoveryCallback : EndpointDiscoveryCallback() {
         override fun onEndpointFound(endpointId: String, info: DiscoveredEndpointInfo) {
-            Log.d(TAG, "Endpoint discovered: $endpointId - ${info.endpointName}")
+            logger.fine("Endpoint discovered: $endpointId - ${info.endpointName}")
             discoveredEndpoints[endpointId] = info.endpointName
             scope.launch {
                 _discoveredDevices.emit(DiscoveredDevice(endpointId, info.endpointName))
@@ -168,7 +168,7 @@ internal class GmsNearbyPayloadTransport(
         }
 
         override fun onEndpointLost(endpointId: String) {
-            Log.d(TAG, "Endpoint lost: $endpointId")
+            logger.fine("Endpoint lost: $endpointId")
             discoveredEndpoints.remove(endpointId)
         }
     }
@@ -187,7 +187,7 @@ internal class GmsNearbyPayloadTransport(
                 _advertisingState.emit(AdvertisingStateInfo(AdvertisingState.ADVERTISING, null))
             }
         }.addOnFailureListener { e: Exception? ->
-            Log.e(TAG, "Failed to start server", e)
+            logger.error("Failed to start server", e)
             _serverIsRunning.value = false
             scope.launch {
                 _advertisingState.emit(AdvertisingStateInfo(AdvertisingState.FAILED, e))
@@ -234,7 +234,7 @@ internal class GmsNearbyPayloadTransport(
 
     override fun startDiscovery(config: TransportConfig) {
         if (_discoveryState.value.state == DiscoveryState.DISCOVERING) {
-            Log.w(TAG, "Already discovering, ignoring start request")
+            logger.warning("Already discovering, ignoring start request")
             return
         }
 
@@ -247,10 +247,10 @@ internal class GmsNearbyPayloadTransport(
             discoveryCallback,
             discoveryOptions
         ).addOnSuccessListener {
-            Log.d(TAG, "Discovery started")
+            logger.fine("Discovery started")
             _discoveryState.value = DiscoveryStateInfo(DiscoveryState.DISCOVERING, null)
         }.addOnFailureListener { e: Exception? ->
-            Log.e(TAG, "Failed to start discovery", e)
+            logger.error("Failed to start discovery", e)
             _discoveryState.value = DiscoveryStateInfo(DiscoveryState.FAILED, e)
         }
     }
@@ -261,13 +261,13 @@ internal class GmsNearbyPayloadTransport(
     }
 
     private fun sendPayload(endpointIds: List<String>, payload: ByteArray) {
-        Log.d(TAG, "Sending payload (${payload.size} bytes)")
+        logger.fine("Sending payload (${payload.size} bytes)")
         connectionsClient.sendPayload(
             endpointIds, Payload.fromBytes(payload)
         ).addOnSuccessListener {
-            Log.d(TAG, "Payload sent")
+            logger.fine("Payload sent")
         }.addOnFailureListener { e: Exception? ->
-            Log.e(TAG, "Failed to send payload", e)
+            logger.error("Failed to send payload", e)
         }
     }
 }

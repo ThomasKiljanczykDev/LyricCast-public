@@ -1,8 +1,7 @@
 
 package dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.domain
 
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logDebug
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.setlist_editor.GetSongsByIdsUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.model.SongItem
@@ -21,7 +20,7 @@ class LoadSetlistUseCase(
     private val getSongsByIdsUseCase: GetSongsByIdsUseCase
 ) {
     private companion object {
-        const val TAG = "LoadSetlistUseCase"
+        val logger = Logger("LoadSetlistUseCase")
     }
 
     suspend operator fun invoke(
@@ -33,7 +32,7 @@ class LoadSetlistUseCase(
                     UiText.StringResource(Res.string.setlist_editor_setlist_not_found)
                 )
 
-            logDebug(TAG, "Loaded setlist: $setlist")
+            logger.fine("Loaded setlist: $setlist")
 
             val songIds = setlist.presentation.map { it.id }
             val songs = getSongsByIdsUseCase(songIds)
@@ -47,7 +46,7 @@ class LoadSetlistUseCase(
                 setlistSongItems = setlistSongItems
             )
         } catch (e: Exception) {
-            logError(TAG, "Failed to load setlist", e)
+            logger.error("Failed to load setlist", e)
             LoadSetlistResult.Error(
                 e.message?.let { UiText.DynamicString(it) }
                     ?: UiText.StringResource(Res.string.setlist_editor_load_failed)

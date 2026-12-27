@@ -1,6 +1,6 @@
 package dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.main
 
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.domain.resources.Res
 import dev.thomas_kiljanczyk.lyriccast.core.domain.resources.delete_setlists_failed
@@ -14,7 +14,7 @@ class DeleteSetlistsUseCase(
     private val setlistsRepository: SetlistsRepository
 ) {
     private companion object {
-        const val TAG = "DeleteSetlistsUseCase"
+        val logger = Logger("DeleteSetlistsUseCase")
     }
 
     suspend operator fun invoke(
@@ -28,7 +28,7 @@ class DeleteSetlistsUseCase(
             setlistsRepository.deleteSetlists(setlistIds)
             DeleteSetlistsResult.Success(setlistIds.size)
         } catch (e: Exception) {
-            logError(TAG, "Failed to delete setlists", e)
+            logger.error("Failed to delete setlists", e)
             DeleteSetlistsResult.Error(
                 e.message?.let { UiText.DynamicString(it) }
                     ?: UiText.StringResource(Res.string.delete_setlists_failed)

@@ -1,7 +1,7 @@
 package dev.thomas_kiljanczyk.lyriccast.core.cast
 
-import android.util.Log
 import com.google.android.gms.cast.framework.CastContext
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.model.enums.ControlAction
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +14,7 @@ class CastMessagingContext(
     private val mainDispatcher: CoroutineDispatcher
 ) : MessageTransport {
     companion object {
-        private const val TAG = "CastMessagingContext"
+        private val logger = Logger("CastMessagingContext")
         private const val CONTENT_NAMESPACE: String = "urn:x-cast:lyric.cast.content"
         private const val CONTROL_NAMESPACE: String = "urn:x-cast:lyric.cast.control"
     }
@@ -30,15 +30,15 @@ class CastMessagingContext(
 
         val messageContentJson = Json.encodeToString(TextCastMessage(formattedMessage))
 
-        Log.d(TAG, "Sending content message")
-        Log.d(TAG, "Namespace: $CONTENT_NAMESPACE")
-        Log.d(TAG, "Content: $messageContentJson")
+        logger.fine("Sending content message")
+        logger.fine("Namespace: $CONTENT_NAMESPACE")
+        logger.fine("Content: $messageContentJson")
 
         return withContext(mainDispatcher) {
             val castSession =
                 castContext.sessionManager.currentCastSession
             if (castSession == null) {
-                Log.d(TAG, "Message not sent (no session)")
+                logger.fine("Message not sent (no session)")
                 return@withContext
             }
 
@@ -73,14 +73,14 @@ class CastMessagingContext(
     ): Boolean {
         val messageJson = Json.encodeToString(ControlCastMessage(action.toString(), value))
 
-        Log.d(TAG, "Sending control message")
-        Log.d(TAG, "Namespace: $CONTROL_NAMESPACE")
-        Log.d(TAG, "Content: $messageJson")
+        logger.fine("Sending control message")
+        logger.fine("Namespace: $CONTROL_NAMESPACE")
+        logger.fine("Content: $messageJson")
 
         return withContext(mainDispatcher) {
             val castSession = castContext.sessionManager.currentCastSession
             if (castSession == null) {
-                Log.d(TAG, "Message not sent (no session)")
+                logger.fine("Message not sent (no session)")
                 return@withContext false
             }
 

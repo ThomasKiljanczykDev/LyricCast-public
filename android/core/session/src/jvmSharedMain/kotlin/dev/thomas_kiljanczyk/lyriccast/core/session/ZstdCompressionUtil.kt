@@ -3,7 +3,7 @@ package dev.thomas_kiljanczyk.lyriccast.core.session
 import com.github.luben.zstd.Zstd
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
@@ -13,7 +13,7 @@ internal class ZstdCompressionUtil(
     @param:Dispatcher(LyricCastDispatchers.Default) private val defaultDispatcher: CoroutineDispatcher
 ) {
     private companion object {
-        const val TAG = "ZstdCompressionUtil"
+        val logger = Logger("ZstdCompressionUtil")
 
         // Level 3 provides good balance between speed and compression
         const val COMPRESSION_LEVEL = 3
@@ -29,7 +29,7 @@ internal class ZstdCompressionUtil(
             val inputBytes = data.toByteArray(Charsets.UTF_8)
             compress(inputBytes)
         } catch (e: Exception) {
-            logError(TAG, "Failed to compress string", e)
+            logger.error("Failed to compress string", e)
             null
         }
     }
@@ -47,12 +47,12 @@ internal class ZstdCompressionUtil(
             try {
                 Zstd.compress(data, COMPRESSION_LEVEL)
             } catch (e: Exception) {
-                logError(TAG, "Failed to compress data", e)
+                logger.error("Failed to compress data", e)
                 null
             } catch (e: LinkageError) {
                 // Native zstd-jni library unavailable (e.g. on JVM unit tests). Caller falls
                 // back to sending the payload uncompressed; receivers tolerate both forms.
-                logError(TAG, "Native zstd library not available", e)
+                logger.error("Native zstd library not available", e)
                 null
             }
         }
@@ -68,7 +68,7 @@ internal class ZstdCompressionUtil(
             val decompressed = decompress(compressedData)
             decompressed?.toString(Charsets.UTF_8)
         } catch (e: Exception) {
-            logError(TAG, "Failed to decompress to string", e)
+            logger.error("Failed to decompress to string", e)
             null
         }
     }
@@ -83,10 +83,10 @@ internal class ZstdCompressionUtil(
             try {
                 Zstd.decompress(compressedData)
             } catch (e: Exception) {
-                logError(TAG, "Failed to decompress data", e)
+                logger.error("Failed to decompress data", e)
                 null
             } catch (e: LinkageError) {
-                logError(TAG, "Native zstd library not available", e)
+                logger.error("Native zstd library not available", e)
                 null
             }
         }

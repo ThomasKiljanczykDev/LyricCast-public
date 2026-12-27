@@ -36,7 +36,6 @@ import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,8 +49,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.window.core.layout.WindowSizeClass
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.ImportOptions
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
@@ -95,7 +95,7 @@ enum class MainTab(val titleRes: StringResource, val icon: ImageVector) {
     JOIN_SESSION(Res.string.main_activity_tab_join_session, Icons.AutoMirrored.Rounded.Login)
 }
 
-private const val TAG = "MainScreen"
+private val logger = Logger("MainScreen")
 
 /** Clears the bottom navigation bar so the overlaid FAB is not hidden behind it. */
 private val NAV_BAR_FAB_CLEARANCE = 80.dp
@@ -118,7 +118,7 @@ fun MainScreen(
         metroViewModel(viewModelStoreOwner = activity as ViewModelStoreOwner)
     val setlistsViewModel: SetlistsScreenViewModel =
         metroViewModel(viewModelStoreOwner = activity as ViewModelStoreOwner)
-    val pendingImport by viewModel.pendingImport.collectAsState()
+    val pendingImport by viewModel.pendingImport.collectAsStateWithLifecycle()
 
     MainScreen(
         state = viewModel.state,
@@ -266,7 +266,7 @@ fun MainScreen(
                     onExportAll(selectedUri)
                     onHideProgressDialog()
                 } catch (e: Exception) {
-                    logError(TAG, "Error exporting", e)
+                    logger.error("Error exporting", e)
                     onHideProgressDialog()
                 }
             }
@@ -283,7 +283,7 @@ fun MainScreen(
                     onSongsExportSelected(selectedUri)
                     onHideProgressDialog()
                 } catch (e: Exception) {
-                    logError(TAG, "Error exporting", e)
+                    logger.error("Error exporting", e)
                     onHideProgressDialog()
                 }
             }
@@ -300,7 +300,7 @@ fun MainScreen(
                     onSetlistsExportSelected(selectedUri)
                     onHideProgressDialog()
                 } catch (e: Exception) {
-                    logError(TAG, "Error exporting", e)
+                    logger.error("Error exporting", e)
                     onHideProgressDialog()
                 }
             }
@@ -319,7 +319,7 @@ fun MainScreen(
                 if (success) importSuccessfulString else importFailedString
             )
         } catch (e: Exception) {
-            logError(TAG, "Error importing", e)
+            logger.error("Error importing", e)
             onHideProgressDialog()
             snackbarHostState.showSnackbar(importFailedString)
         }

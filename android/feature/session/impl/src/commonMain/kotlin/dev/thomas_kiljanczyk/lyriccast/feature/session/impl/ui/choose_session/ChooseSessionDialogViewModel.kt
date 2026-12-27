@@ -6,8 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logDebug
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.DiscoveryState
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.TransportConfig
@@ -55,7 +54,7 @@ class ChooseSessionDialogViewModel(
     private val payloadTransport: PayloadTransport
 ) : ViewModel() {
     companion object {
-        const val TAG: String = "ChooseSessionDialogModel"
+        val logger = Logger("ChooseSessionDialogModel")
     }
 
     val state: ChooseSessionDialogState
@@ -97,11 +96,11 @@ class ChooseSessionDialogViewModel(
                     selectedEndpointId = event.device.endpointId
                     isConnecting = true
                 }
-                logDebug(TAG, "Picked: ${event.device.deviceName}")
+                logger.fine("Picked: ${event.device.deviceName}")
             }
 
             is ChooseSessionDialogEvent.DiscoveryError -> {
-                logError(TAG, "Failed to start discovering")
+                logger.error("Failed to start discovering")
                 state.hasError = true
             }
         }

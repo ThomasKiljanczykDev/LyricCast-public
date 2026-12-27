@@ -1,12 +1,12 @@
 package dev.thomas_kiljanczyk.lyriccast.core.cast.di
 
 import android.content.Context
-import android.util.Log
 import com.google.android.gms.cast.framework.CastContext
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.cast.CastMessagingContext
 import dev.thomas_kiljanczyk.lyriccast.core.cast.MessageTransport
 import dev.zacsweers.metro.AppScope
@@ -19,7 +19,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 @BindingContainer
 @ContributesTo(AppScope::class)
 object CastModule {
-    private const val TAG = "CastModule"
+    private val logger = Logger("CastModule")
 
     @Provides
     fun provideCastContext(context: Context): CastContext? {
@@ -31,7 +31,7 @@ object CastModule {
         return try {
             CastContext.getSharedInstance(context)
         } catch (e: Exception) {
-            Log.e(TAG, "Cast framework not available", e)
+            logger.error("Cast framework not available", e)
             null
         }
     }

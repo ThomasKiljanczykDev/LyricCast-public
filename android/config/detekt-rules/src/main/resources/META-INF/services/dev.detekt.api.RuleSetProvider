@@ -1,1 +1,2 @@
 dev.thomas_kiljanczyk.lyriccast.detekt.HouseCommentRuleSetProvider
+dev.thomas_kiljanczyk.lyriccast.detekt.HouseImportRuleSetProvider

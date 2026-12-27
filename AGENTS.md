@@ -5,10 +5,10 @@ Machine-facing summary for AI coding agents working in this repo.
 ## What this repo is
 
 **LyricCast** — song-lyrics database + Google Cast presenter for Android. Product overview in
-[`README.md`](README.md).
+[`README.md`](README.md), domain terms in [`GLOSSARY.md`](GLOSSARY.md).
 
-- `android/` — Kotlin / Jetpack Compose client. Metro, Room 3, DataStore (kotlinx ProtoBuf), Navigation 3
-  Compose. `app` + `core/*` + `feature/*`.
+- `android/` — Android client in Kotlin Multiplatform and Compose Multiplatform (targets Android and
+  JVM). Metro, Room 3, DataStore (kotlinx ProtoBuf), Navigation 3. `app` + `core/*` + `feature/*`.
 
 ## Commands (`cd android/`)
 
@@ -33,6 +33,12 @@ Machine-facing summary for AI coding agents working in this repo.
   comments should not exist at all.
 - Never write a comment that narrates the conversation that produced the change (e.g. "as requested",
   "per the user", "phase 2") — `style > ForbiddenComment` in the same config rejects these.
+- **Dependency direction** is `app → feature/*/impl → core/*`. Features do not depend on each other.
+- **Screen state:** a ViewModel exposes a read-only `XxxState`, backed by `mutableStateOf`. Composables
+  collect flows with `collectAsStateWithLifecycle()`.
+- **Logging** goes through `Logger` (`core:common`, `common.logging`).
+- **Tests** use hand-written fakes swapped in through the Metro test graph (`TestAppGraph`); no mocking
+  library.
 - **Multiplatform modules** (`lyriccast.kmp.library`): `commonMain`, `jvmSharedMain` (JDK), `androidMain`.
 - **Strings** of `core:*` and `feature:*` are in `src/commonMain/composeResources`, every shipped locale;
   `:app` uses Android resources. Format arguments are positional (`%1$s`).

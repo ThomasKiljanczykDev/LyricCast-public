@@ -5,7 +5,7 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
@@ -78,7 +78,7 @@ class PendingImportHolder(
                 target.outputStream().use(input::copyTo)
             } ?: error("Could not open input stream for $uri")
         } catch (e: Exception) {
-            logError(TAG, "Failed to copy the incoming file", e)
+            logger.error("Failed to copy the incoming file", e)
             target.delete()
             return@withContext false
         }
@@ -105,7 +105,7 @@ class PendingImportHolder(
     }
 
     private companion object {
-        const val TAG = "PendingImportHolder"
+        val logger = Logger("PendingImportHolder")
         const val IMPORT_DIRECTORY_NAME = "pending-import"
         const val DEFAULT_FILE_NAME = "import.zip"
     }

@@ -3,7 +3,7 @@ package dev.thomas_kiljanczyk.lyriccast.core.sync.use_case
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
 import dev.thomas_kiljanczyk.lyriccast.common.helpers.FileHelper
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DataTransferRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DatabaseTransferData
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.messageRes
@@ -36,7 +36,7 @@ class ImportDataUseCase(
     @param:Dispatcher(LyricCastDispatchers.IO) private val ioDispatcher: CoroutineDispatcher
 ) {
     companion object {
-        private const val TAG = "ImportDataUseCase"
+        private val logger = Logger("ImportDataUseCase")
 
         /** Unknown keys must not fail an archive written by a newer build. */
         private val json = Json { ignoreUnknownKeys = true }
@@ -86,7 +86,7 @@ class ImportDataUseCase(
         } catch (exception: CancellationException) {
             throw exception
         } catch (exception: Exception) {
-            logError(TAG, "Error while importing songs", exception)
+            logger.error("Error while importing songs", exception)
             null
         } ?: return null
 
@@ -129,7 +129,7 @@ class ImportDataUseCase(
         } catch (exception: CancellationException) {
             throw exception
         } catch (exception: Exception) {
-            logError(TAG, "Error while importing data", exception)
+            logger.error("Error while importing data", exception)
             null
         } finally {
             importDir.deleteRecursively()

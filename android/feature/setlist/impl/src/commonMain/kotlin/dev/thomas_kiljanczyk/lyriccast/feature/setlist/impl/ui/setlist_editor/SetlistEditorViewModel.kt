@@ -8,7 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.thomas_kiljanczyk.lyriccast.common.helpers.UUIDv7
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.setlist_editor.GetSetlistNamesUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.setlist_editor.GetSongsByIdsUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.setlist_editor.SaveSetlistUseCase
@@ -32,6 +32,8 @@ import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+
+private val logger = Logger("SetlistEditorViewModel")
 
 interface SetlistEditorState {
     val setlistName: String
@@ -97,7 +99,7 @@ class SetlistEditorViewModel(
             }
 
             is LoadSetlistResult.Error -> {
-                logError("SetlistEditorViewModel", "Failed to load setlist for view: ${result.message}")
+                logger.error("Failed to load setlist for view: ${result.message}")
                 throw IllegalArgumentException("Setlist not found")
             }
         }
@@ -124,7 +126,7 @@ class SetlistEditorViewModel(
             }
 
             is LoadSetlistResult.Error -> {
-                logError("SetlistEditorViewModel", "Failed to load setlist for editing: ${result.message}")
+                logger.error("Failed to load setlist for editing: ${result.message}")
                 editedSetlist = null
             }
         }

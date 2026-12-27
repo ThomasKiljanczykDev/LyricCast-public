@@ -47,7 +47,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.NearbyPermissions
 import dev.thomas_kiljanczyk.lyriccast.core.ui.components.SlidePreview
@@ -67,6 +67,8 @@ import dev.thomas_kiljanczyk.lyriccast.feature.session.impl.ui.shared.preview.Se
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+
+private val logger = Logger("SessionClientScreen")
 
 /** Caps the read-only running order so it never crowds out the slide itself. */
 private val SETLIST_LIST_HEIGHT = 200.dp
@@ -173,7 +175,7 @@ fun SessionClientScreen(
                     //noinspection MissingPermission
                     viewModel.startClient(endpointId)
                 } catch (ex: SecurityException) {
-                    logError("SessionClientScreen", "Failed to start client", ex)
+                    logger.error("Failed to start client", ex)
                     showChooseSessionDialog = false
                     onNavigateUp()
                 }

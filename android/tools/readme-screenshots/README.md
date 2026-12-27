@@ -4,9 +4,7 @@ Renders the screenshots embedded in [`android/README.md`](../../README.md) from 
 screens, so a UI change can be reflected in the docs without anyone opening an emulator. All code
 lives in `src/screenshotTest`; nothing ships in an APK.
 
-This app is not published to any store, so there is no listing-graphics pipeline here -- the
-README is the only consumer of these renders. They are English, phone-sized and dark, one render
-per shot.
+Renders are English, phone-sized and dark.
 
 Demo data comes from
 [`ScreenshotData`](../../core/ui/src/commonMain/kotlin/dev/thomas_kiljanczyk/lyriccast/core/ui/preview/ScreenshotData.kt)

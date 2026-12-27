@@ -1,7 +1,6 @@
 package dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.main
 
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logWarning
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.domain.resources.Res
@@ -18,7 +17,7 @@ class DeleteSongsUseCase(
     private val setlistsRepository: SetlistsRepository
 ) {
     private companion object {
-        const val TAG = "DeleteSongsUseCase"
+        val logger = Logger("DeleteSongsUseCase")
     }
 
     suspend operator fun invoke(
@@ -37,7 +36,7 @@ class DeleteSongsUseCase(
             songsRepository.deleteSongs(songIds)
             DeleteSongsResult.Success(songIds.size)
         } catch (e: Exception) {
-            logError(TAG, "Failed to delete songs", e)
+            logger.error("Failed to delete songs", e)
             DeleteSongsResult.Error(
                 e.message?.let { UiText.DynamicString(it) }
                     ?: UiText.StringResource(Res.string.delete_songs_failed)
@@ -53,7 +52,7 @@ class DeleteSongsUseCase(
             }.toSet()
             songIds.filter { songId -> songId in usedSongIds }
         } catch (e: Exception) {
-            logWarning(TAG, "Failed to check song usage, assuming none are in use", e)
+            logger.warning("Failed to check song usage, assuming none are in use", e)
             // If we can't check usage, assume none are in use to avoid blocking deletion
             // The actual deletion will fail safely at the repository level if there are constraints
             emptyList()

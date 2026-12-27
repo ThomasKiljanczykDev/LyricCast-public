@@ -1,7 +1,6 @@
 package dev.thomas_kiljanczyk.lyriccast.core.sync.use_case
 
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logDebug
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DataTransferRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.messageRes
 import dev.thomas_kiljanczyk.lyriccast.core.model.ImportOptions
@@ -27,7 +26,7 @@ class ReceiveDataViaNearbyUseCase(
     private val dataTransferRepository: DataTransferRepository
 ) {
     companion object {
-        private const val TAG = "ReceiveDataViaNearbyUseCase"
+        private val logger = Logger("ReceiveDataViaNearbyUseCase")
     }
 
     /**
@@ -43,13 +42,13 @@ class ReceiveDataViaNearbyUseCase(
             emit(UiText.StringResource(Res.string.sync_validating_data))
 
             if (syncMessage.version != GmsSyncMessage.CURRENT_VERSION) {
-                logError(TAG, "Unsupported sync message version: ${syncMessage.version}")
+                logger.error("Unsupported sync message version: ${syncMessage.version}")
                 emit(UiText.StringResource(Res.string.sync_error_version_mismatch))
                 return@flow
             }
 
             if (syncMessage.songDtos == null) {
-                logError(TAG, "Received sync message with no data")
+                logger.error("Received sync message with no data")
                 emit(UiText.StringResource(Res.string.sync_error_no_data))
                 return@flow
             }
@@ -58,7 +57,7 @@ class ReceiveDataViaNearbyUseCase(
 
             val transferData = syncMessage.toTransferData()
 
-            logDebug(TAG, "Importing sync data with ${transferData.songDtos?.size ?: 0} songs, " +
+            logger.fine("Importing sync data with ${transferData.songDtos?.size ?: 0} songs, " +
                 "${transferData.categoryDtos?.size ?: 0} categories, " +
                 "${transferData.setlistDtos?.size ?: 0} setlists")
 
@@ -68,7 +67,7 @@ class ReceiveDataViaNearbyUseCase(
 
             emit(UiText.StringResource(Res.string.sync_import_successful))
         } catch (e: Exception) {
-            logError(TAG, "Error importing sync data", e)
+            logger.error("Error importing sync data", e)
             emit(UiText.StringResource(Res.string.sync_error_import_failed))
         }
     }

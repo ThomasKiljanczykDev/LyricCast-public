@@ -21,4 +21,4 @@ The data, domain and UI layers do not depend on Android by nature. An Android-on
 - The `jvm` target fails the build on Android SDK usage in shared source sets.
 - With no non-JVM target, the compiler accepts JDK APIs in `commonMain`. The detekt rule covers imports, not fully qualified names.
 - CI runs `jvmTest` and `testAndroidHostTest` beside `testDebugUnitTest`.
-- An iOS target requires `actual` declarations for each `jvmSharedMain` file.
+- A non-JVM target requires `actual` declarations for each `jvmSharedMain` file.

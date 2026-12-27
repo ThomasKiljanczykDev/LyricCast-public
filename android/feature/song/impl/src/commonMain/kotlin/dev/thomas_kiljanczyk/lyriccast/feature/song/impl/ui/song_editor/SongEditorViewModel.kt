@@ -8,7 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.shared.GetCategoriesWithNullOptionUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.song_editor.GetSongTitlesUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.song_editor.ValidateSongTitleUseCase
@@ -77,7 +77,7 @@ class SongEditorViewModel(
 ) : ViewModel() {
 
     private companion object {
-        const val TAG = "SongEditorModel"
+        val logger = Logger("SongEditorModel")
     }
 
     private var songId: Uuid? = null
@@ -220,7 +220,7 @@ class SongEditorViewModel(
             }
 
             is LoadSongResult.Error -> {
-                logError(TAG, "Failed to load song: ${result.message}")
+                logger.error("Failed to load song: ${result.message}")
             }
         }
     }
