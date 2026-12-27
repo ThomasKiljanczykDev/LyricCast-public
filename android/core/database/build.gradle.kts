@@ -12,6 +12,20 @@ android {
 
     namespace = "dev.thomas_kiljanczyk.lyriccast.core.database"
 
+    // Phones only: the database depends on the API level, not on the screen. See :app for the ATD constraints.
+    @Suppress("UnstableApiUsage")
+    testOptions.managedDevices.localDevices {
+        listOf(30, 36).forEach { level ->
+            create("pixel2Api$level") {
+                device = "Pixel 2"
+                apiLevel = level
+                systemImageSource = "aosp-atd"
+                require64Bit = true
+                testedAbi = "x86_64"
+            }
+        }
+    }
+
     room {
         schemaDirectory("$projectDir/schemas")
     }
