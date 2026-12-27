@@ -1,0 +1,25 @@
+package dev.thomas_kiljanczyk.lyriccast.core.model
+
+data class ImportOptions(
+    val deleteAll: Boolean = false,
+    val replaceOnConflict: Boolean = false,
+    val colors: IntArray = intArrayOf()
+) {
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is ImportOptions) return false
+
+        if (deleteAll != other.deleteAll) return false
+        if (replaceOnConflict != other.replaceOnConflict) return false
+        if (!colors.contentEquals(other.colors)) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        var result = deleteAll.hashCode()
+        result = 31 * result + replaceOnConflict.hashCode()
+        result = 31 * result + colors.contentHashCode()
+        return result
+    }
+}

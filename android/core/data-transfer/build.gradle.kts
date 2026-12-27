@@ -1,21 +1,16 @@
 plugins {
-    alias(libs.plugins.lyriccast.android.library)
+    alias(libs.plugins.lyriccast.kmp.library)
     alias(libs.plugins.kotlin.serialization)
 }
 
-android {
-    defaultConfig {
-        consumerProguardFiles("consumer-rules.pro")
+kotlin {
+    android {
+        namespace = "dev.thomas_kiljanczyk.lyriccast.datatransfer"
     }
-
-    namespace = "dev.thomas_kiljanczyk.lyriccast.datatransfer"
-}
-
-dependencies {
-    implementation(libs.kotlinx.serialization.json)
-
-    implementation(projects.core.common)
-
-    testImplementation(libs.junit)
-    testImplementation(libs.google.truth)
+    sourceSets {
+        commonMain.dependencies {
+            implementation(projects.core.common)
+            implementation(libs.kotlinx.serialization.json)
+        }
+    }
 }
