@@ -1,14 +1,10 @@
 plugins {
     alias(libs.plugins.lyriccast.kmp.library)
     alias(libs.plugins.lyriccast.metro)
+    alias(libs.plugins.lyriccast.compose.resources)
 }
 
 kotlin {
-    android {
-        // Import progress messages.
-        androidResources.enable = true
-    }
-
     sourceSets {
         commonMain.dependencies {
             implementation(projects.core.common)

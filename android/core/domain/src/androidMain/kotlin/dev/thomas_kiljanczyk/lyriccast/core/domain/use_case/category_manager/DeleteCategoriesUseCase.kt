@@ -3,7 +3,8 @@ package dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.category_manager
 import android.util.Log
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.CategoriesRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
-import dev.thomas_kiljanczyk.lyriccast.core.domain.R
+import dev.thomas_kiljanczyk.lyriccast.core.domain.resources.Res
+import dev.thomas_kiljanczyk.lyriccast.core.domain.resources.category_manager_delete_failed
 import dev.thomas_kiljanczyk.lyriccast.core.model.DeleteCategoriesResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.zacsweers.metro.Inject
@@ -29,7 +30,7 @@ class DeleteCategoriesUseCase(
             Log.e("DeleteCategoriesUseCase", "Failed to delete categories", e)
             DeleteCategoriesResult.Error(
                 e.message?.let { UiText.DynamicString(it) }
-                    ?: UiText.StringResource(R.string.category_manager_delete_failed)
+                    ?: UiText.StringResource(Res.string.category_manager_delete_failed)
             )
         }
     }

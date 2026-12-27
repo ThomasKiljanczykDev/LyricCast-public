@@ -1,18 +1,15 @@
 plugins {
-    alias(libs.plugins.lyriccast.android.library)
-    alias(libs.plugins.lyriccast.compose.library)
+    alias(libs.plugins.lyriccast.kmp.compose)
 }
 
-android {
-    namespace = "dev.thomas_kiljanczyk.lyriccast.core.designsystem"
-}
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            api(projects.core.model)
 
-dependencies {
-    api(projects.core.model)
-
-    api(libs.androidx.compose.material3)
-    api(libs.androidx.compose.ui)
-    api(libs.androidx.compose.ui.graphics)
-    api(libs.androidx.compose.ui.tooling.preview)
-    debugApi(libs.androidx.compose.ui.tooling)
+            api(libs.compose.material3)
+            api(libs.compose.ui)
+            api(libs.compose.ui.tooling.preview)
+        }
+    }
 }

@@ -8,8 +8,18 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ColorOption
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ControlButtonHeightOption
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ThemeOption
-import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.LanguageOption
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.Res
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_color_blue
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_color_red
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_color_white
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_controls_buttons_height_large
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_controls_buttons_height_medium
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_controls_buttons_height_small
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_language_system
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_theme_dark
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_theme_light
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_theme_system
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.ui.MutableSettingsState
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.ui.SettingsScreen
 import kotlinx.collections.immutable.toImmutableList
@@ -29,42 +39,42 @@ class SettingsScreenshotTest {
                         language = LanguageOption.SYSTEM
                         languageOptions = listOf(
                             LanguageOption.SYSTEM to
-                                UiText.StringResource(R.string.preference_language_system),
+                                UiText.StringResource(Res.string.preference_language_system),
                             LanguageOption("en") to UiText.DynamicString("English"),
                             LanguageOption("pl") to UiText.DynamicString("Polski")
                         ).toImmutableList()
                         theme = ThemeOption.SYSTEM
                         themeOptions = listOf(
                             ThemeOption.SYSTEM to
-                                UiText.StringResource(R.string.preference_theme_system),
+                                UiText.StringResource(Res.string.preference_theme_system),
                             ThemeOption.LIGHT to
-                                UiText.StringResource(R.string.preference_theme_light),
+                                UiText.StringResource(Res.string.preference_theme_light),
                             ThemeOption.DARK to
-                                UiText.StringResource(R.string.preference_theme_dark)
+                                UiText.StringResource(Res.string.preference_theme_dark)
                         ).toImmutableList()
                         buttonHeight = ControlButtonHeightOption.SMALL
                         buttonHeightOptions = listOf(
                             ControlButtonHeightOption.SMALL to
                                 UiText.StringResource(
-                                    R.string.preference_controls_buttons_height_small
+                                    Res.string.preference_controls_buttons_height_small
                                 ),
                             ControlButtonHeightOption.MEDIUM to
                                 UiText.StringResource(
-                                    R.string.preference_controls_buttons_height_medium
+                                    Res.string.preference_controls_buttons_height_medium
                                 ),
                             ControlButtonHeightOption.LARGE to
                                 UiText.StringResource(
-                                    R.string.preference_controls_buttons_height_large
+                                    Res.string.preference_controls_buttons_height_large
                                 )
                         ).toImmutableList()
                         isBlankEnabled = false
                         backgroundColor = ColorOption.BLACK
                         fontColor = ColorOption.WHITE
                         colorOptions = listOf(
-                            ColorOption.RED to UiText.StringResource(R.string.preference_color_red),
+                            ColorOption.RED to UiText.StringResource(Res.string.preference_color_red),
                             ColorOption.WHITE to
-                                UiText.StringResource(R.string.preference_color_white),
-                            ColorOption.BLUE to UiText.StringResource(R.string.preference_color_blue)
+                                UiText.StringResource(Res.string.preference_color_white),
+                            ColorOption.BLUE to UiText.StringResource(Res.string.preference_color_blue)
                         ).toImmutableList()
                         maxFontSize = 90
                         isLoading = false

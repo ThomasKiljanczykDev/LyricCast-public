@@ -11,8 +11,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
-import androidx.test.platform.app.InstrumentationRegistry
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.CategoriesRepository
+import dev.thomas_kiljanczyk.lyriccast.core.model.resolve
 import dev.thomas_kiljanczyk.lyriccast.core.ui.testing.TestTags
 import dev.thomas_kiljanczyk.lyriccast.feature.category.impl.ui.colorItems
 import dev.thomas_kiljanczyk.lyriccast.modules.TestGraphRule
@@ -48,9 +48,7 @@ class AddCategoryComposeTest {
 
     @Test
     fun categoryIsAdded() = runTest {
-        val colorName = colorItems[0].name.toString(
-            InstrumentationRegistry.getInstrumentation().targetContext
-        )
+        val colorName = colorItems[0].name.resolve()
 
         composeTestRule
             .onNodeWithTag(TestTags.ADD_CATEGORY_BUTTON)

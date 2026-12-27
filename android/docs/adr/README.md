@@ -6,3 +6,4 @@
 - [0004. Navigation 3](0004-navigation-3.md)
 - [0005. Persistence on multiplatform libraries](0005-persistence-on-multiplatform-libraries.md)
 - [0006. Kotlin Multiplatform with Android and JVM targets](0006-kotlin-multiplatform.md)
+- [0007. Compose Multiplatform and composeResources](0007-compose-multiplatform.md)
