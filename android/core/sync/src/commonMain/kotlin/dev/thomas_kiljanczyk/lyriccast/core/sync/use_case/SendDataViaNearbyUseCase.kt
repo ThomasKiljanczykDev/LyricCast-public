@@ -2,8 +2,7 @@ package dev.thomas_kiljanczyk.lyriccast.core.sync.use_case
 
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logDebug
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DataTransferRepository
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.ConnectionState
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
@@ -38,7 +37,7 @@ class SendDataViaNearbyUseCase(
     @param:Dispatcher(LyricCastDispatchers.IO) private val ioDispatcher: CoroutineDispatcher
 ) {
     companion object {
-        private const val TAG = "SendDataViaNearbyUseCase"
+        private val logger = Logger("SendDataViaNearbyUseCase")
         private val CONNECTION_TIMEOUT = 60.seconds
     }
 
@@ -54,7 +53,7 @@ class SendDataViaNearbyUseCase(
 
         emit(Res.string.sync_starting_broadcast)
 
-        logDebug(TAG, "Waiting for receiver device to connect...")
+        logger.fine("Waiting for receiver device to connect...")
         emit(Res.string.sync_connecting)
 
         val connected = withTimeoutOrNull(CONNECTION_TIMEOUT) {
@@ -64,21 +63,21 @@ class SendDataViaNearbyUseCase(
                     .first()
                 true
             } catch (e: Exception) {
-                logError(TAG, "Error waiting for connection", e)
+                logger.error("Error waiting for connection", e)
                 false
             }
         }
 
         if (connected != true) {
-            logError(TAG, "No receiver device connected within timeout period")
+            logger.error("No receiver device connected within timeout period")
             throw SyncTimeoutException("No device connected for sync - advertising expired")
         }
 
-        logDebug(TAG, "Receiver device connected, proceeding with sync")
+        logger.fine("Receiver device connected, proceeding with sync")
 
         val syncMessage = exportData.toSyncMessage(deviceName)
 
-        logDebug(TAG, "Sending sync data with ${exportData.songDtos?.size ?: 0} songs, " +
+        logger.fine("Sending sync data with ${exportData.songDtos?.size ?: 0} songs, " +
             "${exportData.categoryDtos?.size ?: 0} categories, " +
             "${exportData.setlistDtos?.size ?: 0} setlists")
 

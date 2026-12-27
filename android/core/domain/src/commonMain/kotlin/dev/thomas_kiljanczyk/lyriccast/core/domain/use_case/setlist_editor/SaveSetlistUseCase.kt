@@ -1,6 +1,6 @@
 package dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.setlist_editor
 
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.domain.resources.Res
 import dev.thomas_kiljanczyk.lyriccast.core.domain.resources.setlist_editor_enter_name
@@ -21,7 +21,7 @@ class SaveSetlistUseCase(
     private val validateSetlistNameUseCase: ValidateSetlistNameUseCase
 ) {
     private companion object {
-        const val TAG = "SaveSetlistUseCase"
+        val logger = Logger("SaveSetlistUseCase")
     }
 
     suspend operator fun invoke(
@@ -61,7 +61,7 @@ class SaveSetlistUseCase(
             setlistsRepository.upsertSetlist(setlist)
             SaveSetlistResult.Success(setlist)
         } catch (e: Exception) {
-            logError(TAG, "Failed to save setlist", e)
+            logger.error("Failed to save setlist", e)
             SaveSetlistResult.Error(
                 e.message?.let { UiText.DynamicString(it) }
                     ?: UiText.StringResource(Res.string.setlist_editor_save_failed)

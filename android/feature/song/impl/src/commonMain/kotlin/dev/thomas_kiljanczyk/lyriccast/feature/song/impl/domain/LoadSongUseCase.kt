@@ -1,8 +1,7 @@
 
 package dev.thomas_kiljanczyk.lyriccast.feature.song.impl.domain
 
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logDebug
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.model.LoadSongResult
@@ -18,7 +17,7 @@ class LoadSongUseCase(
     private val songsRepository: SongsRepository
 ) {
     private companion object {
-        const val TAG = "LoadSongUseCase"
+        val logger = Logger("LoadSongUseCase")
     }
 
     suspend operator fun invoke(songId: Uuid): LoadSongResult {
@@ -28,7 +27,7 @@ class LoadSongUseCase(
                     UiText.StringResource(Res.string.song_editor_song_not_found)
                 )
 
-            logDebug(TAG, "Loaded song: $song")
+            logger.fine("Loaded song: $song")
 
             val sections = song.presentation.map { sectionName ->
                 val content = song.lyricsMap[sectionName] ?: ""
@@ -40,7 +39,7 @@ class LoadSongUseCase(
                 sections = sections
             )
         } catch (e: Exception) {
-            logError(TAG, "Failed to load song", e)
+            logger.error("Failed to load song", e)
             LoadSongResult.Error(
                 e.message?.let { UiText.DynamicString(it) }
                     ?: UiText.StringResource(Res.string.song_editor_load_failed)

@@ -207,3 +207,10 @@ comments-house:
   ExcessiveComment:
     active: true
     maxLines: 4
+
+imports-house:
+  RestrictedImport:
+    active: true
+    # Log through common.logging.Logger; collect flows with collectAsStateWithLifecycle.
+    imports: [ 'android.util.Log', 'androidx.compose.runtime.collectAsState' ]
+    excludes: [ '**/common/logging/Logger.android.kt' ]

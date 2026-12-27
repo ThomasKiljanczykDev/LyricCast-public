@@ -13,16 +13,13 @@ This is the Android client for the *LyricCast* app.
 
 ## Song lyrics database
 
-*LyricCast* allows you to create an on-device database of song lyrics and setlists.
-The app supports importing and exporting the full or parts of the database to and from a file.
-Android Room is used as a database to store the data on-device.
+Songs, categories and setlists are stored on the device in a Room database and can be imported from
+and exported to files.
 
 ### Categories
 
-The app lets you create categories which are used to organize songs.
-Category manager is accessible through the action menu on the main screen.
-You can name the category and set a color for easier identification.
-Category name must be unique.
+Categories group songs. The category manager is in the action menu of the main screen. A category has
+a unique name and a color.
 
 <p float="left">
   <img src="docs/images/LyricCast-categories-1.png" alt="Category Editor - category list" height="640">
@@ -31,10 +28,8 @@ Category name must be unique.
 
 ### Songs
 
-The app includes a song editor that allows you to create and edit songs.
-The song editor allows you to set the song title, assign a category, and add lyrics.
-Lyrics are split in sections which can be then shown on the screen one after another.
-Song title must be unique.
+The song editor sets the title, category and lyrics. Lyrics are split into sections, shown on the
+screen one at a time. Song titles are unique.
 
 <p float="left">
   <img src="docs/images/LyricCast-songs-1.png" alt="Songs - song list" height="640">
@@ -43,15 +38,9 @@ Song title must be unique.
 
 ### Setlists
 
-Songs can be grouped into a setlist.
-A setlist can be created using the floating action button on the main screen or by selecting
-multiple song and creating
-an 'ad-hoc' setlist.
-The setlist editor allows you to set the setlist name and add songs.
-Songs can be reordered by dragging them using the handle on the right side.
-You can also duplicate songs withing the setlist by long pressing the song and selecting 'Duplicate'
-in the action menu.
-Setlist name must be unique.
+A setlist is created from the floating action button on the main screen, or from a selection of
+songs. In the setlist editor, songs are reordered by their drag handle and duplicated from the menu
+opened by a long press. Setlist names are unique.
 
 <p float="left">
   <img src="docs/images/LyricCast-setlists-1.png" alt="Setlists - setlist list" height="640">
@@ -60,31 +49,19 @@ Setlist name must be unique.
 
 ### Import/Export
 
-To ease up the process of creating and managing the database, the app supports importing and
-exporting the full or parts
-of the database to and from a file.
-The app supports its own JSON based file format
-and [OpenSong](https://opensong.org/development/file-formats/) to allow
-the users to import their existing databases.
-You can instruct the app to replace your current database on import or replace song lyrics and
-setlists on conflict.
-The default import behavior is to ignore conflicts and import only new songs and setlists.
+The whole database or a part of it is imported from or exported to a file, in the LyricCast JSON
+format or in [OpenSong](https://opensong.org/development/file-formats/) format. Import can replace the
+database or overwrite conflicting songs and setlists; by default it adds only new ones.
 
-Files can be imported either through the in-app file picker, by opening a `.zip`/`.xml` export
-directly from a file manager or another app's share sheet, or via a `lyriccast://` deep link -- in
-every case the format is still confirmed explicitly in the import dialog before anything is
-written to the database.
+A file is opened from the in-app file picker, from a file manager or share sheet (`.zip`/`.xml`), or
+through a `lyriccast://` deep link. The import dialog confirms the format before anything is written.
 
 <img src="docs/images/LyricCast-import-1.png" alt="Import Dialog" height="640">
 
 ## Cast lyrics using Google Cast.
 
-*LyricCast* allows you to cast lyrics to your TV screen using Google Cast.
-The functionality is accessible through the ubiquitous Cast button in the app bar.
-Song lyrics will be cast after selecting a songs or setlist on the main screen.
-You can blank the screen from the song/setlist controls if need be.
-
-The cast lyrics will be automatically resized to fit the screen with a maximum font size set in the
+The Cast button in the app bar connects to a device. Selecting a song or setlist casts its lyrics,
+and the controls can blank the screen. Text is resized to fit, up to the maximum font size from the
 settings.
 
 <p float="left">
@@ -94,11 +71,9 @@ settings.
 
 ## Start a session and let others join in.
 
-*LyricCast* allows you to start a session and let others join in.
-When joining a session you will see the lyrics that are currently being cast by the session host.
-The session feature is based
-on [Nearby Connections API](https://developers.google.com/nearby/connections/overview).
-A session host cannot join another session.
+A host starts a session; devices that join it show the lyrics the host is casting. Sessions use the
+[Nearby Connections API](https://developers.google.com/nearby/connections/overview). A host cannot
+join another session.
 
 <p float="left">
   <img src="docs/images/LyricCast-session-1.png" alt="Session - choose session dialog" height="640">
@@ -116,9 +91,6 @@ its slides, steps and text (`app/.../tutorial/`), the anchor keys (`core/ui/.../
 and the "show onboarding?" decision (`core/model/.../onboarding/OnboardingDecision.kt`).
 
 ## Settings
-
-*LyricCast* allows you to customize the app through the settings screen.
-The settings screen consists of multiple sections.
 
 <img src="docs/images/LyricCast-settings-1.png" alt="Settings" height="640">
 
@@ -161,34 +133,24 @@ The `debug` and `release` build variants can be built and run.
 
 # Architecture
 
-*LyricCast* is designed to work entirely on-device.
-That being said any external library that requires internet connection might send data to the
-internet (i.e. `Firebase`,
-`Google Cast SDK`).
+Data is stored on the device. Third-party SDKs (Firebase, Google Cast) can send data over the
+internet.
 
 ## Project structure
 
-The app follows a Now-in-Android-style modularization: a thin `app` module wires together
-independent `core` and `feature` modules through Metro, with shared Gradle setup centralized in a
-composite `build-logic` build.
+Modules are configured by the convention plugins in `build-logic`, and depend in one direction:
+`app → feature/*/impl → core/*`. Libraries are Kotlin Multiplatform modules with Android and JVM
+targets; platform code is in `androidMain`.
 
-This project consists of:
-
-* `build-logic/convention` - shared Gradle convention plugins (Android library/application, Compose,
-  Metro, etc.) applied by every module instead of copy-pasted `build.gradle.kts` boilerplate
-* `app` - the application shell: app-level DI wiring, the `NavDisplay` that stitches feature routes
-  together, and `MainActivity` (theme, deep-link/file-open intent consumption)
-* `core/*` - foundation and cross-cutting modules with no feature-specific UI, e.g. `common`,
-  `model`, `database` (Room 3), `data`, `domain`, `data-transfer` (LyricCast/OpenSong format
-  converters), `designsystem`, `ui`, `session`, `nearby`, `cast`, `playback`,
-  `navigation` (back stack and deep links), `sync` (import plumbing), plus `testing`/`data-test` and the
-  `*-test` fixture modules used by the modules above
-* `feature/*/impl` - one module per user-facing feature area (`category`, `main`, `session`,
-  `setlist`, `settings`, `song`), each owning its own screens, ViewModels, and navigation routes
-* `baselineprofile` - macrobenchmark module generating a baseline profile for the `app` module
-* `tools/readme-screenshots` - a Compose Screenshot Testing module that renders the screenshots on
-  this page from the app's real composables (see [Testing](#testing) below); it ships no code to
-  users
+* `app` - DI graph, the `NavDisplay` that joins feature routes, `MainActivity`
+* `core/*` - `common`, `model`, `database` (Room 3), `data`, `domain`, `data-transfer` (LyricCast and
+  OpenSong formats), `designsystem`, `ui`, `navigation`, `session`, `nearby`, `cast`, `playback`,
+  `sync`, and the test modules `testing`, `data-test`, `nearby-test`, `cast-test`
+* `feature/*/impl` - `category`, `main`, `session`, `setlist`, `settings`, `song`; screens, ViewModels
+  and routes
+* `baselineprofile` - generates the baseline profile of `app`
+* `tools/readme-screenshots` - renders the screenshots on this page
+* `config/detekt-rules` - project detekt rules
 
 ## Architecture components
 
@@ -219,90 +181,47 @@ For development use the `debug` variant. For UI performance testing use the `rel
 
 # Testing
 
-To facilitate testing of components, **LyricCast** uses dependency injection with
-[Metro](https://github.com/ZacSweers/metro).
-
-## Test Architecture
-
-Most data layer components are defined as interfaces.
-Then, concrete implementations (with various dependencies) are bound to provide those interfaces to
-other components in the app.
-In tests, **LyricCast** notably does _not_ use any mocking libraries.
-Instead, the production implementations can be replaced with test doubles replacing bindings in the instrumented test graph
-(or via manual constructor injection for `ViewModel` tests).
-
-`core/testing` and `core/data-test` (plus the `core/nearby-test` and `core/cast-test` fixture
-modules) hold the shared test doubles: fake repository implementations
-(`SongsRepositoryFakeImpl`, `CategoriesRepositoryFakeImpl`, `SetlistsRepositoryFakeImpl`,
-`DataTransferRepositoryFakeImpl`). Fakes and `TestDispatchersModule` override production bindings in
-`TestAppGraph`; `TestGraphRule` creates a new graph for each test.
+Dependency injection uses [Metro](https://github.com/ZacSweers/metro). Tests use no mocking library:
+fakes from the test modules replace production bindings in the test graph (`TestAppGraph`, one new
+graph per test through `TestGraphRule`), or are passed to a `ViewModel` constructor.
 
 ## Compose Testing
 
-**LyricCast** uses [Compose Testing](https://developer.android.com/jetpack/compose/testing) for UI
-tests:
-
-* **Compose Test Rule** - Uses `createAndroidComposeRule<MainActivity>()` for full app testing
-* **Semantic tree testing** - Tests interact with UI elements using semantics rather than
-  implementation details
-* **Fake implementations** - Repository fakes back the database with an in-memory `MutableList`
-  for predictable test data
-* **Test graph** - fake repositories override production bindings
-
-### Test Examples
-
-* **FilterSongsComposeTest** / **FilterSetlistsComposeTest** - Test song/setlist filtering
-* **NavigationTabComposeTest** - Tests tab navigation between Songs and Setlists
-* **DeleteSongComposeTest** / **DeleteSetlistComposeTest** - Test deletion functionality
+Instrumented tests use [Compose Testing](https://developer.android.com/develop/ui/compose/testing)
+against `MainActivity`, with in-memory fake repositories.
 
 ## Screenshot Testing
 
-Every screenshot on this page is rendered by `tools/readme-screenshots` with [Compose Screenshot
-Testing](https://developer.android.com/studio/preview/compose-screenshot-testing), against the real
-production composables and the shared `ScreenshotData` fixtures -- English, phone, dark theme. A
-screen change is reflected in the docs by re-running the renderer and copying the PNGs over, no
-emulator involved; see [its README](tools/readme-screenshots/README.md) for the command and the
-render-to-file mapping. It contributes no code to the shipped app.
+[`tools/readme-screenshots`](tools/readme-screenshots/README.md) renders the screenshots on this page
+from the app's composables with [Compose Screenshot
+Testing](https://developer.android.com/studio/preview/compose-screenshot-testing). It needs no
+emulator and ships no code in the app.
 
 ## Test Structure
 
-Unit tests live alongside the module they test (`core/*/src/test`, `feature/*/impl/src/test`).
-Instrumented Compose UI tests live in `app/src/androidTest`. CI (`ci-android.yml`) runs
-lint/detekt/unit tests on every push and pull request, plus an instrumented test matrix on Gradle
-Managed Devices.
+| Tests | Location |
+| --- | --- |
+| Shared unit tests | `core/*/src/commonTest`, `src/jvmSharedTest` |
+| Host tests | `src/androidHostTest`, `src/jvmTest` |
+| Database device tests | `core/database/src/androidDeviceTest` |
+| App UI tests | `app/src/androidTest` |
 
-To run the tests go to the corresponding module and run the whole test directory or selected tests
-using the IDE.
+`./gradlew test` runs the JVM and host tests. CI (`ci-android.yml`) runs lint, detekt and unit tests
+on pull requests and pushes to `main`, and instrumented tests on Gradle Managed Devices for pull
+requests.
 
 # UI
 
-The app is built entirely with [Jetpack Compose](https://developer.android.com/jetpack/compose)
-following [Material 3 guidelines](https://m3.material.io/). The declarative UI approach provides
-better performance, maintainability, and follows modern Android development best practices.
+The UI uses [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/) and
+[Material 3](https://m3.material.io/).
 
-## Architecture
-
-**LyricCast** uses Jetpack Compose for all UI components:
-
-* **Navigation 3** - For screen navigation and deep linking between songs, setlists, and
-  settings
-* **Material 3 Components** - Cards, buttons, dropdowns, text fields, and floating action buttons
-* **State management** - Reactive UI using `remember`, `mutableStateOf`, and `collectAsState` with
-  ViewModels
-* **Custom components** - Reusable Compose components for lyrics display, song lists, and category
-  management
-* **Theming** - Complete Material 3 theming system with dynamic color support
+* **Navigation 3** - navigation and deep links
+* **State** - ViewModels expose read-only state holders backed by `mutableStateOf`
+* **Strings** - `composeResources` in `core` and `feature` modules
 
 ## Themes
 
-The app supports Material 3 theming with two color schemes:
-
-* **Dynamic color** - Uses colors based on
-  the [user's current color theme](https://material.io/blog/announcing-material-you) (Android 12+)
-* **Default theme** - Uses predefined Material 3 colors when dynamic color is not supported
-
-Both themes support dark mode with proper contrast ratios and accessibility considerations. The
-Compose theming system ensures consistent styling across all screens and components.
+Light and dark color schemes, with dynamic color on Android 12 and higher.
 
 # Support
 

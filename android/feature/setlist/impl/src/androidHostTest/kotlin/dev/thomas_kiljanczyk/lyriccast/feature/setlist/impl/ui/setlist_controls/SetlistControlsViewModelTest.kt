@@ -33,7 +33,7 @@ class SetlistControlsViewModelTest {
 
         val viewModel = SetlistControlsViewModel(SetlistsRepositoryFakeImpl(), controller)
 
-        assertThat(viewModel.state.value.songTitle).isEqualTo("Before")
+        assertThat(viewModel.state.playbackState.songTitle).isEqualTo("Before")
     }
 
     @Test
@@ -42,7 +42,7 @@ class SetlistControlsViewModelTest {
 
         controller.state.value = PlaybackState(currentSlide = 2, isBlanked = false)
 
-        assertThat(viewModel.state.value).isEqualTo(PlaybackState(currentSlide = 2, isBlanked = false))
+        assertThat(viewModel.state.playbackState).isEqualTo(PlaybackState(currentSlide = 2, isBlanked = false))
     }
 
     private class FakePlaybackController : PlaybackController {

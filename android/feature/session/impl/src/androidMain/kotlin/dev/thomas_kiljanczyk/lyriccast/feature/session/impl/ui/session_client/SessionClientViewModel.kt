@@ -10,8 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logDebug
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.ClientConnectionEvent
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.TransportConfig
@@ -74,7 +73,7 @@ class SessionClientViewModel(
     private val context: Application
 ) : ViewModel() {
     companion object {
-        private const val TAG = "SessionClientModel"
+        private val logger = Logger("SessionClientModel")
     }
 
     val state: SessionClientState
@@ -119,7 +118,7 @@ class SessionClientViewModel(
     }
 
     private suspend fun handlePayload(receivedPayload: ReceivedPayload) {
-        logDebug(TAG, "Received payload from ${receivedPayload.endpointId}")
+        logger.fine("Received payload from ${receivedPayload.endpointId}")
 
         val message =
             codec.decodeOrNull<SessionClientMessage<ShowLyricsContent>>(receivedPayload.payload)
@@ -159,13 +158,13 @@ class SessionClientViewModel(
 
             payloadTransport.startClient(endpointId, deviceName, TransportConfig.Session)
         } catch (ex: SecurityException) {
-            logError(TAG, "Failed to get device name", ex)
+            logger.error("Failed to get device name", ex)
             state.connectionState = ConnectionState.FAILED
         }
     }
 
     fun stopClient() {
         payloadTransport.stopAllEndpoints()
-        logDebug(TAG, "Client disconnected")
+        logger.fine("Client disconnected")
     }
 }

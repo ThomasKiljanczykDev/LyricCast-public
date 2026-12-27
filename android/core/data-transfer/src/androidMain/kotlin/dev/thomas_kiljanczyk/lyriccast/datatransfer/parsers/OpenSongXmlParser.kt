@@ -1,8 +1,8 @@
 package dev.thomas_kiljanczyk.lyriccast.datatransfer.parsers
 
-import android.util.Log
 import android.util.Xml
 import dev.thomas_kiljanczyk.lyriccast.common.helpers.FileHelper
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.datatransfer.models.OpenSongDto
 import dev.thomas_kiljanczyk.lyriccast.datatransfer.models.SongDto
 import java.io.File
@@ -13,7 +13,7 @@ import org.xmlpull.v1.XmlPullParserException
 internal class OpenSongXmlParser(filesDir: File) : ImportSongXmlParser(filesDir) {
 
     companion object {
-        const val TAG = "OpenSongXmlParser"
+        val logger = Logger("OpenSongXmlParser")
     }
 
     override fun parseZip(inputStream: InputStream): Set<SongDto> {
@@ -25,7 +25,7 @@ internal class OpenSongXmlParser(filesDir: File) : ImportSongXmlParser(filesDir)
         val result: MutableSet<SongDto> = mutableSetOf()
         for (file1 in fileList1) {
             if (!file1.isDirectory) {
-                Log.v(TAG, file1.canonicalPath)
+                logger.fine(file1.canonicalPath)
                 file1.inputStream().use { result.add(parse(it)) }
                 continue
             }
@@ -36,7 +36,7 @@ internal class OpenSongXmlParser(filesDir: File) : ImportSongXmlParser(filesDir)
                 if (file2.isDirectory) {
                     continue
                 }
-                Log.v(TAG, "Parsing file at ${file2.canonicalPath}")
+                logger.fine("Parsing file at ${file2.canonicalPath}")
                 val song = file2.inputStream().use { parse(it, category) }
                 result.add(song)
             }
@@ -52,7 +52,7 @@ internal class OpenSongXmlParser(filesDir: File) : ImportSongXmlParser(filesDir)
         try {
             parser.nextTag()
         } catch (e: XmlPullParserException) {
-            Log.e(TAG, "Encountered error for song in '$category' category")
+            logger.error("Encountered error for song in '$category' category")
             throw e
         }
         parser.require(XmlPullParser.START_TAG, null, "song")

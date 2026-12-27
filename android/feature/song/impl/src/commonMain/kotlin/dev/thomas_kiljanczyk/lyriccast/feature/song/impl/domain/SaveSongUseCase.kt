@@ -2,7 +2,7 @@
 package dev.thomas_kiljanczyk.lyriccast.feature.song.impl.domain
 
 import dev.thomas_kiljanczyk.lyriccast.common.helpers.UUIDv7
-import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
+import dev.thomas_kiljanczyk.lyriccast.common.logging.Logger
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.song_editor.ValidateSongTitleUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
@@ -26,7 +26,7 @@ class SaveSongUseCase(
     private val validateSongTitleUseCase: ValidateSongTitleUseCase
 ) {
     private companion object {
-        const val TAG = "SaveSongUseCase"
+        val logger = Logger("SaveSongUseCase")
     }
 
     suspend operator fun invoke(
@@ -80,7 +80,7 @@ class SaveSongUseCase(
             songsRepository.upsertSong(song)
             SaveSongResult.Success(song)
         } catch (e: Exception) {
-            logError(TAG, "Failed to save song", e)
+            logger.error("Failed to save song", e)
             SaveSongResult.Error(
                 e.message?.let { UiText.DynamicString(it) }
                     ?: UiText.StringResource(Res.string.song_editor_save_failed)
