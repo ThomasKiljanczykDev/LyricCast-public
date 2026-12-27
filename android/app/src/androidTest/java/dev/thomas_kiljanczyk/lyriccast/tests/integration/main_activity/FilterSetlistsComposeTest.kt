@@ -3,6 +3,7 @@ package dev.thomas_kiljanczyk.lyriccast.tests.integration.main_activity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
@@ -45,6 +46,9 @@ class FilterSetlistsComposeTest {
         setlistsRepository.upsertSetlist(setlist2)
         setlistsRepository.upsertSetlist(setlist3)
 
+        composeTestRule.waitUntil(5000) {
+            composeTestRule.onAllNodesWithText("Setlists").fetchSemanticsNodes().isNotEmpty()
+        }
         composeTestRule.onNodeWithText("Setlists").performClick()
     }
 
