@@ -1,25 +1,36 @@
 plugins {
-    alias(libs.plugins.lyriccast.android.library)
+    alias(libs.plugins.lyriccast.kmp.library)
     alias(libs.plugins.lyriccast.metro)
 }
 
-android {
-    namespace = "dev.thomas_kiljanczyk.lyriccast.core.data"
-}
+kotlin {
+    android {
+        // Import progress messages.
+        androidResources.enable = true
+    }
 
-dependencies {
-    implementation(projects.core.common)
-    api(projects.core.model)
-    implementation(projects.core.database)
-    implementation(projects.core.dataTransfer)
+    sourceSets {
+        commonMain.dependencies {
+            implementation(projects.core.common)
+            api(projects.core.model)
+            implementation(projects.core.database)
+            // DataTransferRepository exposes the transfer DTOs.
+            api(projects.core.dataTransfer)
 
-    implementation(libs.kotlinx.coroutines)
-    api(libs.androidx.datastoreCore)
-    api(libs.androidx.datastoreOkio)
-    api(libs.okio)
-    implementation(libs.kotlinx.serialization.protobuf)
-
-    testImplementation(libs.junit)
-    testImplementation(libs.google.truth)
-    testImplementation(libs.kotlinx.coroutines.test)
+            implementation(libs.kotlinx.coroutines)
+            api(libs.androidx.datastoreCore)
+            api(libs.androidx.datastoreOkio)
+            api(libs.okio)
+            implementation(libs.kotlinx.serialization.protobuf)
+        }
+        androidMain.dependencies {
+            implementation(libs.androidx.annotation)
+        }
+        listOf("androidHostTest", "jvmTest").forEach {
+            getByName(it).dependencies {
+                implementation(libs.junit)
+                implementation(libs.google.truth)
+            }
+        }
+    }
 }

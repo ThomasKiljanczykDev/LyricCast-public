@@ -3,6 +3,7 @@ package dev.thomas_kiljanczyk.lyriccast.core.sync
 import com.google.common.truth.Truth.assertThat
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DataTransferRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DatabaseTransferData
+import dev.thomas_kiljanczyk.lyriccast.core.data.repository.ImportProgress
 import dev.thomas_kiljanczyk.lyriccast.core.model.ImportOptions
 import dev.thomas_kiljanczyk.lyriccast.core.sync.use_case.ImportDataUseCase
 import dev.thomas_kiljanczyk.lyriccast.datatransfer.enums.ImportFormat
@@ -26,7 +27,7 @@ class ImportDataUseCaseTest {
     private class RecordingRepository : DataTransferRepository {
         var imported: DatabaseTransferData? = null
 
-        override suspend fun importData(data: DatabaseTransferData, options: ImportOptions): Flow<Int> {
+        override suspend fun importData(data: DatabaseTransferData, options: ImportOptions): Flow<ImportProgress> {
             imported = data
             return emptyFlow()
         }
