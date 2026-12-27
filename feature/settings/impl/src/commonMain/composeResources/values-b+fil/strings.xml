@@ -33,6 +33,4 @@
     <string name="feedback_email_subject">Feedback sa LyricCast</string>
     <string name="feedback_email_details_heading">Mga detalye ng app (puwede mong alisin)</string>
     <string name="feedback_email_copied">Nakopya ang email address: %1$s</string>
-    <string name="preference_donate_title">Ipagbili mo ako ng kape</string>
-    <string name="preference_donate_summary">Suportahan ang pagpapaunlad ng app na ito</string>
 </resources>

@@ -32,7 +32,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ColorOption
@@ -45,7 +44,6 @@ import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.SUPPORT_EMAI
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.copySupportEmail
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.feedbackEmailIntent
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.Res
-import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.coffee
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.feedback_email_copied
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.feedback_email_details_heading
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.feedback_email_subject
@@ -61,8 +59,6 @@ import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preferenc
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_controls_buttons_height_large
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_controls_buttons_height_medium
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_controls_buttons_height_small
-import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_donate_summary
-import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_donate_title
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_feedback_summary
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_feedback_title
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.resources.preference_language_system
@@ -83,9 +79,6 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.vectorResource
-
-private const val DONATE_URL = "https://buymeacoffee.com/thomas.kiljanczyk.dev"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -235,20 +228,6 @@ fun SettingsScreen(
                                 }
                             },
                             modifier = Modifier.tourAnchor(TourAnchor.SETTINGS_FEEDBACK)
-                        )
-                    }
-                    item {
-                        val context = LocalContext.current
-                        SettingsRowButton(
-                            title = stringResource(Res.string.preference_donate_title),
-                            subtitle = stringResource(Res.string.preference_donate_summary),
-                            icon = vectorResource(Res.drawable.coffee),
-                            onClick = {
-                                context.startActivity(
-                                    Intent(Intent.ACTION_VIEW, DONATE_URL.toUri())
-                                )
-                            },
-                            modifier = Modifier.tourAnchor(TourAnchor.SETTINGS_DONATE)
                         )
                     }
                 }

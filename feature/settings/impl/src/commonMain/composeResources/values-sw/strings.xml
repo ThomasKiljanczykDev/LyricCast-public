@@ -30,6 +30,4 @@
     <string name="feedback_email_subject">Maoni kuhusu LyricCast</string>
     <string name="feedback_email_details_heading">Maelezo ya programu (unaweza kuyaondoa)</string>
     <string name="feedback_email_copied">Anwani ya barua pepe imenakiliwa: %1$s</string>
-    <string name="preference_donate_title">Ninunulie kahawa</string>
-    <string name="preference_donate_summary">Unga mkono maendeleo ya programu hii</string>
 </resources>

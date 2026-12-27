@@ -30,6 +30,4 @@
     <string name="feedback_email_subject">የLyricCast አስተያየት</string>
     <string name="feedback_email_details_heading">የመተግበሪያ ዝርዝሮች (ማስወገድ ይችላሉ)</string>
     <string name="feedback_email_copied">የኢሜይል አድራሻ ተቀድቷል፦ %1$s</string>
-    <string name="preference_donate_title">ቡና ግዙልኝ</string>
-    <string name="preference_donate_summary">የዚህን መተግበሪያ ልማት ይደግፉ</string>
 </resources>

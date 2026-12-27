@@ -30,6 +30,4 @@
     <string name="tour_settings_blank_body">With this on, the screen stays empty when you open a song, so nothing appears before you are ready.</string>
     <string name="tour_settings_feedback_title">Tell us what to fix</string>
     <string name="tour_settings_feedback_body">Found a bug or missing a feature? “Send feedback” opens an email with your app and device details already added.</string>
-    <string name="tour_settings_donate_title">Enjoying LyricCast?</string>
-    <string name="tour_settings_donate_body">If it\'s useful to you, consider buying me a coffee to support development.</string>
 </resources>

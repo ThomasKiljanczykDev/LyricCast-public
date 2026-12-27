@@ -18,7 +18,7 @@ README.
 ## Render
 
 ```sh
-cd android && ./gradlew :tools:readme-screenshots:updateDebugScreenshotTest
+./gradlew :tools:readme-screenshots:updateDebugScreenshotTest
 ```
 
 Output lands in `src/screenshotTestDebug/reference/.../<TestClass>/<method>_phone_<hash>_0.png`,

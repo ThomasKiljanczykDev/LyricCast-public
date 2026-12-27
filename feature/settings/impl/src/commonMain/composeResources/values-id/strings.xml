@@ -33,6 +33,4 @@
     <string name="feedback_email_subject">Masukan LyricCast</string>
     <string name="feedback_email_details_heading">Detail aplikasi (boleh dihapus)</string>
     <string name="feedback_email_copied">Alamat email disalin: %1$s</string>
-    <string name="preference_donate_title">Traktir saya kopi</string>
-    <string name="preference_donate_summary">Dukung pengembangan aplikasi ini</string>
 </resources>

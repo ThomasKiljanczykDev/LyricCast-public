@@ -30,6 +30,4 @@
     <string name="feedback_email_subject">Feedback su LyricCast</string>
     <string name="feedback_email_details_heading">Dettagli dell’app (puoi rimuoverli)</string>
     <string name="feedback_email_copied">Indirizzo email copiato: %1$s</string>
-    <string name="preference_donate_title">Offrimi un caffè</string>
-    <string name="preference_donate_summary">Sostieni lo sviluppo di questa app</string>
 </resources>

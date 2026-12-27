@@ -13,12 +13,10 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -34,7 +32,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -175,17 +172,13 @@ fun <T> SettingsRowWithDialog(
     }
 }
 
-/**
- * A settings row that acts as a button: a title, a subtitle explaining what tapping does, and an
- * optional leading icon. Unlike the other rows it holds no value — it just performs [onClick].
- */
+/** A settings row that performs [onClick] and holds no value. */
 @Composable
 fun SettingsRowButton(
     title: String,
     subtitle: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    icon: ImageVector? = null
+    modifier: Modifier = Modifier
 ) {
     Row(
         modifier = modifier
@@ -200,10 +193,6 @@ fun SettingsRowButton(
             .padding(vertical = 4.dp, horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (icon != null) {
-            Icon(imageVector = icon, contentDescription = null)
-            Spacer(modifier = Modifier.width(16.dp))
-        }
         Column(verticalArrangement = Arrangement.Center) {
             Text(
                 text = title,
