@@ -1,59 +1,44 @@
 import com.android.build.api.dsl.ApplicationExtension
+import dev.thomas_kiljanczyk.lyriccast.buildlogic.TARGET_SDK
+import dev.thomas_kiljanczyk.lyriccast.buildlogic.applyLintPolicy
+import dev.thomas_kiljanczyk.lyriccast.buildlogic.configureAndroid
+import dev.thomas_kiljanczyk.lyriccast.buildlogic.configureDesugaring
 import dev.thomas_kiljanczyk.lyriccast.buildlogic.configureDetekt
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
-import org.gradle.kotlin.dsl.dependencies
 
 class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-            with(pluginManager) {
-                apply("com.android.application")
-            }
-
+            pluginManager.apply("com.android.application")
             configureDetekt()
 
             extensions.configure<ApplicationExtension> {
-                compileSdk {
-                    version = release(37) { minorApiLevel = 1 }
-                }
+                configureAndroid()
+                lint { applyLintPolicy() }
 
                 defaultConfig {
-                    minSdk = 29
-                    targetSdk = 37
-                }
-
-                compileOptions {
-                    sourceCompatibility = org.gradle.api.JavaVersion.VERSION_17
-                    targetCompatibility = org.gradle.api.JavaVersion.VERSION_17
-                    isCoreLibraryDesugaringEnabled = true
+                    targetSdk = TARGET_SDK
                 }
 
                 buildTypes {
                     release {
-                        ndk {
-                            debugSymbolLevel = "FULL"
-                        }
+                        isMinifyEnabled = true
+                        isShrinkResources = true
+                        proguardFiles(
+                            getDefaultProguardFile("proguard-android-optimize.txt"),
+                            "proguard-rules.pro"
+                        )
                     }
                 }
 
                 testOptions {
                     animationsDisabled = true
-
-                    unitTests {
-                        isReturnDefaultValues = true
-                        isIncludeAndroidResources = true
-                    }
                 }
             }
 
-            val libs =
-                extensions.getByType(org.gradle.api.artifacts.VersionCatalogsExtension::class.java)
-                    .named("libs")
-            dependencies {
-                add("coreLibraryDesugaring", libs.findLibrary("android-desugarJdkLibs").get())
-            }
+            configureDesugaring()
         }
     }
 }

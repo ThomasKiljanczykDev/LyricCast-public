@@ -1,10 +1,9 @@
 import com.android.build.api.dsl.LibraryExtension
+import dev.thomas_kiljanczyk.lyriccast.buildlogic.library
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
-import org.gradle.kotlin.dsl.getByType
 
 class AndroidFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
@@ -21,26 +20,24 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                 }
             }
 
-            val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
-
             dependencies {
                 "implementation"(project(":core:designsystem"))
                 "implementation"(project(":core:ui"))
 
-                "implementation"(libs.findLibrary("androidx.compose.material3").get())
-                "implementation"(libs.findLibrary("androidx.compose.material.iconsExtended").get())
+                "implementation"(library("androidx.compose.material3"))
+                "implementation"(library("androidx.compose.material.iconsExtended"))
                 "implementation"(
-                    libs.findLibrary("androidx.compose.material3.adaptive.navigation.suite").get()
+                    library("androidx.compose.material3.adaptive.navigation.suite")
                 )
-                "implementation"(libs.findLibrary("androidx.compose.viewmodel").get())
-                "implementation"(libs.findLibrary("androidx.compose.hilt").get())
-                "implementation"(libs.findLibrary("androidx.compose.hilt.lifecycle").get())
-                "implementation"(libs.findLibrary("androidx.compose.navigation").get())
-                "implementation"(libs.findLibrary("kotlinx.collections.immutable").get())
-                "implementation"(libs.findLibrary("kotlinx.serialization.json").get())
+                "implementation"(library("androidx.compose.viewmodel"))
+                "implementation"(library("androidx.compose.hilt"))
+                "implementation"(library("androidx.compose.hilt.lifecycle"))
+                "implementation"(library("androidx.compose.navigation"))
+                "implementation"(library("kotlinx.collections.immutable"))
+                "implementation"(library("kotlinx.serialization.json"))
 
-                "testImplementation"(libs.findLibrary("junit").get())
-                "testImplementation"(libs.findLibrary("google.truth").get())
+                "testImplementation"(library("junit"))
+                "testImplementation"(library("google.truth"))
             }
         }
     }

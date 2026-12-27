@@ -1,13 +1,10 @@
 plugins {
-    alias(libs.plugins.android.application)
+    alias(libs.plugins.lyriccast.android.application.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.androidx.navigationSafeArgs)
     alias(libs.plugins.hilt)
     alias(libs.plugins.google.googleServices)
     alias(libs.plugins.firebase.crashlytics)
-    alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.lyriccast.kotlin.quality)
     alias(libs.plugins.baselineprofile)
 }
 
@@ -20,9 +17,6 @@ android {
 
     defaultConfig {
         applicationId = "dev.thomas_kiljanczyk.lyriccast"
-        minSdk = 27
-        targetSdk = 37
-
         // Versioning
         // Max version code is 2,100,000,000
         // Version code is calculated as follows:
@@ -49,41 +43,11 @@ android {
         }
     }
 
-    buildTypes {
-        release {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-
-            ndk {
-                debugSymbolLevel = "FULL"
-            }
-        }
-    }
-
     buildFeatures {
-        viewBinding = true
-        compose = true
         buildConfig = true
     }
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
-        isCoreLibraryDesugaringEnabled = true
-    }
-
     testOptions {
-        animationsDisabled = true
-
-        unitTests {
-            isReturnDefaultValues = true
-            isIncludeAndroidResources = true
-        }
-
         // Gradle Managed Devices for the instrumented-test matrix.
         // Each device launches in its natural orientation, so device choice encodes
         // orientation: phones (Pixel 2) are portrait, large tablets (Pixel Tablet) are
@@ -148,9 +112,6 @@ android {
         }
     }
     namespace = "dev.thomas_kiljanczyk.lyriccast"
-    compileSdk {
-        version = release(37) { minorApiLevel = 1 }
-    }
 }
 
 baselineProfile {
@@ -176,7 +137,6 @@ dependencies {
     implementation(projects.core.sync)
     implementation(libs.onboard.tour)
     implementation(libs.onboard.intro)
-    implementation(libs.androidx.compose.material.iconsExtended)
 
     implementation(projects.feature.category.impl)
     implementation(projects.feature.main.impl)
@@ -229,19 +189,8 @@ dependencies {
     androidTestImplementation(projects.core.nearbyTest)
     androidTestImplementation(projects.core.castTest)
 
-    implementation(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    implementation(libs.androidx.compose.material.iconsExtended)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.activity)
-    implementation(libs.androidx.compose.viewmodel)
     implementation(libs.androidx.compose.hilt)
     implementation(libs.androidx.compose.hilt.lifecycle)
-    implementation(libs.androidx.compose.navigation)
-    debugImplementation(libs.androidx.compose.ui.tooling)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 
     implementation(libs.reorderable)
 
@@ -249,6 +198,4 @@ dependencies {
 
     implementation(libs.apache.commonsLang)
     implementation(libs.zip4j)
-
-    coreLibraryDesugaring(libs.android.desugarJdkLibs)
 }
