@@ -1,38 +1,33 @@
-
 package dev.thomas_kiljanczyk.lyriccast.feature.main.impl.navigation
 
 import androidx.activity.ComponentActivity
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavOptions
-import androidx.navigation.compose.composable
-import androidx.navigation.navDeepLink
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import dev.thomas_kiljanczyk.lyriccast.core.navigation.uriDeepLink
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.main.MainScreen
 import java.util.UUID
 import kotlinx.serialization.Serializable
-
-/**
- * This module's own main route, kept local so it does not depend on the app-level nav graph.
- * The app-level NavHost owns the shared `MainRoute`/`DeepLinkConstants` and is wired up
- * separately.
- */
-@Serializable
-data object MainRoute
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
 
 @Serializable
-data object MainBaseRoute
+data object MainRoute : NavKey
 
-/** Deep link constants for the main screen, kept local to this module. */
 object MainDeepLinks {
     const val SCHEME = "lyriccast"
     const val HOST = "app"
     const val MAIN_PATTERN = "$SCHEME://$HOST/main"
 }
 
-fun NavController.navigateToMain(navOptions: NavOptions? = null) =
-    navigate(route = MainRoute, navOptions)
+val mainDeepLinks = listOf(uriDeepLink<MainRoute>(MainDeepLinks.MAIN_PATTERN))
 
-fun NavGraphBuilder.mainSection(
+val mainNavKeys = SerializersModule {
+    polymorphic(NavKey::class) {
+        subclass(MainRoute::class, MainRoute.serializer())
+    }
+}
+
+fun EntryProviderScope<NavKey>.mainEntry(
     activity: ComponentActivity,
     onNavigateToSettings: () -> Unit,
     onNavigateToSongEditor: (UUID?) -> Unit,
@@ -43,13 +38,7 @@ fun NavGraphBuilder.mainSection(
     onNavigateToSetlistControls: (UUID) -> Unit,
     onStartSessionServer: () -> Unit = {},
 ) {
-    composable<MainRoute>(
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern = MainDeepLinks.MAIN_PATTERN
-            }
-        )
-    ) {
+    entry<MainRoute> {
         MainScreen(
             activity = activity,
             onNavigateToSettings = onNavigateToSettings,

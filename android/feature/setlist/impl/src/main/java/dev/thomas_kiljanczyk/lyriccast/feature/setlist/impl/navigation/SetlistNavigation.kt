@@ -1,25 +1,23 @@
-
 package dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.navigation
 
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavOptions
-import androidx.navigation.compose.composable
-import androidx.navigation.navDeepLink
-import androidx.navigation.toRoute
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import dev.thomas_kiljanczyk.lyriccast.core.navigation.uriDeepLink
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.setlist_controls.SetlistControlsScreen
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.setlist_editor.SetlistEditorScreen
 import java.util.UUID
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
 
 @Serializable
 data class SetlistEditorRoute(
     val setlistId: String? = null,
     val presentation: List<String>? = null
-)
+) : NavKey
 
 @Serializable
-data class SetlistControlsRoute(val setlistId: String)
+data class SetlistControlsRoute(val setlistId: String) : NavKey
 
 object SetlistDeepLinks {
     private const val SCHEME = "lyriccast"
@@ -29,31 +27,22 @@ object SetlistDeepLinks {
     const val CONTROLS_PATTERN = "$SCHEME://$HOST/setlist/controls/{setlistId}"
 }
 
-fun NavController.navigateToSetlistEditor(
-    setlistId: UUID? = null,
-    presentation: List<UUID>? = null,
-    navOptions: NavOptions? = null
-) = navigate(
-    route = SetlistEditorRoute(
-        setlistId = setlistId?.toString(),
-        presentation = presentation?.map { it.toString() }),
-    navOptions
+val setlistDeepLinks = listOf(
+    uriDeepLink<SetlistEditorRoute>(SetlistDeepLinks.EDITOR_PATTERN),
+    uriDeepLink<SetlistControlsRoute>(SetlistDeepLinks.CONTROLS_PATTERN)
 )
 
-fun NavController.navigateToSetlistControls(setlistId: UUID, navOptions: NavOptions? = null) =
-    navigate(route = SetlistControlsRoute(setlistId = setlistId.toString()), navOptions)
+val setlistNavKeys = SerializersModule {
+    polymorphic(NavKey::class) {
+        subclass(SetlistEditorRoute::class, SetlistEditorRoute.serializer())
+        subclass(SetlistControlsRoute::class, SetlistControlsRoute.serializer())
+    }
+}
 
-fun NavGraphBuilder.setlistEditorScreen(
+fun EntryProviderScope<NavKey>.setlistEditorEntry(
     onNavigateBack: () -> Unit,
 ) {
-    composable<SetlistEditorRoute>(
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern = SetlistDeepLinks.EDITOR_PATTERN
-            }
-        ),
-    ) { backStackEntry ->
-        val route = backStackEntry.toRoute<SetlistEditorRoute>()
+    entry<SetlistEditorRoute> { route ->
         val setlistId = route.setlistId?.let { UUID.fromString(it) }
         val presentation = route.presentation?.map { UUID.fromString(it) }
 
@@ -65,18 +54,11 @@ fun NavGraphBuilder.setlistEditorScreen(
     }
 }
 
-fun NavGraphBuilder.setlistControlsScreen(
+fun EntryProviderScope<NavKey>.setlistControlsEntry(
     onNavigateUp: () -> Unit,
     onNavigateToSettings: () -> Unit,
 ) {
-    composable<SetlistControlsRoute>(
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern = SetlistDeepLinks.CONTROLS_PATTERN
-            }
-        ),
-    ) { backStackEntry ->
-        val route = backStackEntry.toRoute<SetlistControlsRoute>()
+    entry<SetlistControlsRoute> { route ->
         val setlistId = UUID.fromString(route.setlistId)
 
         SetlistControlsScreen(

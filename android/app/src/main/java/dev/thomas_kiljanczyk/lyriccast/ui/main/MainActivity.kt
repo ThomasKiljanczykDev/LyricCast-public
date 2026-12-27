@@ -34,8 +34,7 @@ class MainActivity : AppCompatActivity() {
     @Inject
     lateinit var viewModelFactory: MetroViewModelFactory
 
-    // Navigation handles the launch intent itself, but not one delivered to a running activity.
-    // The NavController lives in composition, so warm intents are forwarded there instead.
+    // The back stack lives in composition, so intents delivered to a running activity are forwarded there.
     private val _warmIntents = MutableSharedFlow<Intent>(extraBufferCapacity = 1)
     private val warmIntents: SharedFlow<Intent> = _warmIntents.asSharedFlow()
 
@@ -87,7 +86,7 @@ class MainActivity : AppCompatActivity() {
             else -> null
         }
 
-        // A lyriccast:// deep link is an ACTION_VIEW too; Navigation handles those.
+        // A lyriccast:// deep link is an ACTION_VIEW too; the back stack handles those.
         if (uri == null || uri.scheme == DEEP_LINK_SCHEME) {
             return
         }

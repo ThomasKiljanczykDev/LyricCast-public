@@ -176,12 +176,12 @@ This project consists of:
 
 * `build-logic/convention` - shared Gradle convention plugins (Android library/application, Compose,
   Metro, etc.) applied by every module instead of copy-pasted `build.gradle.kts` boilerplate
-* `app` - the application shell: app-level DI wiring, the nav host that stitches feature routes
+* `app` - the application shell: app-level DI wiring, the `NavDisplay` that stitches feature routes
   together, and `MainActivity` (theme, deep-link/file-open intent consumption)
 * `core/*` - foundation and cross-cutting modules with no feature-specific UI, e.g. `common`,
   `model`, `database` (Room), `data`, `domain`, `data-transfer` (LyricCast/OpenSong format
   converters), `designsystem`, `ui`, `datastore-proto`, `session`, `nearby`, `cast`, `playback`,
-  `sync` (import/deep-link plumbing), plus `testing`/`data-test` and the
+  `navigation` (back stack and deep links), `sync` (import plumbing), plus `testing`/`data-test` and the
   `*-test` fixture modules used by the modules above
 * `feature/*/impl` - one module per user-facing feature area (`category`, `main`, `session`,
   `setlist`, `settings`, `song`), each owning its own screens, ViewModels, and navigation routes
@@ -212,8 +212,8 @@ flowchart LR
 
 # Build
 
-The app contains the usual `debug` and `release` build variants, plus a `seededRelease` variant
-used by the baseline-profile/macrobenchmark module.
+The app contains the `debug` and `release` build variants. The baseline profile module adds its own
+benchmarking variants.
 
 For development use the `debug` variant. For UI performance testing use the `release` variant.
 
@@ -284,7 +284,7 @@ better performance, maintainability, and follows modern Android development best
 
 **LyricCast** uses Jetpack Compose for all UI components:
 
-* **Navigation Compose** - For screen navigation and deep linking between songs, setlists, and
+* **Navigation 3** - For screen navigation and deep linking between songs, setlists, and
   settings
 * **Material 3 Components** - Cards, buttons, dropdowns, text fields, and floating action buttons
 * **State management** - Reactive UI using `remember`, `mutableStateOf`, and `collectAsState` with

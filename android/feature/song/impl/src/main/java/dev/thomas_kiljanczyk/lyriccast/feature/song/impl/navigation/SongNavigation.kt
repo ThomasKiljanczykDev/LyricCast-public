@@ -1,22 +1,20 @@
-
 package dev.thomas_kiljanczyk.lyriccast.feature.song.impl.navigation
 
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavOptions
-import androidx.navigation.compose.composable
-import androidx.navigation.navDeepLink
-import androidx.navigation.toRoute
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import dev.thomas_kiljanczyk.lyriccast.core.navigation.uriDeepLink
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_controls.SongControlsScreen
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_editor.SongEditorScreen
 import java.util.UUID
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
 
 @Serializable
-data class SongEditorRoute(val songId: String? = null)
+data class SongEditorRoute(val songId: String? = null) : NavKey
 
 @Serializable
-data class SongControlsRoute(val songId: String)
+data class SongControlsRoute(val songId: String) : NavKey
 
 object SongDeepLinks {
     const val SCHEME = "lyriccast"
@@ -26,23 +24,22 @@ object SongDeepLinks {
     const val SONG_CONTROLS_PATTERN = "$SCHEME://$HOST/song/controls/{songId}"
 }
 
-fun NavController.navigateToSongEditor(songId: UUID? = null, navOptions: NavOptions? = null) =
-    navigate(route = SongEditorRoute(songId = songId?.toString()), navOptions)
+val songDeepLinks = listOf(
+    uriDeepLink<SongEditorRoute>(SongDeepLinks.SONG_EDITOR_PATTERN),
+    uriDeepLink<SongControlsRoute>(SongDeepLinks.SONG_CONTROLS_PATTERN)
+)
 
-fun NavController.navigateToSongControls(songId: UUID, navOptions: NavOptions? = null) =
-    navigate(route = SongControlsRoute(songId = songId.toString()), navOptions)
+val songNavKeys = SerializersModule {
+    polymorphic(NavKey::class) {
+        subclass(SongEditorRoute::class, SongEditorRoute.serializer())
+        subclass(SongControlsRoute::class, SongControlsRoute.serializer())
+    }
+}
 
-fun NavGraphBuilder.songEditorScreen(
+fun EntryProviderScope<NavKey>.songEditorEntry(
     onNavigateUp: () -> Unit,
 ) {
-    composable<SongEditorRoute>(
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern = SongDeepLinks.SONG_EDITOR_PATTERN
-            }
-        )
-    ) { backStackEntry ->
-        val route = backStackEntry.toRoute<SongEditorRoute>()
+    entry<SongEditorRoute> { route ->
         val songId = route.songId?.let { UUID.fromString(it) }
 
         SongEditorScreen(
@@ -52,18 +49,11 @@ fun NavGraphBuilder.songEditorScreen(
     }
 }
 
-fun NavGraphBuilder.songControlsScreen(
+fun EntryProviderScope<NavKey>.songControlsEntry(
     onNavigateUp: () -> Unit,
     onNavigateToSettings: () -> Unit,
 ) {
-    composable<SongControlsRoute>(
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern = SongDeepLinks.SONG_CONTROLS_PATTERN
-            }
-        )
-    ) { backStackEntry ->
-        val route = backStackEntry.toRoute<SongControlsRoute>()
+    entry<SongControlsRoute> { route ->
         val songId = UUID.fromString(route.songId)
 
         SongControlsScreen(

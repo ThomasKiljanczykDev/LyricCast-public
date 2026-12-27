@@ -1,16 +1,15 @@
-
 package dev.thomas_kiljanczyk.lyriccast.feature.category.impl.navigation
 
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavOptions
-import androidx.navigation.compose.composable
-import androidx.navigation.navDeepLink
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import dev.thomas_kiljanczyk.lyriccast.core.navigation.uriDeepLink
 import dev.thomas_kiljanczyk.lyriccast.feature.category.impl.ui.CategoryManagerScreen
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
 
 @Serializable
-data object CategoryManagerRoute
+data object CategoryManagerRoute : NavKey
 
 object CategoryDeepLinks {
     const val SCHEME = "lyriccast"
@@ -18,21 +17,20 @@ object CategoryDeepLinks {
     const val CATEGORY_MANAGER_PATTERN = "$SCHEME://$HOST/categories"
 }
 
-fun NavController.navigateToCategoryManager(navOptions: NavOptions? = null) =
-    navigate(route = CategoryManagerRoute, navOptions)
+val categoryDeepLinks = listOf(uriDeepLink<CategoryManagerRoute>(CategoryDeepLinks.CATEGORY_MANAGER_PATTERN))
 
-fun NavGraphBuilder.categoryManagerScreen(
-    onNavigateUp: () -> Unit,
+val categoryNavKeys = SerializersModule {
+    polymorphic(NavKey::class) {
+        subclass(CategoryManagerRoute::class, CategoryManagerRoute.serializer())
+    }
+}
+
+fun EntryProviderScope<NavKey>.categoryManagerEntry(
+    onNavigateUp: () -> Unit
 ) {
-    composable<CategoryManagerRoute>(
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern = CategoryDeepLinks.CATEGORY_MANAGER_PATTERN
-            }
-        ),
-    ) {
+    entry<CategoryManagerRoute> {
         CategoryManagerScreen(
-            onNavigateUp = onNavigateUp,
+            onNavigateUp = onNavigateUp
         )
     }
 }

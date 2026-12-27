@@ -25,7 +25,7 @@ fun rememberTourSteps(appState: LyricCastAppState): List<TourStep> =
         // Return to Main first, so the tour never stacks two editors.
         // Nothing has been typed, so nothing is lost.
         val toMain: () -> Unit = {
-            appState.navController.popBackStack(MainRoute, inclusive = false)
+            appState.navigator.popTo(MainRoute)
         }
 
         listOf(

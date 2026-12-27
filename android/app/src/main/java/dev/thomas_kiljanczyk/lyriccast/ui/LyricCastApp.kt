@@ -10,13 +10,16 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation3.runtime.NavKey
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.SettingsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ThemeOption
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.navigation.MainRoute
 import dev.thomas_kiljanczyk.lyriccast.navigation.LyricCastNavHost
+import dev.thomas_kiljanczyk.lyriccast.navigation.appDeepLinkParser
 import dev.thomas_kiljanczyk.lyriccast.navigation.rememberLyricCastAppState
 import dev.thomas_kiljanczyk.lyriccast.tutorial.OnboardingRoute
 import dev.thomas_kiljanczyk.lyriccast.tutorial.TutorialPhase
@@ -63,33 +66,34 @@ private fun TutorialAwareNavHost(
     warmIntents: SharedFlow<Intent>,
     modifier: Modifier = Modifier
 ) {
-    val appState = rememberLyricCastAppState()
-    val navController = appState.navController
-
-    // The NavHost's own `startDestination` is fixed at composition time, so this only needs to be
-    // correct the moment the graph is allowed to appear.
-    val startDestination: Any = if (tutorialViewModel.phase == TutorialPhase.CAROUSEL) {
+    // The root of the back stack.
+    val startKey: NavKey = if (tutorialViewModel.phase == TutorialPhase.CAROUSEL) {
         OnboardingRoute
     } else {
         MainRoute
     }
 
-    // "Show tutorial again" flips the phase on an already-composed graph, which the fixed
-    // start destination cannot express.
+    val appState = rememberLyricCastAppState {
+        listOfNotNull(startKey, activity.intent.dataString?.let(appDeepLinkParser::parse)).distinct()
+    }
+    val navigator = appState.navigator
+
+    // "Show tutorial again" flips the phase while the back stack already exists.
     val startedOnCarousel = remember { tutorialViewModel.phase == TutorialPhase.CAROUSEL }
     LaunchedEffect(tutorialViewModel.phase) {
         if (tutorialViewModel.phase == TutorialPhase.CAROUSEL && !startedOnCarousel) {
-            navController.navigate(OnboardingRoute) {
-                popUpTo(MainRoute) { inclusive = false }
-            }
+            navigator.popTo(MainRoute)
+            navigator.push(OnboardingRoute)
         }
     }
 
-    // Navigation resolves a cold-start lyriccast:// deep link on its own via the manifest
-    // intent-filter; a warm intent delivered to an already-running Activity has to be replayed
-    // into the existing NavController by hand.
-    LaunchedEffect(navController) {
-        warmIntents.collect { intent -> navController.handleDeepLink(intent) }
+    // The launch intent seeds the back stack; one delivered to a running activity replaces it.
+    val currentStartKey by rememberUpdatedState(startKey)
+    LaunchedEffect(navigator) {
+        warmIntents.collect { intent ->
+            val target = intent.dataString?.let(appDeepLinkParser::parse) ?: return@collect
+            navigator.replaceAll(listOf(currentStartKey, target).distinct())
+        }
     }
 
     val steps = rememberTourSteps(appState)
@@ -101,25 +105,20 @@ private fun TutorialAwareNavHost(
         // The tour ends on Settings, so finishing has to unwind the screens it navigated through.
         onFinish = {
             tutorialViewModel.finish()
-            navController.popBackStack(MainRoute, inclusive = false)
+            navigator.popTo(MainRoute)
         }
     ) {
         LyricCastNavHost(
             appState = appState,
             activity = activity,
             modifier = Modifier.fillMaxSize(),
-            startDestination = startDestination,
             onOnboardingComplete = {
                 tutorialViewModel.startTour()
-                navController.navigate(MainRoute) {
-                    popUpTo(OnboardingRoute) { inclusive = true }
-                }
+                navigator.replaceAll(listOf(MainRoute))
             },
             onOnboardingSkip = {
                 tutorialViewModel.finish()
-                navController.navigate(MainRoute) {
-                    popUpTo(OnboardingRoute) { inclusive = true }
-                }
+                navigator.replaceAll(listOf(MainRoute))
             }
         )
     }
