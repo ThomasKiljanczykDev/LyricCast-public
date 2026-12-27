@@ -127,9 +127,11 @@ jobs:
           # Pixel 2 = portrait, Pixel Tablet = landscape. minSdk is 29 but ATD images start at
           # API 30, so the low end is API 30.
           - device: pixel2Api30
+            databaseTests: pixel2Api30AndroidDeviceTest
             label: phone-portrait-api30
             image: 'system-images;android-30;aosp_atd;x86_64'
           - device: pixel2Api36
+            databaseTests: pixel2Api36AndroidDeviceTest
             label: phone-portrait-api36
             image: 'system-images;android-36;aosp_atd;x86_64'
           - device: pixelTabletApi30
@@ -168,13 +170,10 @@ jobs:
           yes | "$SDKMANAGER" --channel=2 --install "${{ matrix.image }}" > /dev/null
           yes | "$SDKMANAGER" --licenses > /dev/null || true
 
-      # Unqualified so every project declaring this device runs. Only :app declares the matrix
-      # here -- unlike the private client, this repo's :core:database has no instrumented
-      # migration/DAO tests (Room persistence is ported architecture-only, without the private
-      # client's fuzzy-search/relevance layer that motivated those tests), so all four cells
-      # just run :app's instrumented suite.
+      # Unqualified so every project declaring the device runs. :core:database declares only the phones,
+      # and its multiplatform test task has no `Debug` in its name.
       - name: Run instrumented tests on ${{ matrix.device }}
-        run: ./gradlew ${{ matrix.device }}DebugAndroidTest --stacktrace
+        run: ./gradlew ${{ matrix.device }}DebugAndroidTest ${{ matrix.databaseTests }} --stacktrace
 
       - name: Upload instrumented test reports
         if: ${{ !cancelled() }}
