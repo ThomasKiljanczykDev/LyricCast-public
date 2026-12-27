@@ -1,11 +1,17 @@
 package dev.thomas_kiljanczyk.lyriccast.core.session
 
-import javax.inject.Inject
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 
-internal class SessionMessageCodecImpl @Inject constructor(
+@Inject
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
+internal class SessionMessageCodecImpl(
     private val zstdCompression: ZstdCompressionUtil
 ) : SessionMessageCodec {
 

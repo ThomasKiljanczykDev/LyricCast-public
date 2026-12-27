@@ -8,7 +8,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
 import dev.thomas_kiljanczyk.lyriccast.common.extensions.normalize
@@ -19,7 +18,11 @@ import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.main.ExportSetlistsU
 import dev.thomas_kiljanczyk.lyriccast.core.model.DeleteSetlistsResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.SetlistItem
 import dev.thomas_kiljanczyk.lyriccast.core.ui.list.SelectionListController
-import javax.inject.Inject
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -45,8 +48,10 @@ interface SetlistsScreenState {
 private val SEARCH_DEBOUNCE = 300.milliseconds
 
 @OptIn(FlowPreview::class)
-@HiltViewModel
-class SetlistsScreenViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
+class SetlistsScreenViewModel(
     setlistsRepository: SetlistsRepository,
     private val exportSetlistsUseCase: ExportSetlistsUseCase,
     private val uriStreams: UriStreamDataSource,

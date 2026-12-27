@@ -12,23 +12,20 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SmallTest
-import dagger.hilt.android.testing.HiltAndroidRule
-import dagger.hilt.android.testing.HiltAndroidTest
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.CategoriesRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
 import dev.thomas_kiljanczyk.lyriccast.core.testing.util.ComposeTestUtils.waitUntilAsserted
 import dev.thomas_kiljanczyk.lyriccast.core.ui.testing.TestTags
+import dev.thomas_kiljanczyk.lyriccast.modules.TestGraphRule
 import dev.thomas_kiljanczyk.lyriccast.ui.main.MainActivity
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import javax.inject.Inject
 
-@HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 @SmallTest
 class FilterSongsComposeTest {
@@ -48,21 +45,19 @@ class FilterSongsComposeTest {
     }
 
     @get:Rule(order = 0)
-    val hiltRule = HiltAndroidRule(this)
+    val graphRule = TestGraphRule()
 
     @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
 
-    @Inject
-    lateinit var songsRepository: SongsRepository
+    private val songsRepository: SongsRepository
+        get() = graphRule.graph.songsRepository
 
-    @Inject
-    lateinit var categoriesRepository: CategoriesRepository
+    private val categoriesRepository: CategoriesRepository
+        get() = graphRule.graph.categoriesRepository
 
     @Before
     fun setup() = runTest {
-        hiltRule.inject()
-
         categoriesRepository.upsertCategory(category)
         songsRepository.upsertSong(song1)
         songsRepository.upsertSong(song2)

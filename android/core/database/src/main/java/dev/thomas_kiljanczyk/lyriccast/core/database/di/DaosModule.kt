@@ -1,28 +1,28 @@
 package dev.thomas_kiljanczyk.lyriccast.core.database.di
 
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
 import dev.thomas_kiljanczyk.lyriccast.core.database.LyricCastDatabase
 import dev.thomas_kiljanczyk.lyriccast.core.database.dao.CategoryDao
 import dev.thomas_kiljanczyk.lyriccast.core.database.dao.SetlistDao
 import dev.thomas_kiljanczyk.lyriccast.core.database.dao.SongDao
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 
-@Module
-@InstallIn(SingletonComponent::class)
+@BindingContainer
+@ContributesTo(AppScope::class)
 object DaosModule {
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideCategoryDao(database: LyricCastDatabase): CategoryDao = database.categoryDao()
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideSongDao(database: LyricCastDatabase): SongDao = database.songDao()
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideSetlistDao(database: LyricCastDatabase): SetlistDao = database.setlistDao()
 }

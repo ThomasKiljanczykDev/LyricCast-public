@@ -9,10 +9,11 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.model.LoadSetlistResult
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.model.SetlistSongItem
+import dev.zacsweers.metro.Inject
 import java.util.UUID
-import javax.inject.Inject
 
-class LoadSetlistUseCase @Inject constructor(
+@Inject
+class LoadSetlistUseCase(
     private val setlistsRepository: SetlistsRepository,
     private val getSongsByIdsUseCase: GetSongsByIdsUseCase
 ) {

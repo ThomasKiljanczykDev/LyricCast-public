@@ -137,7 +137,7 @@ Compose:
   # Private/internal leaf composables are never re-styled.
   ModifierMissing:
     active: false
-  # hiltViewModel() placement is being reworked separately.
+  # metroViewModel() placement is being reworked separately.
   ViewModelInjection:
     active: false
 

@@ -4,11 +4,12 @@ import android.util.Log
 import com.github.luben.zstd.Zstd
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 
-internal class ZstdCompressionUtil @Inject constructor(
+@Inject
+internal class ZstdCompressionUtil(
     @param:Dispatcher(LyricCastDispatchers.Default) private val defaultDispatcher: CoroutineDispatcher
 ) {
     private companion object {

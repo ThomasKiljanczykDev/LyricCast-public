@@ -51,8 +51,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.ViewModelStoreOwner
 import androidx.window.core.layout.WindowSizeClass
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.ImportOptions
@@ -74,6 +73,7 @@ import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.songs.SongsScreen
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.songs.SongsScreenState
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.songs.SongsScreenViewModel
 import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import java.util.UUID
 import kotlinx.coroutines.launch
 
@@ -100,10 +100,12 @@ fun MainScreen(
     onNavigateToSongControls: (UUID) -> Unit = {},
     onNavigateToSetlistControls: (UUID) -> Unit = {},
     onStartSessionServer: () -> Unit = {},
-    viewModel: MainScreenViewModel = hiltViewModel()
+    viewModel: MainScreenViewModel = metroViewModel()
 ) {
-    val songsViewModel: SongsScreenViewModel = viewModel(viewModelStoreOwner = activity)
-    val setlistsViewModel: SetlistsScreenViewModel = viewModel(viewModelStoreOwner = activity)
+    val songsViewModel: SongsScreenViewModel =
+        metroViewModel(viewModelStoreOwner = activity as ViewModelStoreOwner)
+    val setlistsViewModel: SetlistsScreenViewModel =
+        metroViewModel(viewModelStoreOwner = activity as ViewModelStoreOwner)
     val pendingImport by viewModel.pendingImport.collectAsState()
 
     MainScreen(
@@ -164,7 +166,7 @@ fun MainScreen(
     onSetlistsDeleteSelected: suspend () -> Unit,
     onSetlistsExportSelected: suspend (Uri) -> Unit,
     windowSizeClass: WindowSizeClass = currentWindowSizeClass(),
-    // The tab bodies default to the Hilt-backed screens, which is what the app wants and what a
+    // The tab bodies default to the DI-backed screens, which is what the app wants and what a
     // render outside an Activity cannot build. `:tools:readme-screenshots` passes state-driven
     // ones instead, so the README shots are of this screen rather than a rebuilt lookalike.
     songsContent: @Composable () -> Unit = {

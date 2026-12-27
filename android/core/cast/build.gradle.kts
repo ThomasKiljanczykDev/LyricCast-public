@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.lyriccast.android.library)
     alias(libs.plugins.lyriccast.compose.library)
-    alias(libs.plugins.lyriccast.android.hilt)
+    alias(libs.plugins.lyriccast.metro)
     alias(libs.plugins.kotlin.serialization)
 }
 

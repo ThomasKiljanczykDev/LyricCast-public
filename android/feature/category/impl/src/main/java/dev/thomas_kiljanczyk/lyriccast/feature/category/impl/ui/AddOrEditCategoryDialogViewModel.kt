@@ -7,14 +7,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.category_manager.GetCategoryNamesUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.category_manager.SaveCategoryUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.category_manager.ValidateCategoryNameUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.model.ColorItem
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
@@ -36,8 +38,10 @@ class MutableAddOrEditCategoryState : AddOrEditCategoryState {
     override val isValid by derivedStateOf { nameError == null }
 }
 
-@HiltViewModel
-class AddOrEditCategoryDialogViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class AddOrEditCategoryDialogViewModel(
     getCategoryNamesUseCase: GetCategoryNamesUseCase,
     private val saveCategoryUseCase: SaveCategoryUseCase,
     private val validateCategoryNameUseCase: ValidateCategoryNameUseCase

@@ -11,7 +11,7 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
             with(pluginManager) {
                 apply("lyriccast.android.library")
                 apply("lyriccast.compose.library")
-                apply("lyriccast.android.hilt")
+                apply("lyriccast.metro")
             }
 
             extensions.configure<LibraryExtension> {
@@ -30,8 +30,7 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                     library("androidx.compose.material3.adaptive.navigation.suite")
                 )
                 "implementation"(library("androidx.compose.viewmodel"))
-                "implementation"(library("androidx.compose.hilt"))
-                "implementation"(library("androidx.compose.hilt.lifecycle"))
+                "implementation"(library("metrox.viewmodel.compose"))
                 "implementation"(library("androidx.compose.navigation"))
                 "implementation"(library("kotlinx.collections.immutable"))
                 "implementation"(library("kotlinx.serialization.json"))

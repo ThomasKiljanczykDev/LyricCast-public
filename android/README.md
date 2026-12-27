@@ -169,13 +169,13 @@ internet (i.e. `Firebase`,
 ## Project structure
 
 The app follows a Now-in-Android-style modularization: a thin `app` module wires together
-independent `core` and `feature` modules through Hilt, with shared Gradle setup centralized in a
+independent `core` and `feature` modules through Metro, with shared Gradle setup centralized in a
 composite `build-logic` build.
 
 This project consists of:
 
 * `build-logic/convention` - shared Gradle convention plugins (Android library/application, Compose,
-  Hilt, etc.) applied by every module instead of copy-pasted `build.gradle.kts` boilerplate
+  Metro, etc.) applied by every module instead of copy-pasted `build.gradle.kts` boilerplate
 * `app` - the application shell: app-level DI wiring, the nav host that stitches feature routes
   together, and `MainActivity` (theme, deep-link/file-open intent consumption)
 * `core/*` - foundation and cross-cutting modules with no feature-specific UI, e.g. `common`,
@@ -220,7 +220,7 @@ For development use the `debug` variant. For UI performance testing use the `rel
 # Testing
 
 To facilitate testing of components, **LyricCast** uses dependency injection with
-[Hilt](https://developer.android.com/training/dependency-injection/hilt-android).
+[Metro](https://github.com/ZacSweers/metro).
 
 ## Test Architecture
 
@@ -228,14 +228,14 @@ Most data layer components are defined as interfaces.
 Then, concrete implementations (with various dependencies) are bound to provide those interfaces to
 other components in the app.
 In tests, **LyricCast** notably does _not_ use any mocking libraries.
-Instead, the production implementations can be replaced with test doubles using Hilt's testing APIs
+Instead, the production implementations can be replaced with test doubles replacing bindings in the instrumented test graph
 (or via manual constructor injection for `ViewModel` tests).
 
 `core/testing` and `core/data-test` (plus the `core/nearby-test` and `core/cast-test` fixture
 modules) hold the shared test doubles: fake repository implementations
 (`SongsRepositoryFakeImpl`, `CategoriesRepositoryFakeImpl`, `SetlistsRepositoryFakeImpl`,
-`DataTransferRepositoryFakeImpl`), a `TestDataModule`/`TestDispatchersModule` pair that swaps them
-into the Hilt graph, and a `BaseComposeTest` base class for instrumented Compose UI tests.
+`DataTransferRepositoryFakeImpl`). Fakes and `TestDispatchersModule` override production bindings in
+`TestAppGraph`; `TestGraphRule` creates a new graph for each test.
 
 ## Compose Testing
 
@@ -247,7 +247,7 @@ tests:
   implementation details
 * **Fake implementations** - Repository fakes back the database with an in-memory `MutableList`
   for predictable test data
-* **Hilt test modules** - `TestDataModule` replaces production repositories
+* **Test graph** - fake repositories override production bindings
 
 ### Test Examples
 

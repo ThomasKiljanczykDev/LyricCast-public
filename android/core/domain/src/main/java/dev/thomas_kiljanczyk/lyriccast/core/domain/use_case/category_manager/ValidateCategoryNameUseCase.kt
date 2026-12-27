@@ -3,9 +3,10 @@ package dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.category_manager
 import dev.thomas_kiljanczyk.lyriccast.core.domain.R
 import dev.thomas_kiljanczyk.lyriccast.core.model.CategoryNameValidationResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-class ValidateCategoryNameUseCase @Inject constructor() {
+@Inject
+class ValidateCategoryNameUseCase {
     companion object {
         const val MAX_LENGTH = 30
     }

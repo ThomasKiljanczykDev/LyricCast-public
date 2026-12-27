@@ -48,7 +48,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.window.core.layout.WindowSizeClass
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.NearbyPermissions
@@ -59,6 +58,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.util.isWidthExpanded
 import dev.thomas_kiljanczyk.lyriccast.feature.session.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.session.impl.ui.choose_session.ChooseSessionDialog
 import dev.thomas_kiljanczyk.lyriccast.feature.session.impl.ui.shared.preview.SessionPreviewData
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
 
 /** Caps the read-only running order so it never crowds out the slide itself. */
@@ -69,7 +69,7 @@ private val SETLIST_COLUMN_WIDTH = 400.dp
 @Composable
 fun SessionClientScreen(
     onNavigateUp: () -> Unit,
-    viewModel: SessionClientViewModel = hiltViewModel()
+    viewModel: SessionClientViewModel = metroViewModel()
 ) {
     val context = LocalContext.current
     val activity = LocalActivity.current

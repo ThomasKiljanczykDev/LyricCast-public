@@ -2,12 +2,18 @@ package dev.thomas_kiljanczyk.lyriccast.core.data_test.repository
 
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.CategoriesRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
-class CategoriesRepositoryFakeImpl @Inject constructor() : CategoriesRepository {
+@Inject
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, priority = 1)
+class CategoriesRepositoryFakeImpl : CategoriesRepository {
     private val categories = mutableListOf<Category>()
     private val categoryFlow = MutableStateFlow(categories.toList())
 

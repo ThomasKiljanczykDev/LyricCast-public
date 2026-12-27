@@ -11,7 +11,6 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.SettingsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
@@ -24,6 +23,7 @@ import dev.thomas_kiljanczyk.lyriccast.tutorial.TutorialPhase
 import dev.thomas_kiljanczyk.lyriccast.tutorial.TutorialViewModel
 import dev.thomas_kiljanczyk.lyriccast.tutorial.rememberTourSteps
 import dev.thomas_kiljanczyk.onboard.tour.TourHost
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.SharedFlow
 
 @Composable
@@ -36,7 +36,7 @@ fun LyricCastApp(
     val appTheme by settingsRepository.appTheme.collectAsStateWithLifecycle(initialValue = null)
     val themeOption = appTheme?.let { ThemeOption.fromValue(it) }
 
-    val tutorialViewModel: TutorialViewModel = hiltViewModel(viewModelStoreOwner = activity)
+    val tutorialViewModel: TutorialViewModel = metroViewModel(viewModelStoreOwner = activity)
 
     // Avoid drawing before the persisted theme is known, otherwise the first frame renders in the
     // wrong theme and flashes once DataStore delivers the real value.

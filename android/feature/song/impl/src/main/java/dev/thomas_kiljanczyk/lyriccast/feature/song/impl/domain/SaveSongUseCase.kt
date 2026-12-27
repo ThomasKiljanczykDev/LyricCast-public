@@ -13,10 +13,11 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.enums.NameValidationState
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.model.SaveSongResult
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_editor.LyricsSection
+import dev.zacsweers.metro.Inject
 import java.util.UUID
-import javax.inject.Inject
 
-class SaveSongUseCase @Inject constructor(
+@Inject
+class SaveSongUseCase(
     private val songsRepository: SongsRepository,
     private val validateSongTitleUseCase: ValidateSongTitleUseCase
 ) {

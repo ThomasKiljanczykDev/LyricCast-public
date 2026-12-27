@@ -5,10 +5,11 @@ import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.domain.R
 import dev.thomas_kiljanczyk.lyriccast.core.model.DeleteSetlistsResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
+import dev.zacsweers.metro.Inject
 import java.util.UUID
-import javax.inject.Inject
 
-class DeleteSetlistsUseCase @Inject constructor(
+@Inject
+class DeleteSetlistsUseCase(
     private val setlistsRepository: SetlistsRepository
 ) {
     private companion object {

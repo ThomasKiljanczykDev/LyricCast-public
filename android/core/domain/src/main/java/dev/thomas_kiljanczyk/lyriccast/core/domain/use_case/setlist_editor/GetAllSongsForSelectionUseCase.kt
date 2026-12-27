@@ -4,8 +4,8 @@ import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.SongItem
+import dev.zacsweers.metro.Inject
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -20,7 +20,8 @@ import kotlinx.coroutines.withContext
  * contract — including the off-main invariant — stays in one place, and callers can collect on
  * the main dispatcher and assign Compose state directly.
  */
-class GetAllSongsForSelectionUseCase @Inject constructor(
+@Inject
+class GetAllSongsForSelectionUseCase(
     private val songsRepository: SongsRepository,
     @param:Dispatcher(LyricCastDispatchers.Default)
     private val defaultDispatcher: CoroutineDispatcher

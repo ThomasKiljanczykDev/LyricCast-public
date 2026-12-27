@@ -5,7 +5,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.SettingsRepository
@@ -13,7 +12,10 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.CURRENT_ONBOARDING_
 import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.OnboardingOutcome
 import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.decideOnboarding
 import dev.thomas_kiljanczyk.onboard.tour.TourState
-import javax.inject.Inject
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -32,8 +34,10 @@ enum class TutorialPhase {
  * it survives Activity recreation but not process death,
  * so a process death restarts the tutorial rather than restoring a navigation position.
  */
-@HiltViewModel
-class TutorialViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class TutorialViewModel(
     private val settingsRepository: SettingsRepository,
     private val songsRepository: SongsRepository,
     private val setlistsRepository: SetlistsRepository

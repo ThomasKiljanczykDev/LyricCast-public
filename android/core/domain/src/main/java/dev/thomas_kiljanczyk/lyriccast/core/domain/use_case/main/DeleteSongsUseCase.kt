@@ -6,11 +6,12 @@ import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.domain.R
 import dev.thomas_kiljanczyk.lyriccast.core.model.DeleteSongsResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
+import dev.zacsweers.metro.Inject
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 
-class DeleteSongsUseCase @Inject constructor(
+@Inject
+class DeleteSongsUseCase(
     private val songsRepository: SongsRepository,
     private val setlistsRepository: SetlistsRepository
 ) {

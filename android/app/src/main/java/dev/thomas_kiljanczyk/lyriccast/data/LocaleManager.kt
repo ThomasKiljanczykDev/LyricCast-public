@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.thomas_kiljanczyk.lyriccast.common.di.ApplicationScope
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
@@ -13,8 +12,9 @@ import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.LocaleManage
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.SettingsConstants
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.SupportedLanguages
 import dev.thomas_kiljanczyk.lyriccast.shared.misc.allowingThreadDiskReads
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -23,9 +23,10 @@ import kotlinx.coroutines.launch
  * [LocaleManagerInterface] implementation backed by [AppCompatDelegate]'s per-app language APIs on
  * API 33+, and by SharedPreferences (applied through the same API on process start) below that.
  */
-@Singleton
-class LocaleManager @Inject constructor(
-    @param:ApplicationContext private val context: Context,
+@Inject
+@SingleIn(AppScope::class)
+class LocaleManager(
+    private val context: Context,
     @param:ApplicationScope private val applicationScope: CoroutineScope,
     @param:Dispatcher(LyricCastDispatchers.IO) private val ioDispatcher: CoroutineDispatcher
 ) : LocaleManagerInterface {

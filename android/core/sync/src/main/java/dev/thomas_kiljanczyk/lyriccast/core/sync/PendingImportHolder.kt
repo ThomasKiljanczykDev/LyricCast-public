@@ -4,12 +4,12 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.util.Log
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import java.io.File
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -47,9 +47,10 @@ sealed interface ImportInput {
  * inbound intent is not persistable, and the file may sit here while the user finishes any
  * in-progress dialog interaction.
  */
-@Singleton
-class PendingImportHolder @Inject constructor(
-    @param:ApplicationContext private val context: Context,
+@Inject
+@SingleIn(AppScope::class)
+class PendingImportHolder(
+    private val context: Context,
     @param:Dispatcher(LyricCastDispatchers.IO) private val ioDispatcher: CoroutineDispatcher
 ) {
     private val _pendingImport = MutableStateFlow<PendingImport?>(null)

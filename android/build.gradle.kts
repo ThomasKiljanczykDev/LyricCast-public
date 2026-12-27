@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.ksp) apply false
-    alias(libs.plugins.hilt) apply false
+    alias(libs.plugins.metro) apply false
     alias(libs.plugins.protobuf) apply false
     alias(libs.plugins.google.googleServices) apply false
     alias(libs.plugins.firebase.crashlytics) apply false

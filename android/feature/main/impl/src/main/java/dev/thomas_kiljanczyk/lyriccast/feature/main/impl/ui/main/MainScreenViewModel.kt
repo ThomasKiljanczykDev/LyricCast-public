@@ -7,7 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.common.io.UriStreamDataSource
 import dev.thomas_kiljanczyk.lyriccast.core.model.ImportOptions
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
@@ -19,7 +18,10 @@ import dev.thomas_kiljanczyk.lyriccast.core.sync.use_case.ExportDataUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.sync.use_case.ImportDataUseCase
 import dev.thomas_kiljanczyk.lyriccast.datatransfer.enums.ImportFormat
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.R
-import javax.inject.Inject
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
@@ -48,8 +50,10 @@ class MutableMainScreenState : MainScreenState {
     override var progressCompleted by mutableStateOf(false)
 }
 
-@HiltViewModel
-class MainScreenViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class MainScreenViewModel(
     private val importDataUseCase: ImportDataUseCase,
     private val exportDataUseCase: ExportDataUseCase,
     private val pendingImportHolder: PendingImportHolder,

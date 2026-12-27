@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.lyriccast.android.library)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.lyriccast.metro)
 }
 
 android {
@@ -14,7 +15,6 @@ dependencies {
     implementation(projects.core.dataTransfer)
 
     implementation(libs.kotlinx.collections.immutable)
-    implementation(libs.javax.inject)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines)
 

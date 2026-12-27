@@ -8,7 +8,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.common.io.UriStreamDataSource
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.CategoriesRepository
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.main.DeleteSongsUseCase
@@ -20,7 +19,11 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.SongItem
 import dev.thomas_kiljanczyk.lyriccast.core.ui.list.SelectionListController
 import dev.thomas_kiljanczyk.lyriccast.core.ui.state.MutableSongFilterState
 import dev.thomas_kiljanczyk.lyriccast.core.ui.state.SongFilterState
-import javax.inject.Inject
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -43,8 +46,10 @@ interface SongsScreenState {
 private val SEARCH_DEBOUNCE = 300.milliseconds
 
 @OptIn(FlowPreview::class)
-@HiltViewModel
-class SongsScreenViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
+class SongsScreenViewModel(
     getAllSongsForSelectionUseCase: GetAllSongsForSelectionUseCase,
     categoriesRepository: CategoriesRepository,
     private val exportSongsUseCase: ExportSongsUseCase,

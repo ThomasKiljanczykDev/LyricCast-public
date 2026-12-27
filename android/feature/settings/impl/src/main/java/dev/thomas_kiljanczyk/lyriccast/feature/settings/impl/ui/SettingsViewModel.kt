@@ -1,15 +1,13 @@
 
 package dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.ui
 
-import android.content.Context
+import android.app.Application
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.SettingsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.REPLAY_REQUESTED_VERSION
@@ -19,7 +17,10 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ThemeOption
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.LanguageOption
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.LocaleManager
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.SettingsConstants
-import javax.inject.Inject
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
@@ -62,10 +63,11 @@ class MutableSettingsState : SettingsState {
     override var isLoading by mutableStateOf(false)
 }
 
-@HiltViewModel
-class SettingsViewModel @Inject constructor(
-    @param:ApplicationContext
-    private val context: Context,
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class SettingsViewModel(
+    private val context: Application,
     private val settingsRepository: SettingsRepository,
     private val localeManager: LocaleManager
 ) : ViewModel() {

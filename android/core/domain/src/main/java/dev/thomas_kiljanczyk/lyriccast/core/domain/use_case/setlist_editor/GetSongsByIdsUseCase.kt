@@ -3,10 +3,11 @@ package dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.setlist_editor
 import android.util.Log
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
+import dev.zacsweers.metro.Inject
 import java.util.UUID
-import javax.inject.Inject
 
-class GetSongsByIdsUseCase @Inject constructor(
+@Inject
+class GetSongsByIdsUseCase(
     private val songsRepository: SongsRepository
 ) {
     private companion object {

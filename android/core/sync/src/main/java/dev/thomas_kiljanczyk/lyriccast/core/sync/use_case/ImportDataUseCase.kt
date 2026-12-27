@@ -14,9 +14,9 @@ import dev.thomas_kiljanczyk.lyriccast.datatransfer.factories.ImportSongXmlParse
 import dev.thomas_kiljanczyk.lyriccast.datatransfer.models.CategoryDto
 import dev.thomas_kiljanczyk.lyriccast.datatransfer.models.SetlistDto
 import dev.thomas_kiljanczyk.lyriccast.datatransfer.models.SongDto
+import dev.zacsweers.metro.Inject
 import java.io.File
 import java.io.InputStream
-import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
@@ -29,7 +29,8 @@ import kotlinx.serialization.json.Json
  * Handles both LyricCast and OpenSong formats. The user always picks the format explicitly
  * through the import dialog — there is no content-sniffing/auto-detection step.
  */
-class ImportDataUseCase @Inject constructor(
+@Inject
+class ImportDataUseCase(
     private val dataTransferRepository: DataTransferRepository,
     @param:Dispatcher(LyricCastDispatchers.IO) private val ioDispatcher: CoroutineDispatcher
 ) {

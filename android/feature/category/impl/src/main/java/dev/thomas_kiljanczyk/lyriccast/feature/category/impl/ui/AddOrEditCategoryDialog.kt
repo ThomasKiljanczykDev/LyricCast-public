@@ -30,7 +30,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.category_manager.ValidateCategoryNameUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
@@ -40,6 +39,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.components.LyricCastSpinner
 import dev.thomas_kiljanczyk.lyriccast.core.ui.components.LyricCastTextField
 import dev.thomas_kiljanczyk.lyriccast.core.ui.testing.TestTags
 import dev.thomas_kiljanczyk.lyriccast.feature.category.impl.R
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.launch
@@ -131,7 +131,7 @@ fun AddOrEditCategoryDialog(
     category: Category?, onDismiss: () -> Unit = {}
 ) {
     val dialogKey = remember { Uuid.random().toString() }
-    val viewModel: AddOrEditCategoryDialogViewModel = hiltViewModel(key = dialogKey)
+    val viewModel: AddOrEditCategoryDialogViewModel = metroViewModel(key = dialogKey)
 
     val scope = rememberCoroutineScope()
 

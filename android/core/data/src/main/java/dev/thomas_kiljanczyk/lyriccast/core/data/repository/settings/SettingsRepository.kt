@@ -5,14 +5,16 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ColorOption
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ControlButtonHeightOption
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ThemeOption
 import dev.thomas_kiljanczyk.lyriccast.datastore.proto.AppSettings
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-@Singleton
-class SettingsRepository @Inject constructor(
+@Inject
+@SingleIn(AppScope::class)
+class SettingsRepository(
     private val dataStore: DataStore<AppSettings>
 ) {
     val appTheme: Flow<Int> =

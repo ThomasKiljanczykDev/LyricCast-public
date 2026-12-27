@@ -19,7 +19,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.CategoryItem
@@ -30,6 +29,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.preview.PreviewData
 import dev.thomas_kiljanczyk.lyriccast.core.ui.state.MutableSongFilterState
 import dev.thomas_kiljanczyk.lyriccast.core.ui.state.SongFilterState
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.FabListBottomSpacing
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import java.util.UUID
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -39,7 +39,7 @@ import kotlinx.collections.immutable.toImmutableList
 @Composable
 fun SongsScreen(
     onNavigateToSongControls: (UUID) -> Unit = {},
-    viewModel: SongsScreenViewModel = hiltViewModel(
+    viewModel: SongsScreenViewModel = metroViewModel(
         viewModelStoreOwner = LocalActivity.current!! as ViewModelStoreOwner
     )
 ) {

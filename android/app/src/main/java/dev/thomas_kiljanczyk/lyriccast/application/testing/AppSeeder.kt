@@ -8,11 +8,13 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.Category
 import dev.thomas_kiljanczyk.lyriccast.core.model.Setlist
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
 import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.CURRENT_ONBOARDING_VERSION
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
-internal class AppSeeder @Inject constructor(
+@Inject
+@SingleIn(AppScope::class)
+internal class AppSeeder(
     private val categoriesRepository: CategoriesRepository,
     private val songsRepository: SongsRepository,
     private val setlistsRepository: SetlistsRepository,

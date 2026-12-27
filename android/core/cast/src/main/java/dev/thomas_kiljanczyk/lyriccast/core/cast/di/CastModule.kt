@@ -5,25 +5,24 @@ import android.util.Log
 import com.google.android.gms.cast.framework.CastContext
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailability
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.components.SingletonComponent
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
 import dev.thomas_kiljanczyk.lyriccast.core.cast.CastMessagingContext
 import dev.thomas_kiljanczyk.lyriccast.core.cast.MessageTransport
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
 
-@Module
-@InstallIn(SingletonComponent::class)
+@BindingContainer
+@ContributesTo(AppScope::class)
 object CastModule {
     private const val TAG = "CastModule"
 
     @Provides
-    fun provideCastContext(@ApplicationContext context: Context): CastContext? {
+    fun provideCastContext(context: Context): CastContext? {
         val castApi = GoogleApiAvailability.getInstance()
         if (castApi.isGooglePlayServicesAvailable(context) != ConnectionResult.SUCCESS) {
             return null
@@ -38,7 +37,7 @@ object CastModule {
     }
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideMessageTransport(
         castContext: CastContext?,
         @Dispatcher(LyricCastDispatchers.Main) mainDispatcher: CoroutineDispatcher

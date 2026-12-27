@@ -12,20 +12,17 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry
-import dagger.hilt.android.testing.HiltAndroidRule
-import dagger.hilt.android.testing.HiltAndroidTest
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.CategoriesRepository
 import dev.thomas_kiljanczyk.lyriccast.core.ui.testing.TestTags
 import dev.thomas_kiljanczyk.lyriccast.feature.category.impl.ui.colorItems
+import dev.thomas_kiljanczyk.lyriccast.modules.TestGraphRule
 import dev.thomas_kiljanczyk.lyriccast.ui.main.MainActivity
-import javax.inject.Inject
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-@HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 @LargeTest
 class AddCategoryComposeTest {
@@ -35,18 +32,16 @@ class AddCategoryComposeTest {
     }
 
     @get:Rule(order = 0)
-    val hiltRule = HiltAndroidRule(this)
+    val graphRule = TestGraphRule()
 
     @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
 
-    @Inject
-    lateinit var categoriesRepository: CategoriesRepository
+    private val categoriesRepository: CategoriesRepository
+        get() = graphRule.graph.categoriesRepository
 
     @Before
     fun setup() {
-        hiltRule.inject()
-
         composeTestRule.onNodeWithTag(TestTags.MAIN_MENU_BUTTON).performClick()
         composeTestRule.onNodeWithTag(TestTags.MAIN_MENU_MANAGE_CATEGORIES).performClick()
     }

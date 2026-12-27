@@ -5,14 +5,20 @@ import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
 import dev.thomas_kiljanczyk.lyriccast.core.database.dao.SetlistDao
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.SetlistEntity
 import dev.thomas_kiljanczyk.lyriccast.core.model.Setlist
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.withContext
 
-internal class SetlistsRepositoryRoomImpl @Inject constructor(
+@Inject
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
+internal class SetlistsRepositoryRoomImpl(
     private val setlistDao: SetlistDao,
     @param:Dispatcher(LyricCastDispatchers.IO) private val ioDispatcher: CoroutineDispatcher
 ) : SetlistsRepository {

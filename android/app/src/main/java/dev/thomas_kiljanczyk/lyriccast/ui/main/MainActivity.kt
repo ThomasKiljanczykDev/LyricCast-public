@@ -6,31 +6,33 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.lifecycleScope
-import com.google.android.gms.cast.framework.CastContext
-import dagger.hilt.android.AndroidEntryPoint
+import dev.thomas_kiljanczyk.lyriccast.common.di.appGraph
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.SettingsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.sync.PendingImportHolder
 import dev.thomas_kiljanczyk.lyriccast.ui.LyricCastApp
-import javax.inject.Inject
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
+import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
 
-@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
-
-    @Inject
-    @JvmField
-    var castContext: CastContext? = null
 
     @Inject
     lateinit var settingsRepository: SettingsRepository
 
     @Inject
     lateinit var pendingImportHolder: PendingImportHolder
+
+    @Inject
+    lateinit var viewModelFactory: MetroViewModelFactory
 
     // Navigation handles the launch intent itself, but not one delivered to a running activity.
     // The NavController lives in composition, so warm intents are forwarded there instead.
@@ -39,16 +41,19 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
+        appGraph<MainActivityInjector>().inject(this)
         super.onCreate(savedInstanceState)
 
         consumeImportIntent(intent)
 
         setContent {
-            LyricCastApp(
-                activity = this,
-                settingsRepository = settingsRepository,
-                warmIntents = warmIntents
-            )
+            CompositionLocalProvider(LocalMetroViewModelFactory provides viewModelFactory) {
+                LyricCastApp(
+                    activity = this,
+                    settingsRepository = settingsRepository,
+                    warmIntents = warmIntents
+                )
+            }
         }
     }
 
@@ -95,4 +100,9 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_IMPORT_HANDLED = "dev.thomas_kiljanczyk.lyriccast.IMPORT_HANDLED"
         const val DEEP_LINK_SCHEME = "lyriccast"
     }
+}
+
+@ContributesTo(AppScope::class)
+interface MainActivityInjector {
+    fun inject(activity: MainActivity)
 }

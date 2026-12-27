@@ -8,7 +8,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.common.helpers.UUIDv7
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.setlist_editor.GetSetlistNamesUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.setlist_editor.GetSongsByIdsUseCase
@@ -25,8 +24,11 @@ import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.domain.LoadSetlistUseCase
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.model.LoadSetlistResult
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.model.SetlistSongItem
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
@@ -52,8 +54,10 @@ class MutableSetlistEditorState : SetlistEditorState {
     }
 }
 
-@HiltViewModel
-class SetlistEditorViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class SetlistEditorViewModel(
     getSetlistNamesUseCase: GetSetlistNamesUseCase,
     private val validateSetlistNameUseCase: ValidateSetlistNameUseCase,
     private val saveSetlistUseCase: SaveSetlistUseCase,
