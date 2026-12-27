@@ -11,7 +11,7 @@ Lint warnings did not fail the build. Formatting settings were split between det
 ## Decision
 
 - Android Lint runs with `warningsAsErrors` in every module. The policy is applied by the convention
-  plugins (`Lint.kt`); rules are switched off only in `android/lint.xml`, each with its reason.
+  plugins (`Lint.kt`); rules are switched off only in `lint.xml`, each with its reason.
 - Test sources are excluded from lint and covered by detekt.
 - detekt, with its ktlint rule set, has no baseline file.
 - The root `.editorconfig` is the source of Kotlin formatting settings.

@@ -1,6 +1,6 @@
 # README screenshot renderer
 
-Renders the screenshots embedded in [`android/README.md`](../../README.md) from the real Compose
+Renders the screenshots embedded in [`README.md`](../../README.md) from the real Compose
 screens, so a UI change can be reflected in the docs without anyone opening an emulator. All code
 lives in `src/screenshotTest`; nothing ships in an APK.
 
@@ -27,7 +27,7 @@ which is gitignored -- it is reproducible from source and nothing validates it a
 ## Copy into the docs
 
 Deliberately manual, and rare: this runs when a screen changes, not on every build. Copy each
-render over its counterpart in [`android/docs/images/`](../../docs/images):
+render over its counterpart in [`docs/images/`](../../docs/images):
 
 | Test class / method                       | `docs/images/`               |
 |-------------------------------------------|------------------------------|
