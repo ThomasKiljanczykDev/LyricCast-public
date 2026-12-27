@@ -6,7 +6,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(projects.core.common)
+            implementation(projects.core.cast)
             implementation(projects.core.model)
             implementation(projects.core.data)
             implementation(projects.core.domain)
@@ -17,7 +17,6 @@ kotlin {
             implementation(libs.kotlinx.coroutines)
         }
         androidMain.dependencies {
-            implementation(projects.core.cast)
             implementation(libs.androidx.compose.activity)
         }
     }

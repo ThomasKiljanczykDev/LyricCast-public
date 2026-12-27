@@ -4,7 +4,6 @@ package dev.thomas_kiljanczyk.lyriccast.feature.session.impl.ui.session_client
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import android.util.Log
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -48,6 +47,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
+import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.NearbyPermissions
 import dev.thomas_kiljanczyk.lyriccast.core.ui.components.SlidePreview
@@ -173,7 +173,7 @@ fun SessionClientScreen(
                     //noinspection MissingPermission
                     viewModel.startClient(endpointId)
                 } catch (ex: SecurityException) {
-                    Log.e("SessionClientScreen", "Failed to start client", ex)
+                    logError("SessionClientScreen", "Failed to start client", ex)
                     showChooseSessionDialog = false
                     onNavigateUp()
                 }

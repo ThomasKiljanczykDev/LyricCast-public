@@ -1,7 +1,8 @@
 package dev.thomas_kiljanczyk.lyriccast.core.sync
 
 import android.os.Build
-import android.util.Log
+import dev.thomas_kiljanczyk.lyriccast.common.helpers.logDebug
+import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
 import dev.thomas_kiljanczyk.lyriccast.core.model.ImportOptions
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.ClientConnectionEvent
@@ -114,7 +115,7 @@ class SyncSessionManager(
 
     fun startSending() {
         val scope = managerScope ?: run {
-            Log.e(TAG, "Manager not initialized")
+            logError(TAG, "Manager not initialized")
             return
         }
 
@@ -137,7 +138,7 @@ class SyncSessionManager(
                 }
                 _state.update { it.copy(isProgressComplete = true) }
             } catch (e: SyncTimeoutException) {
-                Log.e(TAG, "Sync timeout", e)
+                logError(TAG, "Sync timeout", e)
                 _state.update {
                     it.copy(
                         progressMessage = UiText.StringResource(Res.string.sync_error_expired),
@@ -146,7 +147,7 @@ class SyncSessionManager(
                     )
                 }
             } catch (e: Exception) {
-                Log.e(TAG, "Error sending sync message", e)
+                logError(TAG, "Error sending sync message", e)
                 _state.update {
                     it.copy(
                         progressMessage = UiText.StringResource(Res.string.sync_error_send_failed),
@@ -201,7 +202,7 @@ class SyncSessionManager(
             .firstOrNull { it.endpointId == endpointId }
             ?.endpointName
             ?: run {
-                Log.e(TAG, "Unknown endpoint: $endpointId")
+                logError(TAG, "Unknown endpoint: $endpointId")
                 return
             }
 
@@ -215,13 +216,13 @@ class SyncSessionManager(
         }
 
         payloadTransport.stopDiscovery()
-        Log.d(TAG, "Requesting connection to $endpointName ($endpointId)")
+        logDebug(TAG, "Requesting connection to $endpointName ($endpointId)")
 
         val deviceName = Build.MODEL ?: "Android Device"
         try {
             payloadTransport.startClient(endpointId, deviceName, TransportConfig.Sync)
         } catch (e: SecurityException) {
-            Log.e(TAG, "Failed to request connection to $endpointId", e)
+            logError(TAG, "Failed to request connection to $endpointId", e)
             _state.update {
                 it.copy(
                     progressMessage = UiText.DynamicString("Failed to request connection: ${e.message}"),
@@ -250,12 +251,12 @@ class SyncSessionManager(
     private fun handleClientConnectionEvent(event: ClientConnectionEvent) {
         when (event) {
             is ClientConnectionEvent.Initiated -> {
-                Log.d(TAG, "Sync connection initiated from ${event.deviceName}")
+                logDebug(TAG, "Sync connection initiated from ${event.deviceName}")
             }
 
             is ClientConnectionEvent.Result -> {
                 if (!event.success) {
-                    Log.e(TAG, "Sync connection failed for ${event.endpointId}")
+                    logError(TAG, "Sync connection failed for ${event.endpointId}")
                     val current = _state.value
                     if (current.selectedDeviceId == event.endpointId) {
                         _state.update {
@@ -268,7 +269,7 @@ class SyncSessionManager(
                         cleanupReceiveState()
                     }
                 } else {
-                    Log.d(TAG, "Sync connection successful with ${event.endpointId}")
+                    logDebug(TAG, "Sync connection successful with ${event.endpointId}")
                     if (_state.value.selectedDeviceId == event.endpointId) {
                         _state.update {
                             it.copy(progressMessage = UiText.StringResource(Res.string.sync_connected_waiting_data))
@@ -278,7 +279,7 @@ class SyncSessionManager(
             }
 
             is ClientConnectionEvent.Disconnected -> {
-                Log.d(TAG, "Disconnected from ${event.endpointId}")
+                logDebug(TAG, "Disconnected from ${event.endpointId}")
                 if (_state.value.isReceiving) {
                     managerScope?.launch { cleanupReceiveState() }
                 }
@@ -306,7 +307,7 @@ class SyncSessionManager(
             val syncMessage = codec.decode<GmsSyncMessage>(payload)
             handleReceivedSyncMessage(syncMessage)
         } catch (e: Exception) {
-            Log.e(TAG, "Error deserializing sync message", e)
+            logError(TAG, "Error deserializing sync message", e)
             _state.update {
                 it.copy(
                     progressMessage = UiText.DynamicString("Error receiving sync data: ${e.message}"),
@@ -331,7 +332,7 @@ class SyncSessionManager(
 
             _state.update { it.copy(isProgressComplete = true) }
         } catch (e: Exception) {
-            Log.e(TAG, "Error importing data", e)
+            logError(TAG, "Error importing data", e)
             _state.update {
                 it.copy(
                     progressMessage = UiText.StringResource(Res.string.sync_error_import_failed),

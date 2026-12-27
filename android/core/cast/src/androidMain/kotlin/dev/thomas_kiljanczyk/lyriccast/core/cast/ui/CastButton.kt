@@ -20,9 +20,9 @@ import com.google.android.gms.cast.framework.CastButtonFactory
 import dev.thomas_kiljanczyk.lyriccast.core.cast.R
 
 @Composable
-fun CastButton(
-    modifier: Modifier = Modifier,
-    size: Dp = 32.dp
+actual fun CastButton(
+    modifier: Modifier,
+    size: Dp
 ) {
     // `AndroidView` wraps a real `MediaRouteButton` that requires Google Play Services / a
     // CastContext to initialize. Neither is available in Compose Preview or Screenshot Testing's

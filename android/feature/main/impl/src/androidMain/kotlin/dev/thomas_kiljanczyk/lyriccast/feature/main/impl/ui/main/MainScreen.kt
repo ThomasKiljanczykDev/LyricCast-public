@@ -4,7 +4,6 @@ package dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.main
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
@@ -52,6 +51,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.window.core.layout.WindowSizeClass
+import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.ImportOptions
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
@@ -266,7 +266,7 @@ fun MainScreen(
                     onExportAll(selectedUri)
                     onHideProgressDialog()
                 } catch (e: Exception) {
-                    Log.e(TAG, "Error exporting", e)
+                    logError(TAG, "Error exporting", e)
                     onHideProgressDialog()
                 }
             }
@@ -283,7 +283,7 @@ fun MainScreen(
                     onSongsExportSelected(selectedUri)
                     onHideProgressDialog()
                 } catch (e: Exception) {
-                    Log.e(TAG, "Error exporting", e)
+                    logError(TAG, "Error exporting", e)
                     onHideProgressDialog()
                 }
             }
@@ -300,7 +300,7 @@ fun MainScreen(
                     onSetlistsExportSelected(selectedUri)
                     onHideProgressDialog()
                 } catch (e: Exception) {
-                    Log.e(TAG, "Error exporting", e)
+                    logError(TAG, "Error exporting", e)
                     onHideProgressDialog()
                 }
             }
@@ -319,7 +319,7 @@ fun MainScreen(
                 if (success) importSuccessfulString else importFailedString
             )
         } catch (e: Exception) {
-            Log.e(TAG, "Error importing", e)
+            logError(TAG, "Error importing", e)
             onHideProgressDialog()
             snackbarHostState.showSnackbar(importFailedString)
         }

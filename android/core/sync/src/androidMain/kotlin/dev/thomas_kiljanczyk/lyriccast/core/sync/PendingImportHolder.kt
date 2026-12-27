@@ -3,9 +3,9 @@ package dev.thomas_kiljanczyk.lyriccast.core.sync
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
-import android.util.Log
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
+import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
@@ -78,7 +78,7 @@ class PendingImportHolder(
                 target.outputStream().use(input::copyTo)
             } ?: error("Could not open input stream for $uri")
         } catch (e: Exception) {
-            Log.e(TAG, "Failed to copy the incoming file", e)
+            logError(TAG, "Failed to copy the incoming file", e)
             target.delete()
             return@withContext false
         }

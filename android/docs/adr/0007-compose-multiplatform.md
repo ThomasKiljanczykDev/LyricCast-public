@@ -13,8 +13,9 @@ Shared UI and UI-facing text cannot live in `commonMain` while they depend on an
 - Compose modules apply `lyriccast.kmp.compose` and use JetBrains Compose coordinates. Feature modules apply `lyriccast.kmp.feature`.
 - Strings shown by shared modules are in `src/commonMain/composeResources`, one `Res` class per module. `lyriccast.compose.resources` adds them to a module without Compose UI.
 - `UiText` carries a Compose `StringResource`.
+- Feature screens, ViewModels and navigation keys are in `commonMain`. Those that use activities, intents, permissions or content URIs are in `androidMain`, with their navigation entries.
 - `:app` stays an Android application with Android resources. So do manifest, theme and platform-widget resources.
-- Platform behaviour is `expect`/`actual`: dynamic colour, window size class and the system "OK" and "Cancel" labels.
+- Platform behaviour is `expect`/`actual`: dynamic colour, window size class, the Cast button and the system "OK" and "Cancel" labels.
 
 ## Consequences
 
