@@ -92,6 +92,17 @@ style:
   ReturnCount:
     max: 4
     excludeGuardClauses: true
+  # With only JVM targets the compiler accepts JDK imports in commonMain.
+  ForbiddenImport:
+    active: true
+    includes: [ '**/commonMain/**' ]
+    forbiddenImports:
+      - value: 'java.*'
+        reason: 'commonMain is platform independent; put JDK code in jvmSharedMain.'
+      - value: 'javax.*'
+        reason: 'commonMain is platform independent; put JDK code in jvmSharedMain.'
+      - value: 'android.*'
+        reason: 'commonMain is platform independent; put Android code in androidMain.'
   ForbiddenComment:
     comments:
       - reason: 'Comments should describe the code, not the conversation that produced it.'

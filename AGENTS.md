@@ -16,7 +16,7 @@ Machine-facing summary for AI coding agents working in this repo.
 | --- | --- |
 | `./gradlew build` | Full build, all variants. Pre-push gate. |
 | `./gradlew :app:assembleDebug` | Just the app debug APK. |
-| `./gradlew test` | All JVM unit tests. |
+| `./gradlew test` | All JVM and Android host tests. |
 | `./gradlew lint` | Android Lint, all modules. |
 | `./gradlew detekt` | detekt + ktlint, all modules. Config in `android/config/detekt/detekt.yml`. |
 | `./gradlew detekt -PdetektAutoCorrect=true` | Apply the ktlint fixes in place. |
@@ -33,6 +33,7 @@ Machine-facing summary for AI coding agents working in this repo.
   comments should not exist at all.
 - Never write a comment that narrates the conversation that produced the change (e.g. "as requested",
   "per the user", "phase 2") — `style > ForbiddenComment` in the same config rejects these.
+- **Multiplatform modules** (`lyriccast.kmp.library`): `commonMain`, `jvmSharedMain` (JDK), `androidMain`.
 - **Lint warnings fail the build.** Switch a rule off only in `android/lint.xml`, with its reason.
   Decisions are recorded in [`android/docs/adr/`](android/docs/adr/README.md).
 - **detekt is the Kotlin style gate**, with ktlint inside it — no standalone ktlint or Spotless. There

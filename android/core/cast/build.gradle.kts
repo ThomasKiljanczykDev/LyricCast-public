@@ -19,6 +19,7 @@ dependencies {
     implementation(libs.google.castFramework)
     implementation(libs.androidx.mediaRouter)
     implementation(libs.androidx.appcompat)
+    implementation(libs.android.material)
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.iconsExtended)

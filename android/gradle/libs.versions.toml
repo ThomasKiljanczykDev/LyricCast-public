@@ -74,6 +74,7 @@ detekt-composeRules = { module = "io.nlopez.compose.rules:detekt", version.ref =
 # API for the house rule set in :config:detekt-rules
 detekt-api = { module = "dev.detekt:detekt-api", version.ref = "detekt" }
 
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines-test" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
@@ -138,6 +139,10 @@ android-screenshot-validation-api = { module = "com.android.tools.screenshot:scr
 
 [plugins]
 metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
+lyriccast-kmp-library = { id = "lyriccast.kmp.library" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidGradlePlugin" }
+android-lint = { id = "com.android.lint", version.ref = "androidGradlePlugin" }
 lyriccast-metro = { id = "lyriccast.metro" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

@@ -1,22 +1,20 @@
 plugins {
-    alias(libs.plugins.lyriccast.android.library)
+    alias(libs.plugins.lyriccast.kmp.library)
     alias(libs.plugins.lyriccast.metro)
 }
 
-android {
-    defaultConfig {
-        consumerProguardFiles("consumer-rules.pro")
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            api(libs.metrox.viewmodel)
+            implementation(libs.kotlinx.io.core)
+            implementation(libs.kotlinx.coroutines)
+        }
+        listOf("androidHostTest", "jvmTest").forEach {
+            getByName(it).dependencies {
+                implementation(libs.junit)
+                implementation(libs.google.truth)
+            }
+        }
     }
-
-    namespace = "dev.thomas_kiljanczyk.lyriccast.common"
-}
-
-dependencies {
-    api(libs.metrox.viewmodel)
-    implementation(libs.kotlinx.io.core)
-    implementation(libs.android.material)
-    implementation(libs.kotlinx.coroutines)
-
-    testImplementation(libs.junit)
-    testImplementation(libs.google.truth)
 }
