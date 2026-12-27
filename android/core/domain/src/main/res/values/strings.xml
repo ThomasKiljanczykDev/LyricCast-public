@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="category_manager_delete_failed">Failed to delete categories</string>
     <string name="category_manager_enter_name">Please enter category name</string>
     <string name="category_manager_name_already_used">Category name already in use</string>
-    <string name="category_manager_name_too_long">Category name exceeds the maximum length of %d characters</string>
+    <!-- The limit is a constant above one. -->
+    <string name="category_manager_name_too_long" tools:ignore="PluralsCandidate">Category name exceeds the maximum length of %d characters</string>
     <string name="category_manager_save_failed">Failed to save category</string>
     <string name="delete_setlists_failed">Failed to delete setlists</string>
     <string name="delete_songs_failed">Failed to delete songs</string>

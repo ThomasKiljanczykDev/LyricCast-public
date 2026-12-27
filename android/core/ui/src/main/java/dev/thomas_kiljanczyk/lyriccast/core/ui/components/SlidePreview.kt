@@ -52,8 +52,12 @@ private fun PreviewSlidePreview() {
     LyricCastTheme {
         Surface {
             SlidePreview(
-                slideText = "Amazing grace, how sweet the sound\nThat saved a wretch like me\n" +
-                    "I once was lost, but now am found\nWas blind, but now I see"
+                slideText = """
+                    Amazing grace, how sweet the sound
+                    That saved a wretch like me
+                    I once was lost, but now am found
+                    Was blind, but now I see
+                """.trimIndent()
             )
         }
     }

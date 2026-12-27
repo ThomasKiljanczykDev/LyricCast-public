@@ -50,6 +50,8 @@ dependencies {
     screenshotDependency(libs.androidx.compose.material3)
     screenshotDependency(libs.androidx.compose.material.iconsExtended)
     screenshotDependency(libs.kotlinx.collections.immutable)
+    screenshotDependency(libs.androidx.coreKtx)
+    screenshotDependency(libs.androidx.compose.ui.test)
 
     // Supplies @PreviewTest, which the screenshot plugin requires on every rendered preview.
     screenshotTestImplementation(libs.android.screenshot.validation.api)

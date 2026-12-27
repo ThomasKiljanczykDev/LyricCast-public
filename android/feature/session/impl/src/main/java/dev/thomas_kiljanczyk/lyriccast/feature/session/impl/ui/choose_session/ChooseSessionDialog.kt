@@ -71,9 +71,9 @@ fun ChooseSessionDialog(
 @Composable
 fun ChooseSessionDialog(
     state: ChooseSessionDialogState,
+    modifier: Modifier = Modifier,
     onDismiss: () -> Unit = {},
-    onSessionSelected: (GmsNearbySessionItem) -> Unit = {},
-    modifier: Modifier = Modifier
+    onSessionSelected: (GmsNearbySessionItem) -> Unit = {}
 ) {
     AlertDialog(
         modifier = modifier, onDismissRequest = onDismiss, title = {

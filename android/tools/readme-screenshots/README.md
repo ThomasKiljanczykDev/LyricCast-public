@@ -50,10 +50,9 @@ render over its counterpart in [`android/docs/images/`](../../docs/images):
 
 ## Layoutlib workarounds
 
-- **No window insets.** Layoutlib never dispatches them, so a full-bleed screen renders flush
-  against the canvas edge and its bottom corners look clipped.
+- **No window insets.** Layoutlib never dispatches them, so screens render without a navigation bar.
   [`ScreenshotSurface`](src/screenshotTest/kotlin/dev/thomas_kiljanczyk/lyriccast/tools/readmescreenshots/ScreenshotSurface.kt)
-  fakes the gesture-navigation inset back in.
+  injects a gesture-navigation inset and draws its handle.
 - **No Hilt.** Every screen is rendered through its state-driven overload. `MainScreen` takes its
   two tab bodies as slots for exactly this reason -- their defaults reach for the Hilt-backed
   screens.

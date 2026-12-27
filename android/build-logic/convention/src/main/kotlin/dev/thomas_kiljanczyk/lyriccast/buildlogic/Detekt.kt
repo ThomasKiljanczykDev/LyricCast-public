@@ -23,6 +23,7 @@ import org.gradle.kotlin.dsl.withType
  */
 internal fun Project.configureDetekt() {
     pluginManager.apply("dev.detekt")
+    configureLint()
 
     val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 

@@ -139,8 +139,8 @@ fun StartSessionServerDialog(
     )
 }
 
-@Suppress("UnusedParameter") // advertisingState is kept for API symmetry with the stateful overload; not yet
-// surfaced in this stateless UI.
+// advertisingState mirrors the stateful overload; this UI does not show it.
+@Suppress("UnusedParameter")
 @Composable
 fun StartSessionServerDialogStateless(
     sessionName: String,

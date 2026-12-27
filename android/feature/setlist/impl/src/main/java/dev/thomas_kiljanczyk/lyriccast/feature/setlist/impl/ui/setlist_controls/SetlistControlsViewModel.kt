@@ -27,7 +27,6 @@ class SetlistControlsViewModel @Inject constructor(
 
     override fun onCleared() {
         playbackController.unbind(castContext)
-        super.onCleared()
     }
 
     suspend fun loadSetlist(setlistId: UUID) {

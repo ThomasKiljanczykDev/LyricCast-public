@@ -37,6 +37,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        tools:targetApi="33"
         android:name=".application.LyricCastApplication"
         android:allowBackup="true"
         android:fullBackupOnly="true"

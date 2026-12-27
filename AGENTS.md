@@ -33,6 +33,8 @@ Machine-facing summary for AI coding agents working in this repo.
   comments should not exist at all.
 - Never write a comment that narrates the conversation that produced the change (e.g. "as requested",
   "per the user", "phase 2") — `style > ForbiddenComment` in the same config rejects these.
+- **Lint warnings fail the build.** Switch a rule off only in `android/lint.xml`, with its reason.
+  Decisions are recorded in [`android/docs/adr/`](android/docs/adr/README.md).
 - **detekt is the Kotlin style gate**, with ktlint inside it — no standalone ktlint or Spotless. There
   is no baseline file, on purpose: tune the config or fix the source, never freeze a finding.
 - **Tutorial:** the guided tour and the intro carousel come from the Onboard library

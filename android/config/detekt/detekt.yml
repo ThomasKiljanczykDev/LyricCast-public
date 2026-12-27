@@ -19,7 +19,7 @@ complexity:
     allowedConditions: 4
   # Combinatorial sweeps in tests nest by design.
   NestedBlockDepth:
-    excludes: [ '**/test/**', '**/androidTest/**', '**/screenshotTest/**' ]
+    excludes: [ '**/test/**', '**/*Test/**' ]
   # Screen-level Compose files run long.
   LargeClass:
     allowedLines: 800
@@ -47,16 +47,16 @@ complexity:
 exceptions:
   # A stack trace in a failing test is diagnostics.
   PrintStackTrace:
-    excludes: [ '**/test/**', '**/androidTest/**' ]
+    excludes: [ '**/test/**', '**/*Test/**' ]
   # Tests catch-and-assert without rethrowing.
   SwallowedException:
-    excludes: [ '**/test/**', '**/androidTest/**' ]
+    excludes: [ '**/test/**', '**/*Test/**' ]
   # Import/export, Cast and Nearby boundaries catch-all into a user-facing error.
   TooGenericExceptionCaught:
     active: false
   # Setup failures throw bare Exception.
   TooGenericExceptionThrown:
-    excludes: [ '**/test/**', '**/androidTest/**', '**/baselineprofile/**' ]
+    excludes: [ '**/test/**', '**/*Test/**', '**/baselineprofile/**' ]
 
 naming:
   # Composables are PascalCase.
@@ -74,9 +74,8 @@ naming:
 
 style:
   MagicNumber:
-    # Benchmark iteration/timeout counts are the parameter being tuned, not hidden constants. The
-    # default's KMP-only test globs are dropped; this build is Android-only.
-    excludes: [ '**/test/**', '**/androidTest/**', '**/screenshotTest/**', '**/baselineprofile/**', '**/*.kts' ]
+    # Benchmark iteration/timeout counts are the parameter being tuned, not hidden constants.
+    excludes: [ '**/test/**', '**/*Test/**', '**/baselineprofile/**', '**/*.kts' ]
     ignoreNumbers: [ '-1', '0', '1', '2', '100' ]
     ignoreEnums: true
     ignoreRanges: true

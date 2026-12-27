@@ -52,8 +52,8 @@ class MutableImportDialogState : ImportDialogState {
 fun ImportDialog(
     onDismiss: () -> Unit,
     onImport: (ImportDialogState) -> Unit,
-    pendingImportDisplayName: String? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    pendingImportDisplayName: String? = null
 ) {
     val state = remember { MutableImportDialogState() }
 
@@ -83,8 +83,8 @@ fun ImportDialogStateless(
     onImportFormatChange: (ImportFormat) -> Unit,
     onDeleteAllChange: (Boolean) -> Unit,
     onReplaceOnConflictChange: (Boolean) -> Unit,
-    pendingImportDisplayName: String? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    pendingImportDisplayName: String? = null
 ) {
     val availableFormats = remember {
         ImportFormat.entries.filter { it != ImportFormat.NONE }.toImmutableList()

@@ -202,10 +202,12 @@ private fun PreviewSongControlsScreen() {
         SongControlsScreen(
             state = PlaybackState(
                 songTitle = "Amazing Grace",
-                currentSlideText = "Amazing grace, how sweet the sound\n" +
-                    "That saved a wretch like me\n" +
-                    "I once was lost, but now am found\n" +
-                    "Was blind, but now I see",
+                currentSlideText = """
+                    Amazing grace, how sweet the sound
+                    That saved a wretch like me
+                    I once was lost, but now am found
+                    Was blind, but now I see
+                """.trimIndent(),
                 currentSlide = 0,
                 totalSlideCount = 5,
                 isBlanked = false

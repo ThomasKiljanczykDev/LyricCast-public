@@ -166,11 +166,11 @@ fun AddOrEditCategoryDialog(
 @Composable
 fun AddOrEditCategoryDialog(
     state: AddOrEditCategoryState,
+    modifier: Modifier = Modifier,
     onColorChange: (ColorItem) -> Unit = {},
     onNameChange: (String) -> Unit = {},
     onSubmit: () -> Unit = {},
-    onDismiss: () -> Unit = {},
-    modifier: Modifier = Modifier
+    onDismiss: () -> Unit = {}
 ) {
     AlertDialog(
         onDismissRequest = { onDismiss() },
