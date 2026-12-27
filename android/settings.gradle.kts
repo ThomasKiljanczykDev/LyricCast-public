@@ -31,6 +31,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "LyricCast"
 include(":core:common")
+include(":core:navigation")
 include(":core:model")
 include(":core:designsystem")
 include(":core:ui")

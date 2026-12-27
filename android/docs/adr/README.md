@@ -3,3 +3,4 @@
 - [0001. Quality gates fail on every finding](0001-quality-gates.md)
 - [0002. Module configuration lives in convention plugins](0002-convention-plugins.md)
 - [0003. Metro for dependency injection](0003-metro-for-dependency-injection.md)
+- [0004. Navigation 3](0004-navigation-3.md)

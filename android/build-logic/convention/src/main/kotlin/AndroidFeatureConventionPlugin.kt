@@ -22,6 +22,7 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
 
             dependencies {
                 "implementation"(project(":core:designsystem"))
+                "implementation"(project(":core:navigation"))
                 "implementation"(project(":core:ui"))
 
                 "implementation"(library("androidx.compose.material3"))
@@ -31,7 +32,6 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                 )
                 "implementation"(library("androidx.compose.viewmodel"))
                 "implementation"(library("metrox.viewmodel.compose"))
-                "implementation"(library("androidx.compose.navigation"))
                 "implementation"(library("kotlinx.collections.immutable"))
                 "implementation"(library("kotlinx.serialization.json"))
 

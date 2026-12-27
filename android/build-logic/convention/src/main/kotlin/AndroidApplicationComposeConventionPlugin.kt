@@ -18,7 +18,6 @@ class AndroidApplicationComposeConventionPlugin : Plugin<Project> {
                 "implementation"(library("androidx.compose.material3.adaptive.navigation.suite"))
                 "implementation"(library("androidx.compose.activity"))
                 "implementation"(library("androidx.compose.viewmodel"))
-                "implementation"(library("androidx.compose.navigation"))
                 "debugImplementation"(library("androidx.compose.ui.test.manifest"))
                 "androidTestImplementation"(library("androidx.compose.ui.test.junit4"))
             }

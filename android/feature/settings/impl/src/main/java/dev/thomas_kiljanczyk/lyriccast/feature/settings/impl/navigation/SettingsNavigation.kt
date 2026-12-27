@@ -1,16 +1,15 @@
-
 package dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.navigation
 
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavOptions
-import androidx.navigation.compose.composable
-import androidx.navigation.navDeepLink
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import dev.thomas_kiljanczyk.lyriccast.core.navigation.uriDeepLink
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.ui.SettingsScreen
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
 
 @Serializable
-data object SettingsRoute
+data object SettingsRoute : NavKey
 
 object SettingsDeepLinks {
     const val SCHEME = "lyriccast"
@@ -18,21 +17,20 @@ object SettingsDeepLinks {
     const val SETTINGS_PATTERN = "$SCHEME://$HOST/settings"
 }
 
-fun NavController.navigateToSettings(navOptions: NavOptions? = null) =
-    navigate(route = SettingsRoute, navOptions)
+val settingsDeepLinks = listOf(uriDeepLink<SettingsRoute>(SettingsDeepLinks.SETTINGS_PATTERN))
 
-fun NavGraphBuilder.settingsScreen(
-    onNavigateUp: () -> Unit,
+val settingsNavKeys = SerializersModule {
+    polymorphic(NavKey::class) {
+        subclass(SettingsRoute::class, SettingsRoute.serializer())
+    }
+}
+
+fun EntryProviderScope<NavKey>.settingsEntry(
+    onNavigateUp: () -> Unit
 ) {
-    composable<SettingsRoute>(
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern = SettingsDeepLinks.SETTINGS_PATTERN
-            }
-        ),
-    ) {
+    entry<SettingsRoute> {
         SettingsScreen(
-            onNavigateUp = onNavigateUp,
+            onNavigateUp = onNavigateUp
         )
     }
 }

@@ -122,6 +122,9 @@ dependencies {
 
     implementation(projects.core.common)
     implementation(projects.core.model)
+    implementation(projects.core.navigation)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+    implementation(libs.jetbrains.navigation3.ui)
     implementation(projects.core.designsystem)
     implementation(projects.core.ui)
     implementation(projects.core.dataTransfer)
