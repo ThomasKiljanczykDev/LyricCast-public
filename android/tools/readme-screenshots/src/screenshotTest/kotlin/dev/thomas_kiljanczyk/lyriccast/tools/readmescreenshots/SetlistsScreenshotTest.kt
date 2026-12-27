@@ -12,7 +12,7 @@ import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.main.MainTab
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.model.SetlistSongItem
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.setlist_editor.MutableSetlistEditorState
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.setlist_editor.SetlistEditorScreen
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 /** `LyricCast-setlists-1.png` and `LyricCast-setlists-2.png`. */
 class SetlistsScreenshotTest {
@@ -72,4 +72,4 @@ class SetlistsScreenshotTest {
  * shot's list keys differ from one render to the next for no visible gain.
  */
 private fun setlistSong(index: Int, song: SongItem) =
-    SetlistSongItem(song = song, id = UUID(3L, index.toLong()))
+    SetlistSongItem(song = song, id = Uuid.fromLongs(3L, index.toLong()))

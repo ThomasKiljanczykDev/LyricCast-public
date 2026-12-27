@@ -5,7 +5,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import dev.thomas_kiljanczyk.lyriccast.core.navigation.uriDeepLink
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.main.MainScreen
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -30,12 +30,12 @@ val mainNavKeys = SerializersModule {
 fun EntryProviderScope<NavKey>.mainEntry(
     activity: ComponentActivity,
     onNavigateToSettings: () -> Unit,
-    onNavigateToSongEditor: (UUID?) -> Unit,
-    onNavigateToSetlistEditor: (UUID?, List<UUID>?) -> Unit,
+    onNavigateToSongEditor: (Uuid?) -> Unit,
+    onNavigateToSetlistEditor: (Uuid?, List<Uuid>?) -> Unit,
     onNavigateToCategoryManager: () -> Unit,
     onNavigateToSessionClient: () -> Unit,
-    onNavigateToSongControls: (UUID) -> Unit,
-    onNavigateToSetlistControls: (UUID) -> Unit,
+    onNavigateToSongControls: (Uuid) -> Unit,
+    onNavigateToSetlistControls: (Uuid) -> Unit,
     onStartSessionServer: () -> Unit = {},
 ) {
     entry<MainRoute> {

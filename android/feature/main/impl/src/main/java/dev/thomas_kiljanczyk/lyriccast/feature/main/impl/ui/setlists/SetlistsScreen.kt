@@ -45,7 +45,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.preview.PreviewData
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.FabListBottomSpacing
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.R
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
@@ -54,7 +54,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun SetlistsScreen(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
-    onNavigateToSetlistControls: (UUID) -> Unit = {},
+    onNavigateToSetlistControls: (Uuid) -> Unit = {},
     viewModel: SetlistsScreenViewModel = metroViewModel(
         viewModelStoreOwner = LocalActivity.current!! as ViewModelStoreOwner
     )
@@ -81,7 +81,7 @@ fun SetlistsScreen(
     onUpdateSearchQuery: (String) -> Unit,
     onEnterSelectionMode: () -> Unit,
     onToggleSetlistSelection: (SetlistItem) -> Unit,
-    onNavigateToSetlistControls: (UUID) -> Unit = {}
+    onNavigateToSetlistControls: (Uuid) -> Unit = {}
 ) {
     val scope = rememberCoroutineScope()
     val hapticFeedback = LocalHapticFeedback.current

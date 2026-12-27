@@ -4,3 +4,4 @@
 - [0002. Module configuration lives in convention plugins](0002-convention-plugins.md)
 - [0003. Metro for dependency injection](0003-metro-for-dependency-injection.md)
 - [0004. Navigation 3](0004-navigation-3.md)
+- [0005. Persistence on multiplatform libraries](0005-persistence-on-multiplatform-libraries.md)

@@ -12,7 +12,7 @@ import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.setlists.PreviewSetl
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.setlists.SetlistsScreen
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.songs.PreviewSongsScreenState
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.songs.SongsScreen
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.toImmutableList
 
 /**
@@ -85,4 +85,4 @@ private fun demoSetlists(data: ScreenshotData) = listOf(
     )
 )
 
-private fun setlistId(index: Int) = UUID(2L, index.toLong())
+private fun setlistId(index: Int) = Uuid.fromLongs(2L, index.toLong())

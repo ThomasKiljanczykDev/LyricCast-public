@@ -1,8 +1,8 @@
 package dev.thomas_kiljanczyk.lyriccast.core.database
 
-import androidx.room.Database
-import androidx.room.RoomDatabase
-import androidx.room.TypeConverters
+import androidx.room3.ColumnTypeConverters
+import androidx.room3.Database
+import androidx.room3.RoomDatabase
 import dev.thomas_kiljanczyk.lyriccast.core.database.dao.CategoryDao
 import dev.thomas_kiljanczyk.lyriccast.core.database.dao.SetlistDao
 import dev.thomas_kiljanczyk.lyriccast.core.database.dao.SongDao
@@ -22,9 +22,9 @@ import dev.thomas_kiljanczyk.lyriccast.core.database.model.SongEntity
         SetlistSongCrossRef::class
     ],
     version = 1,
-    exportSchema = false
+    exportSchema = true
 )
-@TypeConverters(Converters::class)
+@ColumnTypeConverters(Converters::class)
 abstract class LyricCastDatabase : RoomDatabase() {
     abstract fun categoryDao(): CategoryDao
     abstract fun songDao(): SongDao

@@ -1,14 +1,14 @@
 package dev.thomas_kiljanczyk.lyriccast.core.database.model
 
-import androidx.room.Entity
-import androidx.room.PrimaryKey
+import androidx.room3.Entity
+import androidx.room3.PrimaryKey
 import dev.thomas_kiljanczyk.lyriccast.core.model.Setlist
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 @Entity(tableName = "setlists")
 data class SetlistEntity(
     @PrimaryKey
-    val id: UUID,
+    val id: Uuid,
     val name: String
 ) {
     constructor(setlist: Setlist) : this(

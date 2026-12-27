@@ -1,14 +1,14 @@
 package dev.thomas_kiljanczyk.lyriccast.core.model
 
 import dev.thomas_kiljanczyk.lyriccast.common.helpers.UUIDv7
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 /**
  * @property id The unique identifier of the category item, generated using UUID version 7 by default.
  */
 data class CategoryItem(
     val name: String,
-    val id: UUID = UUIDv7.randomUUID(),
+    val id: Uuid = UUIDv7.randomUUID(),
     val color: Int? = null,
     val isSelected: Boolean = false
 ) : Comparable<CategoryItem> {

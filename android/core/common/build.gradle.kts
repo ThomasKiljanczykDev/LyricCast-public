@@ -13,8 +13,7 @@ android {
 
 dependencies {
     api(libs.metrox.viewmodel)
-    implementation(libs.apache.commonsLang)
-    implementation(libs.zip4j)
+    implementation(libs.kotlinx.io.core)
     implementation(libs.android.material)
     implementation(libs.kotlinx.coroutines)
 

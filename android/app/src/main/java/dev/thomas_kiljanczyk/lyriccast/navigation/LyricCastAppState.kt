@@ -13,7 +13,7 @@ import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.navigation.SetlistEd
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.navigation.SettingsRoute
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.navigation.SongControlsRoute
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.navigation.SongEditorRoute
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 /** [initialStack] applies only when there is no saved back stack to restore. */
 @Composable
@@ -31,11 +31,11 @@ class LyricCastAppState(
         navigator.push(SettingsRoute)
     }
 
-    fun navigateToSongEditor(songId: UUID? = null) {
+    fun navigateToSongEditor(songId: Uuid? = null) {
         navigator.push(SongEditorRoute(songId = songId?.toString()))
     }
 
-    fun navigateToSetlistEditor(setlistId: UUID? = null, presentation: List<UUID>? = null) {
+    fun navigateToSetlistEditor(setlistId: Uuid? = null, presentation: List<Uuid>? = null) {
         navigator.push(
             SetlistEditorRoute(
                 setlistId = setlistId?.toString(),
@@ -52,11 +52,11 @@ class LyricCastAppState(
         navigator.push(SessionClientRoute)
     }
 
-    fun navigateToSongControls(songId: UUID) {
+    fun navigateToSongControls(songId: Uuid) {
         navigator.push(SongControlsRoute(songId = songId.toString()))
     }
 
-    fun navigateToSetlistControls(setlistId: UUID) {
+    fun navigateToSetlistControls(setlistId: Uuid) {
         navigator.push(SetlistControlsRoute(setlistId = setlistId.toString()))
     }
 }

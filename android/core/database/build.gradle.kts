@@ -2,7 +2,11 @@ plugins {
     alias(libs.plugins.lyriccast.android.library)
     alias(libs.plugins.lyriccast.metro)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.room)
+    alias(libs.plugins.room3)
+}
+
+room3 {
+    schemaDirectory("$projectDir/schemas")
 }
 
 android {
@@ -25,10 +29,6 @@ android {
             }
         }
     }
-
-    room {
-        schemaDirectory("$projectDir/schemas")
-    }
 }
 
 dependencies {
@@ -37,16 +37,15 @@ dependencies {
 
     implementation(libs.kotlinx.coroutines)
 
-    api(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
+    api(libs.androidx.room3.runtime)
+    implementation(libs.androidx.sqlite.bundled)
+    ksp(libs.androidx.room3.compiler)
 
     testImplementation(libs.junit)
     testImplementation(libs.google.truth)
 
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.google.truth)
-    androidTestImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.androidx.test.coreKtx)
     androidTestImplementation(libs.androidx.test.extJunit)
     androidTestImplementation(libs.kotlinx.coroutines.test)

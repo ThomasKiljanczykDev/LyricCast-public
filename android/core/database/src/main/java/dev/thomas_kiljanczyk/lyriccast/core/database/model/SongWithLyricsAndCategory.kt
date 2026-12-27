@@ -1,19 +1,19 @@
 package dev.thomas_kiljanczyk.lyriccast.core.database.model
 
-import androidx.room.Embedded
-import androidx.room.Relation
+import androidx.room3.Embedded
+import androidx.room3.Relation
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
 
 data class SongWithLyricsAndCategory(
     @Embedded val song: SongEntity,
     @Relation(
-        parentColumn = "id",
-        entityColumn = "songId"
+        parentColumns = ["id"],
+        entityColumns = ["songId"]
     )
     val lyricsSections: List<LyricsSectionEntity>,
     @Relation(
-        parentColumn = "categoryId",
-        entityColumn = "id"
+        parentColumns = ["categoryId"],
+        entityColumns = ["id"]
     )
     val category: CategoryEntity?
 ) {

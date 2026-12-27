@@ -12,10 +12,12 @@ dependencies {
     api(projects.core.model)
     implementation(projects.core.database)
     implementation(projects.core.dataTransfer)
-    api(projects.core.datastoreProto)
 
     implementation(libs.kotlinx.coroutines)
-    implementation(libs.androidx.datastore)
+    api(libs.androidx.datastoreCore)
+    api(libs.androidx.datastoreOkio)
+    api(libs.okio)
+    implementation(libs.kotlinx.serialization.protobuf)
 
     testImplementation(libs.junit)
     testImplementation(libs.google.truth)

@@ -16,12 +16,12 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
 interface AddOrEditCategoryState {
-    val id: UUID?
+    val id: Uuid?
     val name: String
     val initialName: String?
     val nameError: UiText?
@@ -30,7 +30,7 @@ interface AddOrEditCategoryState {
 }
 
 class MutableAddOrEditCategoryState : AddOrEditCategoryState {
-    override var id by mutableStateOf<UUID?>(null)
+    override var id by mutableStateOf<Uuid?>(null)
     override var name by mutableStateOf("")
     override var initialName by mutableStateOf<String?>(null)
     override var nameError by mutableStateOf<UiText?>(null)

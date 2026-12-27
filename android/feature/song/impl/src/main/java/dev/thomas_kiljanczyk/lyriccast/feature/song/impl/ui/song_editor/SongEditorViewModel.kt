@@ -23,7 +23,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.launchIn
@@ -80,7 +80,7 @@ class SongEditorViewModel(
         const val TAG = "SongEditorModel"
     }
 
-    private var songId: UUID? = null
+    private var songId: Uuid? = null
 
     private var editedSong: Song? = null
 
@@ -197,7 +197,7 @@ class SongEditorViewModel(
         )
     }
 
-    suspend fun loadSong(songId: UUID) {
+    suspend fun loadSong(songId: Uuid) {
         when (val result = loadSongUseCase(songId)) {
             is LoadSongResult.Success -> {
                 val song = result.song

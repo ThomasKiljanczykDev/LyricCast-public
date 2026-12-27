@@ -9,7 +9,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
@@ -36,7 +36,7 @@ internal class CategoriesRepositoryRoomImpl(
         }
     }
 
-    override suspend fun deleteCategories(categoryIds: Collection<UUID>) {
+    override suspend fun deleteCategories(categoryIds: Collection<Uuid>) {
         withContext(ioDispatcher) {
             categoryDao.deleteCategories(categoryIds)
         }

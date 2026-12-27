@@ -1,11 +1,11 @@
 package dev.thomas_kiljanczyk.lyriccast.core.database.model
 
-import androidx.room.Entity
-import androidx.room.ForeignKey
-import androidx.room.Index
-import androidx.room.PrimaryKey
+import androidx.room3.Entity
+import androidx.room3.ForeignKey
+import androidx.room3.Index
+import androidx.room3.PrimaryKey
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 @Entity(
     tableName = "songs",
@@ -21,9 +21,9 @@ import java.util.UUID
 )
 data class SongEntity(
     @PrimaryKey
-    val id: UUID,
+    val id: Uuid,
     val title: String,
-    val categoryId: UUID?,
+    val categoryId: Uuid?,
     val presentation: List<String>
 ) {
     constructor(song: Song) : this(

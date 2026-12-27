@@ -6,8 +6,8 @@ ksp = "2.3.16"
 detekt = "2.0.0-alpha.8"
 detektComposeRules = "0.7.0"
 metro = "1.6.1"
-protobufPlugin = "0.10.0"
-room = "2.8.4"
+room3 = "3.0.3"
+sqlite = "2.7.1"
 navigation3 = "1.2.2"
 jetbrains-navigation3 = "1.2.0"
 jetbrains-lifecycle = "2.11.0"
@@ -31,15 +31,14 @@ coroutines-test = "1.11.0"
 kotlinx-serialization-json = "1.13.0"
 kotlinx-collections-immutable = "0.5.2"
 datastore = "1.3.0"
-protobuf-lite = "4.36.1"
+kotlinx-io = "0.9.3"
+okio = "3.19.0"
 appCompat = "1.8.0"
 material = "1.14.0"
 androidXCore = "1.20.0"
 firebase = "35.3.0"
 castFramework = "23.0.0"
 mediaRouter = "1.9.1"
-apacheCommonsLang = "3.20.0"
-zip4j = "2.11.6"
 zstd = "1.6.0-3"
 
 androidXTestCore = "1.7.0"
@@ -78,9 +77,12 @@ detekt-api = { module = "dev.detekt:detekt-api", version.ref = "detekt" }
 kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines-test" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
+kotlinx-serialization-protobuf = { module = "org.jetbrains.kotlinx:kotlinx-serialization-protobuf", version.ref = "kotlinx-serialization-json" }
+kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }
+okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinx-collections-immutable" }
-androidx-datastore = { module = "androidx.datastore:datastore", version.ref = "datastore" }
-protobuf-kotlinLite = { module = "com.google.protobuf:protobuf-kotlin-lite", version.ref = "protobuf-lite" }
+androidx-datastoreCore = { module = "androidx.datastore:datastore-core", version.ref = "datastore" }
+androidx-datastoreOkio = { module = "androidx.datastore:datastore-core-okio", version.ref = "datastore" }
 android-material = { module = "com.google.android.material:material", version.ref = "material" }
 android-desugarJdkLibs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 androidx-coreKtx = { module = "androidx.core:core-ktx", version.ref = "androidXCore" }
@@ -90,8 +92,6 @@ firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "fir
 firebase-crashlyticsKtx = { module = "com.google.firebase:firebase-crashlytics-ktx", version.ref = "firebaseCrashlyticsKtx" }
 firebase-analyticsKtx = { module = "com.google.firebase:firebase-analytics-ktx", version.ref = "firebaseAnalyticsKtx" }
 androidx-mediaRouter = { module = "androidx.mediarouter:mediarouter", version.ref = "mediaRouter" }
-apache-commonsLang = { module = "org.apache.commons:commons-lang3", version.ref = "apacheCommonsLang" }
-zip4j = { module = "net.lingala.zip4j:zip4j", version.ref = "zip4j" }
 zstd = { module = "com.github.luben:zstd-jni", version.ref = "zstd" }
 junit = { module = "junit:junit", version.ref = "junit" }
 google-truth = { module = "com.google.truth:truth", version.ref = "truth" }
@@ -104,7 +104,6 @@ androidx-test-extJunitKtx = { module = "androidx.test.ext:junit-ktx", version.re
 androidx-test-espresso = { module = "androidx.test.espresso:espresso-core", version.ref = "espresso" }
 androidx-test-espressoContrib = { module = "androidx.test.espresso:espresso-contrib", version.ref = "espresso" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidXTestCore" }
-protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protobuf-lite" }
 play-services-nearby = { group = "com.google.android.gms", name = "play-services-nearby", version.ref = "playServicesNearby" }
 androidx-rules = { group = "androidx.test", name = "rules", version.ref = "rules" }
 
@@ -128,10 +127,9 @@ androidx-lifecycle-viewmodel-navigation3 = { module = "org.jetbrains.androidx.li
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
 
 # Room libraries
-androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
-androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
-androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
-androidx-room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
+androidx-room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room3" }
+androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
+androidx-room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room3" }
 androidx-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "uiautomator" }
 androidx-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "benchmarkMacroJunit4" }
 androidx-profileinstaller = { group = "androidx.profileinstaller", name = "profileinstaller", version.ref = "profileinstaller" }
@@ -146,13 +144,12 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-protobuf = { id = "com.google.protobuf", version.ref = "protobufPlugin" }
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
 android-test = { id = "com.android.test", version.ref = "androidGradlePlugin" }
 google-googleServices = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlytics" }
-room = { id = "androidx.room", version.ref = "room" }
+room3 = { id = "androidx.room3", version.ref = "room3" }
 baselineprofile = { id = "androidx.baselineprofile", version.ref = "baselineprofile" }
 android-compose-screenshot = { id = "com.android.compose.screenshot", version.ref = "composeScreenshot" }
 

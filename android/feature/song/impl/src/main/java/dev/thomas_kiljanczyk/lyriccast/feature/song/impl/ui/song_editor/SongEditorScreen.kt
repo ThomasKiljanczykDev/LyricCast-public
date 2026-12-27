@@ -59,7 +59,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.util.isWidthExpanded
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.R
 import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
@@ -70,7 +70,7 @@ private val MIN_EDITOR_CONTENT_HEIGHT = 480.dp
 @Composable
 fun SongEditorScreen(
     onNavigateUp: () -> Unit,
-    songId: UUID? = null,
+    songId: Uuid? = null,
     viewModel: SongEditorViewModel = metroViewModel()
 ) {
     val coroutineScope = rememberCoroutineScope()

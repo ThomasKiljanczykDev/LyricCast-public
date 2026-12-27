@@ -1,8 +1,8 @@
 package dev.thomas_kiljanczyk.lyriccast.core.database.di
 
 import android.content.Context
-import androidx.room.Room
 import dev.thomas_kiljanczyk.lyriccast.core.database.LyricCastDatabase
+import dev.thomas_kiljanczyk.lyriccast.core.database.createDatabase
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
@@ -15,11 +15,5 @@ object DatabaseModule {
 
     @Provides
     @SingleIn(AppScope::class)
-    fun provideLyricCastDatabase(context: Context): LyricCastDatabase {
-        return Room.databaseBuilder(
-            context,
-            LyricCastDatabase::class.java,
-            "lyriccast_database"
-        ).build()
-    }
+    fun provideLyricCastDatabase(context: Context): LyricCastDatabase = createDatabase(context, "lyriccast_database")
 }

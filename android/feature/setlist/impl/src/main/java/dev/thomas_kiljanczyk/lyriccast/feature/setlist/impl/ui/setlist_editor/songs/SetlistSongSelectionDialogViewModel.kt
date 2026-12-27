@@ -18,8 +18,8 @@ import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.binding
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import java.util.UUID
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
@@ -80,7 +80,7 @@ class SetlistSongSelectionDialogViewModel(
 
     private val searchQueryFlow = MutableStateFlow("")
 
-    private val initialSongIds = MutableStateFlow<Set<UUID>>(emptySet())
+    private val initialSongIds = MutableStateFlow<Set<Uuid>>(emptySet())
 
     init {
         searchQueryFlow.onEach { query ->
@@ -115,7 +115,7 @@ class SetlistSongSelectionDialogViewModel(
         debouncedFilterState.showOnlySelected = show
     }
 
-    fun setInitialSelection(songIds: List<UUID>) {
+    fun setInitialSelection(songIds: List<Uuid>) {
         initialSongIds.value = songIds.toSet()
     }
 
@@ -129,7 +129,7 @@ class SetlistSongSelectionDialogViewModel(
         )
     }
 
-    fun getSelectedSongIds(): List<UUID> {
+    fun getSelectedSongIds(): List<Uuid> {
         return availableSongs.filter { it.isSelected }.map { it.id }
     }
 }

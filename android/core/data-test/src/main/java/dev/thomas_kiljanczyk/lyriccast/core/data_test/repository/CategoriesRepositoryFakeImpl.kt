@@ -6,7 +6,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -31,7 +31,7 @@ class CategoriesRepositoryFakeImpl : CategoriesRepository {
         categoryFlow.emit(categories.toList())
     }
 
-    override suspend fun deleteCategories(categoryIds: Collection<UUID>) {
+    override suspend fun deleteCategories(categoryIds: Collection<Uuid>) {
         categories.removeIf { it.id in categoryIds }
         categoryFlow.emit(categories.toList())
     }

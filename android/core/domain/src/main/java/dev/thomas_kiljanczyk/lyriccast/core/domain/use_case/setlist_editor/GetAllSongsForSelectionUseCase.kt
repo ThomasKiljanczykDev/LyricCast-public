@@ -5,7 +5,7 @@ import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.SongItem
 import dev.zacsweers.metro.Inject
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -26,7 +26,7 @@ class GetAllSongsForSelectionUseCase(
     @param:Dispatcher(LyricCastDispatchers.Default)
     private val defaultDispatcher: CoroutineDispatcher
 ) {
-    operator fun invoke(initialSelectedIds: Set<UUID> = emptySet()): Flow<List<SongItem>> {
+    operator fun invoke(initialSelectedIds: Set<Uuid> = emptySet()): Flow<List<SongItem>> {
         return songsRepository.getAllSongs()
             .map { songs ->
                 withContext(defaultDispatcher) {

@@ -1,10 +1,11 @@
-package dev.thomas_kiljanczyk.lyriccast.application
+package dev.thomas_kiljanczyk.lyriccast.core.data
 
 import com.google.common.truth.Truth.assertThat
-import dev.thomas_kiljanczyk.lyriccast.datastore.proto.AppSettings
-import java.io.ByteArrayInputStream
-import java.io.ByteArrayOutputStream
+import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.AppSettingsSerializer
+import dev.thomas_kiljanczyk.lyriccast.core.model.settings.AppSettings
 import kotlinx.coroutines.runBlocking
+import okio.Buffer
+import okio.ByteString.Companion.decodeHex
 import org.junit.Test
 
 /** The settings file written by installed versions must keep reading and writing byte for byte. */
@@ -20,14 +21,13 @@ class SettingsCompatibilityTest {
     }
 
     private fun read(hex: String): AppSettings = runBlocking {
-        val bytes = hex.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
-        AppSettingsSerializer.readFrom(ByteArrayInputStream(bytes))
+        AppSettingsSerializer.readFrom(Buffer().write(hex.decodeHex()))
     }
 
     private fun write(settings: AppSettings): String = runBlocking {
-        val output = ByteArrayOutputStream()
+        val output = Buffer()
         AppSettingsSerializer.writeTo(settings, output)
-        output.toByteArray().joinToString("") { "%02x".format(it) }
+        output.readByteString().hex()
     }
 
     @Test

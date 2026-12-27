@@ -9,7 +9,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.Song
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.model.enums.NameValidationState
 import dev.zacsweers.metro.Inject
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 @Inject
 class SaveSetlistUseCase(
@@ -21,7 +21,7 @@ class SaveSetlistUseCase(
     }
 
     suspend operator fun invoke(
-        setlistId: UUID,
+        setlistId: Uuid,
         name: String,
         songs: List<Song>,
         existingNames: Set<String>,

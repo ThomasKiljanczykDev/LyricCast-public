@@ -6,7 +6,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.domain.R
 import dev.thomas_kiljanczyk.lyriccast.core.model.DeleteSetlistsResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.zacsweers.metro.Inject
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 @Inject
 class DeleteSetlistsUseCase(
@@ -17,7 +17,7 @@ class DeleteSetlistsUseCase(
     }
 
     suspend operator fun invoke(
-        setlistIds: List<UUID>
+        setlistIds: List<Uuid>
     ): DeleteSetlistsResult {
         if (setlistIds.isEmpty()) {
             return DeleteSetlistsResult.Success(0)

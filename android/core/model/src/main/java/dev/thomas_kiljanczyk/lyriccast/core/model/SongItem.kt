@@ -1,7 +1,7 @@
 package dev.thomas_kiljanczyk.lyriccast.core.model
 
 import dev.thomas_kiljanczyk.lyriccast.common.extensions.normalize
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toImmutableList
@@ -13,7 +13,7 @@ import kotlinx.collections.immutable.toImmutableMap
  * @param presentation A list defining the order of lyrics sections for presentation purposes.
  */
 data class SongItem(
-    val id: UUID,
+    val id: Uuid,
     val title: String,
     val lyricsMap: ImmutableMap<String, String>,
     val presentation: ImmutableList<String>,

@@ -1,15 +1,15 @@
 package dev.thomas_kiljanczyk.lyriccast.core.database.dao
 
-import androidx.room.Dao
-import androidx.room.Delete
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
-import androidx.room.Query
-import androidx.room.Transaction
+import androidx.room3.Dao
+import androidx.room3.Delete
+import androidx.room3.Insert
+import androidx.room3.OnConflictStrategy
+import androidx.room3.Query
+import androidx.room3.Transaction
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.SetlistEntity
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.SetlistSongCrossRef
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.SongWithLyricsAndCategory
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.Flow
 
 // SQLite caps the number of bound query parameters (~999); chunk well below that limit.
@@ -21,10 +21,10 @@ interface SetlistDao {
     fun getAllSetlists(): Flow<List<SetlistEntity>>
 
     @Query("SELECT * FROM setlists WHERE id = :id")
-    suspend fun getSetlist(id: UUID): SetlistEntity?
+    suspend fun getSetlist(id: Uuid): SetlistEntity?
 
     @Query("SELECT * FROM setlist_songs WHERE setlistId = :setlistId ORDER BY position")
-    suspend fun getSetlistSongs(setlistId: UUID): List<SetlistSongCrossRef>
+    suspend fun getSetlistSongs(setlistId: Uuid): List<SetlistSongCrossRef>
 
     @Transaction
     @Query(
@@ -35,7 +35,7 @@ interface SetlistDao {
         ORDER BY ss.position
     """
     )
-    suspend fun getSongsForSetlist(setlistId: UUID): List<SongWithLyricsAndCategory>
+    suspend fun getSongsForSetlist(setlistId: Uuid): List<SongWithLyricsAndCategory>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertSetlist(setlist: SetlistEntity)
@@ -47,16 +47,16 @@ interface SetlistDao {
     suspend fun insertSetlistSongs(crossRefs: List<SetlistSongCrossRef>)
 
     @Query("DELETE FROM setlist_songs WHERE setlistId = :setlistId")
-    suspend fun deleteSetlistSongs(setlistId: UUID)
+    suspend fun deleteSetlistSongs(setlistId: Uuid)
 
     @Query("DELETE FROM setlist_songs WHERE setlistId IN (:setlistIds)")
-    suspend fun deleteSetlistSongs(setlistIds: Collection<UUID>)
+    suspend fun deleteSetlistSongs(setlistIds: Collection<Uuid>)
 
     @Query("DELETE FROM setlist_songs")
     suspend fun deleteAllSetlistSongs()
 
     @Transaction
-    suspend fun upsertSetlistWithSongs(setlist: SetlistEntity, songIds: List<UUID>) {
+    suspend fun upsertSetlistWithSongs(setlist: SetlistEntity, songIds: List<Uuid>) {
         insertSetlist(setlist)
         deleteSetlistSongs(setlist.id)
         val crossRefs = songIds.mapIndexed { index, songId ->
@@ -70,7 +70,7 @@ interface SetlistDao {
     }
 
     @Transaction
-    suspend fun upsertSetlistsWithSongs(setlistsWithSongs: Map<SetlistEntity, List<UUID>>) {
+    suspend fun upsertSetlistsWithSongs(setlistsWithSongs: Map<SetlistEntity, List<Uuid>>) {
         insertSetlists(setlistsWithSongs.keys.toList())
 
         val setlistIds = setlistsWithSongs.keys.map { it.id }
@@ -95,7 +95,7 @@ interface SetlistDao {
     }
 
     @Query("DELETE FROM setlists WHERE id IN (:setlistIds)")
-    suspend fun deleteSetlists(setlistIds: Collection<UUID>)
+    suspend fun deleteSetlists(setlistIds: Collection<Uuid>)
 
     @Query("DELETE FROM setlists")
     suspend fun deleteAllSetlists()

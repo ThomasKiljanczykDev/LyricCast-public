@@ -10,7 +10,7 @@ import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.model.LoadSetlistResult
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.model.SetlistSongItem
 import dev.zacsweers.metro.Inject
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 @Inject
 class LoadSetlistUseCase(
@@ -22,7 +22,7 @@ class LoadSetlistUseCase(
     }
 
     suspend operator fun invoke(
-        setlistId: UUID
+        setlistId: Uuid
     ): LoadSetlistResult {
         return try {
             val setlist = setlistsRepository.getSetlist(setlistId)

@@ -28,7 +28,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
@@ -68,7 +68,7 @@ class SetlistEditorViewModel(
     val state: SetlistEditorState
         field = MutableSetlistEditorState()
 
-    private var setlistId: UUID = UUIDv7.randomUUID()
+    private var setlistId: Uuid = UUIDv7.randomUUID()
     private var editedSetlist: Setlist? = null
     private var setlistNames: Set<String> = setOf()
 
@@ -78,11 +78,11 @@ class SetlistEditorViewModel(
             .launchIn(viewModelScope)
     }
 
-    fun getSetlistSongIds(): List<UUID> {
+    fun getSetlistSongIds(): List<Uuid> {
         return state.songs.map { it.song.id }
     }
 
-    suspend fun loadSetlist(setlistId: UUID, presentation: List<UUID>) {
+    suspend fun loadSetlist(setlistId: Uuid, presentation: List<Uuid>) {
         when (val result = loadSetlistUseCase(setlistId)) {
             is LoadSetlistResult.Success -> {
                 this.setlistId = setlistId
@@ -105,18 +105,18 @@ class SetlistEditorViewModel(
         }
     }
 
-    suspend fun loadAdhocSetlist(presentation: List<UUID>) {
+    suspend fun loadAdhocSetlist(presentation: List<Uuid>) {
         updatePresentation(presentation)
     }
 
-    suspend fun updatePresentation(presentation: List<UUID>) {
+    suspend fun updatePresentation(presentation: List<Uuid>) {
         val songs = getSongsByIdsUseCase(presentation)
         state.songs = songs.map { song ->
             SetlistSongItem(SongItem.fromSong(song))
         }
     }
 
-    suspend fun loadEditedSetlist(setlistId: UUID) {
+    suspend fun loadEditedSetlist(setlistId: Uuid) {
         when (val result = loadSetlistUseCase(setlistId)) {
             is LoadSetlistResult.Success -> {
                 this.setlistId = setlistId
@@ -148,7 +148,7 @@ class SetlistEditorViewModel(
         }
     }
 
-    fun selectSong(songId: UUID, selected: Boolean) {
+    fun selectSong(songId: Uuid, selected: Boolean) {
         state.songs = state.songs.map { song ->
             if (song.id == songId) {
                 song.copy(isSelected = selected)
@@ -266,7 +266,7 @@ class SetlistEditorViewModel(
         }
     }
 
-    suspend fun updateSongsFromSelection(selectedSongIds: List<UUID>) {
+    suspend fun updateSongsFromSelection(selectedSongIds: List<Uuid>) {
         val selectedSongIdsSet = selectedSongIds.toSet()
         val currentSongIdsSet = getSetlistSongIds().toSet()
         val removedSongIds = currentSongIdsSet.filter { it !in selectedSongIdsSet }

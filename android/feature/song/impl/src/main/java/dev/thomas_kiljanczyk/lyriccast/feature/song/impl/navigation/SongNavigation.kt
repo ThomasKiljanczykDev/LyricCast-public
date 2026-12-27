@@ -5,7 +5,7 @@ import androidx.navigation3.runtime.NavKey
 import dev.thomas_kiljanczyk.lyriccast.core.navigation.uriDeepLink
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_controls.SongControlsScreen
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_editor.SongEditorScreen
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -40,7 +40,7 @@ fun EntryProviderScope<NavKey>.songEditorEntry(
     onNavigateUp: () -> Unit,
 ) {
     entry<SongEditorRoute> { route ->
-        val songId = route.songId?.let { UUID.fromString(it) }
+        val songId = route.songId?.let { Uuid.parse(it) }
 
         SongEditorScreen(
             songId = songId,
@@ -54,7 +54,7 @@ fun EntryProviderScope<NavKey>.songControlsEntry(
     onNavigateToSettings: () -> Unit,
 ) {
     entry<SongControlsRoute> { route ->
-        val songId = UUID.fromString(route.songId)
+        val songId = Uuid.parse(route.songId)
 
         SongControlsScreen(
             songId = songId,

@@ -2,16 +2,16 @@ package dev.thomas_kiljanczyk.lyriccast.di
 
 import android.content.Context
 import androidx.datastore.core.DataStore
-import dev.thomas_kiljanczyk.lyriccast.application.settingsDataStore
 import dev.thomas_kiljanczyk.lyriccast.common.di.ApplicationScope
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
 import dev.thomas_kiljanczyk.lyriccast.core.cast.MessageTransport
 import dev.thomas_kiljanczyk.lyriccast.core.cast.SlidePresentationBus
+import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.createSettingsDataStore
+import dev.thomas_kiljanczyk.lyriccast.core.model.settings.AppSettings
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.playback.PlaybackController
 import dev.thomas_kiljanczyk.lyriccast.core.session.SessionMessageCodec
-import dev.thomas_kiljanczyk.lyriccast.datastore.proto.AppSettings
 import dev.thomas_kiljanczyk.lyriccast.shared.misc.PlaybackControllerImpl
 import dev.thomas_kiljanczyk.lyriccast.shared.misc.SlidePresentationBusImpl
 import dev.zacsweers.metro.AppScope
@@ -21,6 +21,7 @@ import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import okio.Path.Companion.toPath
 
 @BindingContainer
 @ContributesTo(AppScope::class)
@@ -29,7 +30,9 @@ object AppModule {
     @Provides
     @SingleIn(AppScope::class)
     fun provideSettingsDataStore(context: Context): DataStore<AppSettings> {
-        return context.settingsDataStore
+        return createSettingsDataStore {
+            context.filesDir.resolve("datastore/settings.proto").absolutePath.toPath()
+        }
     }
 
     @Provides

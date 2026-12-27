@@ -1,25 +1,25 @@
 package dev.thomas_kiljanczyk.lyriccast.core.database.model
 
-import androidx.room.TypeConverter
-import java.util.UUID
+import androidx.room3.ColumnTypeConverter
+import kotlin.uuid.Uuid
 
 class Converters {
-    @TypeConverter
-    fun fromUUID(uuid: UUID): String {
+    @ColumnTypeConverter
+    fun fromUUID(uuid: Uuid): String {
         return uuid.toString()
     }
 
-    @TypeConverter
-    fun toUUID(uuidString: String): UUID {
-        return UUID.fromString(uuidString)
+    @ColumnTypeConverter
+    fun toUUID(uuidString: String): Uuid {
+        return Uuid.parse(uuidString)
     }
 
-    @TypeConverter
+    @ColumnTypeConverter
     fun fromStringList(value: List<String>): String {
         return value.joinToString(separator = "|||")
     }
 
-    @TypeConverter
+    @ColumnTypeConverter
     fun toStringList(value: String): List<String> {
         return if (value.isEmpty()) {
             emptyList()

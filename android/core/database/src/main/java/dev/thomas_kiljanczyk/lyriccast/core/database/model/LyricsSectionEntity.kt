@@ -1,12 +1,12 @@
 package dev.thomas_kiljanczyk.lyriccast.core.database.model
 
-import androidx.room.Entity
-import androidx.room.ForeignKey
-import androidx.room.Index
-import androidx.room.PrimaryKey
+import androidx.room3.Entity
+import androidx.room3.ForeignKey
+import androidx.room3.Index
+import androidx.room3.PrimaryKey
 import dev.thomas_kiljanczyk.lyriccast.common.helpers.UUIDv7
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 @Entity(
     tableName = "lyrics_sections",
@@ -22,8 +22,8 @@ import java.util.UUID
 )
 data class LyricsSectionEntity(
     @PrimaryKey
-    val id: UUID = UUIDv7.randomUUID(),
-    val songId: UUID,
+    val id: Uuid = UUIDv7.randomUUID(),
+    val songId: Uuid,
     val name: String,
     val text: String,
     val orderIndex: Int

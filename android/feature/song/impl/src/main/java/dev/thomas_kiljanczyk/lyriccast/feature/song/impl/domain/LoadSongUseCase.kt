@@ -8,7 +8,7 @@ import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.model.LoadSongResult
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_editor.LyricsSection
 import dev.zacsweers.metro.Inject
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 @Inject
 class LoadSongUseCase(
@@ -18,7 +18,7 @@ class LoadSongUseCase(
         const val TAG = "LoadSongUseCase"
     }
 
-    suspend operator fun invoke(songId: UUID): LoadSongResult {
+    suspend operator fun invoke(songId: Uuid): LoadSongResult {
         return try {
             val song = songsRepository.getSong(songId)
                 ?: return LoadSongResult.Error(

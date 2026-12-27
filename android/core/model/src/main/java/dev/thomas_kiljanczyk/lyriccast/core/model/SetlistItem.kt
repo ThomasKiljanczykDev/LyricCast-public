@@ -1,12 +1,12 @@
 package dev.thomas_kiljanczyk.lyriccast.core.model
 
 import dev.thomas_kiljanczyk.lyriccast.common.extensions.normalize
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
 data class SetlistItem(
-    val id: UUID,
+    val id: Uuid,
     val name: String,
     val presentation: ImmutableList<SongItem>,
     val isSelected: Boolean = false

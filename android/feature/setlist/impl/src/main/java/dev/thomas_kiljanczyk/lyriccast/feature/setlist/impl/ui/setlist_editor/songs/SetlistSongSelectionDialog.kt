@@ -41,15 +41,15 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.components.SongFilters
 import dev.thomas_kiljanczyk.lyriccast.core.ui.components.SongItem
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.R
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentList
 
 @Composable
 fun SetlistSongSelectionDialog(
     onDismiss: () -> Unit,
-    onConfirm: (List<UUID>) -> Unit,
-    currentSongIds: List<UUID> = emptyList(),
+    onConfirm: (List<Uuid>) -> Unit,
+    currentSongIds: List<Uuid> = emptyList(),
     viewModel: SetlistSongSelectionDialogViewModel = metroViewModel()
 ) {
     val state = viewModel.state
