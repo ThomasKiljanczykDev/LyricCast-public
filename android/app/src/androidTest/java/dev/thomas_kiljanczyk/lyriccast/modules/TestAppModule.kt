@@ -3,6 +3,7 @@ package dev.thomas_kiljanczyk.lyriccast.modules
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.okio.OkioSerializer
+import com.google.android.gms.cast.framework.CastContext
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.AppSettingsSerializer
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.createSettingsDataStore
 import dev.thomas_kiljanczyk.lyriccast.common.di.ApplicationScope
@@ -106,7 +107,8 @@ object TestAppModule {
         payloadTransport: PayloadTransport,
         codec: SessionMessageCodec,
         @Dispatcher(LyricCastDispatchers.Main) mainDispatcher: CoroutineDispatcher,
-        @Dispatcher(LyricCastDispatchers.Default) defaultDispatcher: CoroutineDispatcher
+        @Dispatcher(LyricCastDispatchers.Default) defaultDispatcher: CoroutineDispatcher,
+        castContext: CastContext?
     ): PlaybackController {
         return PlaybackControllerImpl(
             dataStore,
@@ -114,7 +116,8 @@ object TestAppModule {
             payloadTransport,
             codec,
             mainDispatcher,
-            defaultDispatcher
+            defaultDispatcher,
+            castContext
         )
     }
 }

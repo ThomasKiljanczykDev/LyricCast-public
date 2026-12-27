@@ -1,26 +1,28 @@
 plugins {
-    alias(libs.plugins.lyriccast.android.library)
+    alias(libs.plugins.lyriccast.kmp.library)
     alias(libs.plugins.lyriccast.metro)
     alias(libs.plugins.kotlin.serialization)
 }
 
-android {
-    namespace = "dev.thomas_kiljanczyk.lyriccast.core.session"
-}
-
-dependencies {
-    implementation(projects.core.common)
-
-    implementation(libs.kotlinx.coroutines)
-    implementation(libs.kotlinx.serialization.json)
-    implementation(libs.zstd) {
-        artifact {
-            name = libs.zstd.get().name
-            type = "aar"
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation(projects.core.common)
+            implementation(libs.kotlinx.coroutines)
+            implementation(libs.kotlinx.serialization.json)
+        }
+        // The AAR carries the Android native libraries, the JAR the desktop ones.
+        androidMain.dependencies {
+            implementation("${libs.zstd.get()}@aar")
+        }
+        jvmMain.dependencies {
+            implementation(libs.zstd)
+        }
+        listOf("androidHostTest", "jvmTest").forEach {
+            getByName(it).dependencies {
+                implementation(libs.junit)
+                implementation(libs.google.truth)
+            }
         }
     }
-
-    testImplementation(libs.junit)
-    testImplementation(libs.google.truth)
-    testImplementation(libs.kotlinx.coroutines.test)
 }

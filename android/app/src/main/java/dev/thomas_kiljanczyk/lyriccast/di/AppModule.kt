@@ -2,6 +2,7 @@ package dev.thomas_kiljanczyk.lyriccast.di
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import com.google.android.gms.cast.framework.CastContext
 import dev.thomas_kiljanczyk.lyriccast.common.di.ApplicationScope
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
@@ -60,7 +61,8 @@ object AppModule {
         payloadTransport: PayloadTransport,
         codec: SessionMessageCodec,
         @Dispatcher(LyricCastDispatchers.Main) mainDispatcher: CoroutineDispatcher,
-        @Dispatcher(LyricCastDispatchers.Default) defaultDispatcher: CoroutineDispatcher
+        @Dispatcher(LyricCastDispatchers.Default) defaultDispatcher: CoroutineDispatcher,
+        castContext: CastContext?
     ): PlaybackController {
         return PlaybackControllerImpl(
             dataStore,
@@ -68,7 +70,8 @@ object AppModule {
             payloadTransport,
             codec,
             mainDispatcher,
-            defaultDispatcher
+            defaultDispatcher,
+            castContext
         )
     }
 }
