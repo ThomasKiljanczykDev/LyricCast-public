@@ -7,15 +7,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.setlist_editor.GetAllSongsForSelectionUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.shared.GetCategoriesWithNullOptionUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.model.CategoryItem
 import dev.thomas_kiljanczyk.lyriccast.core.model.SongItem
 import dev.thomas_kiljanczyk.lyriccast.core.ui.state.MutableSongFilterState
 import dev.thomas_kiljanczyk.lyriccast.core.ui.state.SongFilterState
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.binding
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import java.util.UUID
-import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentList
@@ -50,8 +53,10 @@ class MutableSetlistSongSelectionDialogState : SetlistSongSelectionDialogState {
 private val SEARCH_DEBOUNCE = 300.milliseconds
 
 @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
-@HiltViewModel
-class SetlistSongSelectionDialogViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
+class SetlistSongSelectionDialogViewModel(
     getAllSongsForSelectionUseCase: GetAllSongsForSelectionUseCase,
     getCategoriesWithNullOptionUseCase: GetCategoriesWithNullOptionUseCase
 ) : ViewModel(), SetlistSongSelectionDialogState {

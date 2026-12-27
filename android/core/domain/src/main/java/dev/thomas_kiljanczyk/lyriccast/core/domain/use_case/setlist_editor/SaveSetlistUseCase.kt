@@ -8,10 +8,11 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.Setlist
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.model.enums.NameValidationState
+import dev.zacsweers.metro.Inject
 import java.util.UUID
-import javax.inject.Inject
 
-class SaveSetlistUseCase @Inject constructor(
+@Inject
+class SaveSetlistUseCase(
     private val setlistsRepository: SetlistsRepository,
     private val validateSetlistNameUseCase: ValidateSetlistNameUseCase
 ) {

@@ -6,15 +6,21 @@ import dev.thomas_kiljanczyk.lyriccast.core.database.dao.SongDao
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.LyricsSectionEntity
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.SongEntity
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
-internal class SongsRepositoryRoomImpl @Inject constructor(
+@Inject
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
+internal class SongsRepositoryRoomImpl(
     private val songDao: SongDao,
     @param:Dispatcher(LyricCastDispatchers.IO) private val ioDispatcher: CoroutineDispatcher
 ) : SongsRepository {

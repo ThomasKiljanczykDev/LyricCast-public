@@ -7,10 +7,11 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.model.LoadSongResult
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_editor.LyricsSection
+import dev.zacsweers.metro.Inject
 import java.util.UUID
-import javax.inject.Inject
 
-class LoadSongUseCase @Inject constructor(
+@Inject
+class LoadSongUseCase(
     private val songsRepository: SongsRepository
 ) {
     private companion object {

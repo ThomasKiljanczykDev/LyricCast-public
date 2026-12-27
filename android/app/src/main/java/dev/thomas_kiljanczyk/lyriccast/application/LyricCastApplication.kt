@@ -10,11 +10,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.datastore.core.DataStore
 import com.google.android.gms.cast.framework.CastContext
 import com.google.android.material.color.DynamicColors
-import dagger.hilt.EntryPoint
-import dagger.hilt.InstallIn
-import dagger.hilt.android.EntryPointAccessors
-import dagger.hilt.android.HiltAndroidApp
-import dagger.hilt.components.SingletonComponent
+import dev.thomas_kiljanczyk.lyriccast.common.di.AppGraphOwner
 import dev.thomas_kiljanczyk.lyriccast.common.di.ApplicationScope
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
@@ -23,7 +19,9 @@ import dev.thomas_kiljanczyk.lyriccast.core.cast.MessageTransport
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ControlButtonHeightOption
 import dev.thomas_kiljanczyk.lyriccast.data.LocaleManager
 import dev.thomas_kiljanczyk.lyriccast.datastore.proto.AppSettings
-import javax.inject.Inject
+import dev.thomas_kiljanczyk.lyriccast.di.AppGraph
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.createGraphFactory
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
@@ -33,29 +31,25 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@EntryPoint
-@InstallIn(SingletonComponent::class)
-interface ApplicationScopeEntryPoint {
+class LyricCastApplication : Application(), AppGraphOwner {
+
+    // Lazy, not set in onCreate: content providers can call in before onCreate runs.
+    private val appGraph: AppGraph by lazy { createGraphFactory<AppGraph.Factory>().create(this) }
+
+    override val graph: Any
+        get() = appGraph
+
+    @Inject
     @ApplicationScope
-    fun applicationScope(): CoroutineScope
+    lateinit var applicationScope: CoroutineScope
 
+    @Inject
     @Dispatcher(LyricCastDispatchers.IO)
-    fun ioDispatcher(): CoroutineDispatcher
+    lateinit var ioDispatcher: CoroutineDispatcher
 
+    @Inject
     @Dispatcher(LyricCastDispatchers.Main)
-    fun mainDispatcher(): CoroutineDispatcher
-}
-
-@HiltAndroidApp
-class LyricCastApplication : Application() {
-
-    private val coroutineEntryPoint: ApplicationScopeEntryPoint by lazy {
-        EntryPointAccessors.fromApplication(this, ApplicationScopeEntryPoint::class.java)
-    }
-
-    private val applicationScope: CoroutineScope by lazy { coroutineEntryPoint.applicationScope() }
-    private val ioDispatcher: CoroutineDispatcher by lazy { coroutineEntryPoint.ioDispatcher() }
-    private val mainDispatcher: CoroutineDispatcher by lazy { coroutineEntryPoint.mainDispatcher() }
+    lateinit var mainDispatcher: CoroutineDispatcher
 
     companion object {
         val PERMISSIONS = preparePermissionArray()
@@ -106,6 +100,7 @@ class LyricCastApplication : Application() {
     @SuppressLint("WrongConstant")
     override fun onCreate() {
         super.onCreate()
+        appGraph.inject(this)
 
         // Applied before StrictMode is armed below: on API < 33 this is a real disk read that
         // can't move off the main thread, since the result has to land before the first Activity

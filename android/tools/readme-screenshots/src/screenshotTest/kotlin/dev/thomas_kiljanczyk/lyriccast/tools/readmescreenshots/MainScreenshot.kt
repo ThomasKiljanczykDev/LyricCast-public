@@ -17,7 +17,7 @@ import kotlinx.collections.immutable.toImmutableList
 
 /**
  * The app's home screen, on whichever tab a shot needs. Both tab bodies are passed explicitly --
- * their defaults reach for a Hilt-backed screen, which Layoutlib cannot build.
+ * their defaults reach for a DI-backed screen, which Layoutlib cannot build.
  */
 @Composable
 fun MainScreenshot(data: ScreenshotData, tab: MainTab = MainTab.SONGS) {

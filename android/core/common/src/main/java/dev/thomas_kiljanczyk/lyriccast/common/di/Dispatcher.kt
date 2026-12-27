@@ -1,6 +1,6 @@
 package dev.thomas_kiljanczyk.lyriccast.common.di
 
-import javax.inject.Qualifier
+import dev.zacsweers.metro.Qualifier
 
 enum class LyricCastDispatchers {
     IO,

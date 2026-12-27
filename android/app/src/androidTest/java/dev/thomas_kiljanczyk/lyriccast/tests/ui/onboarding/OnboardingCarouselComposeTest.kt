@@ -12,13 +12,12 @@ import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry
-import dagger.hilt.android.testing.HiltAndroidRule
-import dagger.hilt.android.testing.HiltAndroidTest
 import dev.thomas_kiljanczyk.lyriccast.R
 import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.REPLAY_REQUESTED_VERSION
-import dev.thomas_kiljanczyk.lyriccast.tutorial.introSlides
 import dev.thomas_kiljanczyk.lyriccast.core.ui.testing.TestTags
 import dev.thomas_kiljanczyk.lyriccast.modules.TestAppModule
+import dev.thomas_kiljanczyk.lyriccast.modules.TestGraphRule
+import dev.thomas_kiljanczyk.lyriccast.tutorial.introSlides
 import dev.thomas_kiljanczyk.lyriccast.ui.main.MainActivity
 import dev.thomas_kiljanczyk.onboard.intro.IntroTestTags
 import org.junit.After
@@ -32,13 +31,12 @@ import org.junit.runner.RunWith
  * its sequencing and abort rules are unit tested,
  * and a fifteen-step walk across four screens is the kind of device test that turns flaky.
  */
-@HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 @LargeTest
 class OnboardingCarouselComposeTest {
 
     @get:Rule(order = 0)
-    val hiltRule = HiltAndroidRule(this)
+    val graphRule = TestGraphRule()
 
     @get:Rule(order = 1)
     val composeTestRule = createEmptyComposeRule()
@@ -49,10 +47,8 @@ class OnboardingCarouselComposeTest {
 
     @Before
     fun requestOnboardingAndLaunch() {
-        TestAppModule.cleanupDataStore()
         TestAppModule.initialOnboardingVersion = REPLAY_REQUESTED_VERSION
 
-        hiltRule.inject()
         scenario = ActivityScenario.launch(MainActivity::class.java)
     }
 

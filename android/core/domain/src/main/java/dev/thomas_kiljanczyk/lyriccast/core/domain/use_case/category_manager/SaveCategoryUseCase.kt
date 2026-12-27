@@ -6,10 +6,11 @@ import dev.thomas_kiljanczyk.lyriccast.core.domain.R
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
 import dev.thomas_kiljanczyk.lyriccast.core.model.SaveCategoryResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
+import dev.zacsweers.metro.Inject
 import java.util.UUID
-import javax.inject.Inject
 
-class SaveCategoryUseCase @Inject constructor(
+@Inject
+class SaveCategoryUseCase(
     private val categoriesRepository: CategoriesRepository
 ) {
     suspend operator fun invoke(

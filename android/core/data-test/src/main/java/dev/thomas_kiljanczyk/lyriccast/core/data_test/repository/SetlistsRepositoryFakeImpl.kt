@@ -2,12 +2,18 @@ package dev.thomas_kiljanczyk.lyriccast.core.data_test.repository
 
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.Setlist
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
-class SetlistsRepositoryFakeImpl @Inject constructor() : SetlistsRepository {
+@Inject
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, priority = 1)
+class SetlistsRepositoryFakeImpl : SetlistsRepository {
     private val setlists = mutableListOf<Setlist>()
     private val setlistFlow = MutableStateFlow(setlists.toList())
 

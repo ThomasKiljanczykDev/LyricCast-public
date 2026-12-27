@@ -1,18 +1,15 @@
 package dev.thomas_kiljanczyk.lyriccast.di
 
-import dagger.Binds
-import dagger.Module
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
 import dev.thomas_kiljanczyk.lyriccast.data.LocaleManager
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.LocaleManager as LocaleManagerInterface
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
 
-@Module
-@InstallIn(SingletonComponent::class)
-abstract class LocaleModule {
-
-    @Binds
-    @Singleton
-    abstract fun bindLocaleManager(localeManager: LocaleManager): LocaleManagerInterface
+@BindingContainer
+@ContributesTo(AppScope::class)
+object LocaleModule {
+    @Provides
+    fun bindLocaleManager(localeManager: LocaleManager): LocaleManagerInterface = localeManager
 }

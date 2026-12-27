@@ -9,7 +9,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.shared.GetCategoriesWithNullOptionUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.song_editor.GetSongTitlesUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.song_editor.ValidateSongTitleUseCase
@@ -20,8 +19,11 @@ import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.domain.LoadSongUseCase
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.domain.SaveSongUseCase
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.model.LoadSongResult
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.model.SaveSongResult
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.launchIn
@@ -63,8 +65,10 @@ class MutableSongEditorState : SongEditorState {
     }
 }
 
-@HiltViewModel
-class SongEditorViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class SongEditorViewModel(
     getCategoriesWithNullOptionUseCase: GetCategoriesWithNullOptionUseCase,
     getSongTitlesUseCase: GetSongTitlesUseCase,
     private val validateSongTitleUseCase: ValidateSongTitleUseCase,

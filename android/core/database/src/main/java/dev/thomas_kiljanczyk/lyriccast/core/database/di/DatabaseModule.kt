@@ -2,21 +2,20 @@ package dev.thomas_kiljanczyk.lyriccast.core.database.di
 
 import android.content.Context
 import androidx.room.Room
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.components.SingletonComponent
 import dev.thomas_kiljanczyk.lyriccast.core.database.LyricCastDatabase
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 
-@Module
-@InstallIn(SingletonComponent::class)
+@BindingContainer
+@ContributesTo(AppScope::class)
 object DatabaseModule {
 
     @Provides
-    @Singleton
-    fun provideLyricCastDatabase(@ApplicationContext context: Context): LyricCastDatabase {
+    @SingleIn(AppScope::class)
+    fun provideLyricCastDatabase(context: Context): LyricCastDatabase {
         return Room.databaseBuilder(
             context,
             LyricCastDatabase::class.java,

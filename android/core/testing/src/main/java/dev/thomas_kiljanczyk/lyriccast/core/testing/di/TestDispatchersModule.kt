@@ -1,15 +1,15 @@
 package dev.thomas_kiljanczyk.lyriccast.core.testing.di
 
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.components.SingletonComponent
-import dagger.hilt.testing.TestInstallIn
 import dev.thomas_kiljanczyk.lyriccast.common.di.ApplicationScope
 import dev.thomas_kiljanczyk.lyriccast.common.di.CoroutineScopesModule
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.DispatchersModule
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,15 +21,12 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
  * Puts one [TestDispatcher] behind every off-main dispatcher, and builds the
  * [ApplicationScope] on its scheduler so `advanceUntilIdle()` drains the lot.
  */
-@Module
-@TestInstallIn(
-    components = [SingletonComponent::class],
-    replaces = [CoroutineScopesModule::class, DispatchersModule::class]
-)
+@BindingContainer
+@ContributesTo(AppScope::class, replaces = [CoroutineScopesModule::class, DispatchersModule::class])
 object TestDispatchersModule {
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideTestDispatcher(): TestDispatcher = UnconfinedTestDispatcher()
 
     @Provides
@@ -47,7 +44,7 @@ object TestDispatchersModule {
     fun provideMainDispatcher(): CoroutineDispatcher = Dispatchers.Main
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     @ApplicationScope
     fun provideTestApplicationScope(testDispatcher: TestDispatcher): CoroutineScope =
         TestScope(testDispatcher.scheduler)

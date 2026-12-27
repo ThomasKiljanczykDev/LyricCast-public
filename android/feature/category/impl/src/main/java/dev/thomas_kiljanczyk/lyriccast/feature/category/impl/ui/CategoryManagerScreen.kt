@@ -13,17 +13,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
 import dev.thomas_kiljanczyk.lyriccast.core.model.CategoryItem
 import dev.thomas_kiljanczyk.lyriccast.core.ui.preview.PreviewData
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.launch
 
 @Composable
 fun CategoryManagerScreen(
-    onNavigateUp: () -> Unit, viewModel: CategoryManagerViewModel = hiltViewModel()
+    onNavigateUp: () -> Unit, viewModel: CategoryManagerViewModel = metroViewModel()
 ) {
     val scope = rememberCoroutineScope()
 

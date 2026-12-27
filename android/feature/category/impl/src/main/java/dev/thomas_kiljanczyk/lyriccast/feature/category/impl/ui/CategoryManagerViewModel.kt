@@ -6,13 +6,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.CategoriesRepository
 import dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.category_manager.DeleteCategoriesUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.model.CategoryItem
 import dev.thomas_kiljanczyk.lyriccast.core.model.DeleteCategoriesResult
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
@@ -28,8 +30,10 @@ class MutableCategoryManagerState : CategoryManagerState {
     override var categories by mutableStateOf<PersistentList<CategoryItem>>(persistentListOf())
 }
 
-@HiltViewModel
-class CategoryManagerViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class CategoryManagerViewModel(
     categoriesRepository: CategoriesRepository,
     private val deleteCategoriesUseCase: DeleteCategoriesUseCase
 ) : ViewModel() {

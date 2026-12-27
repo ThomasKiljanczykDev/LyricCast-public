@@ -1,11 +1,12 @@
 package dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.setlist_editor
 
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class GetSetlistNamesUseCase @Inject constructor(
+@Inject
+class GetSetlistNamesUseCase(
     private val setlistsRepository: SetlistsRepository
 ) {
     operator fun invoke(): Flow<Set<String>> {

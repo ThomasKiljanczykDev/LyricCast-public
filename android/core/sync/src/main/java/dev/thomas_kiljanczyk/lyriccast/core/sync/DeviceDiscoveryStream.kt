@@ -1,8 +1,9 @@
 package dev.thomas_kiljanczyk.lyriccast.core.sync
 
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,8 +16,9 @@ import kotlinx.coroutines.flow.update
  * Aggregates the per-event [PayloadTransport.discoveredDevices] flow into a deduped
  * list of [DiscoveredSyncDevice]. [SyncSessionManager] projects this into its session state.
  */
-@Singleton
-class DeviceDiscoveryStream @Inject constructor(
+@Inject
+@SingleIn(AppScope::class)
+class DeviceDiscoveryStream(
     private val transport: PayloadTransport
 ) {
     private val _devices = MutableStateFlow<List<DiscoveredSyncDevice>>(emptyList())

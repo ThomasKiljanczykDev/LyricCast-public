@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.lyriccast.android.library)
-    alias(libs.plugins.lyriccast.android.hilt)
+    alias(libs.plugins.lyriccast.metro)
 }
 
 android {
@@ -12,10 +12,10 @@ android {
 }
 
 dependencies {
+    api(libs.metrox.viewmodel)
     implementation(libs.apache.commonsLang)
     implementation(libs.zip4j)
     implementation(libs.android.material)
-    implementation(libs.javax.inject)
     implementation(libs.kotlinx.coroutines)
 
     testImplementation(libs.junit)

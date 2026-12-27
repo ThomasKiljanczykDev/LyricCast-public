@@ -2,12 +2,18 @@ package dev.thomas_kiljanczyk.lyriccast.core.data_test.repository
 
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
-class SongsRepositoryFakeImpl @Inject constructor() : SongsRepository {
+@Inject
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, priority = 1)
+class SongsRepositoryFakeImpl : SongsRepository {
     private val songs = mutableListOf<Song>()
     private val songFlow = MutableStateFlow(songs.toList())
 

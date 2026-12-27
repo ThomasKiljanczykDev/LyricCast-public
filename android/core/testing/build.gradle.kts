@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.lyriccast.android.library)
-    alias(libs.plugins.lyriccast.android.hilt)
+    alias(libs.plugins.lyriccast.metro)
 }
 
 android {
@@ -17,7 +17,6 @@ dependencies {
     api(libs.androidx.test.extJunitKtx)
     api(libs.androidx.test.runner)
     api(libs.androidx.rules)
-    api(libs.hiltTesting)
 
     api(libs.androidx.compose.ui.test.junit4)
     debugApi(libs.androidx.compose.ui.test.manifest)

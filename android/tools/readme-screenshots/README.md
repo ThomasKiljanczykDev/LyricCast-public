@@ -53,8 +53,8 @@ render over its counterpart in [`android/docs/images/`](../../docs/images):
 - **No window insets.** Layoutlib never dispatches them, so screens render without a navigation bar.
   [`ScreenshotSurface`](src/screenshotTest/kotlin/dev/thomas_kiljanczyk/lyriccast/tools/readmescreenshots/ScreenshotSurface.kt)
   injects a gesture-navigation inset and draws its handle.
-- **No Hilt.** Every screen is rendered through its state-driven overload. `MainScreen` takes its
-  two tab bodies as slots for exactly this reason -- their defaults reach for the Hilt-backed
+- **No DI.** Every screen is rendered through its state-driven overload. `MainScreen` takes its
+  two tab bodies as slots for exactly this reason -- their defaults reach for the DI-backed
   screens.
 - **No Play Services.** Screens that would draw a live Cast button render its static fallback
   under `LocalInspectionMode`.

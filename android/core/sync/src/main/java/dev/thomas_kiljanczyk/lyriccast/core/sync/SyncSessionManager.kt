@@ -13,8 +13,9 @@ import dev.thomas_kiljanczyk.lyriccast.core.session.SessionMessageCodec
 import dev.thomas_kiljanczyk.lyriccast.core.session.decode
 import dev.thomas_kiljanczyk.lyriccast.core.sync.use_case.ReceiveDataViaNearbyUseCase
 import dev.thomas_kiljanczyk.lyriccast.core.sync.use_case.SendDataViaNearbyUseCase
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -47,8 +48,9 @@ data class SyncSessionState(
         get() = isSending || isReceiving
 }
 
-@Singleton
-class SyncSessionManager @Inject constructor(
+@Inject
+@SingleIn(AppScope::class)
+class SyncSessionManager(
     private val payloadTransport: PayloadTransport,
     private val discoveryStream: DeviceDiscoveryStream,
     private val sendDataViaNearbyUseCase: SendDataViaNearbyUseCase,

@@ -10,6 +10,10 @@ import dev.thomas_kiljanczyk.lyriccast.core.nearby.DiscoveryStateInfo
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.TransportConfig
 import dev.thomas_kiljanczyk.lyriccast.core.session.ReceivedPayload
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,6 +23,9 @@ import kotlinx.coroutines.flow.StateFlow
  * In-memory [PayloadTransport] for tests. `send`/`broadcast` push to [receivedPayload]
  * so a single-process round-trip can be exercised without GMS Nearby.
  */
+@Inject
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class, priority = 1)
 class FakePayloadTransport : PayloadTransport {
     private val _serverIsRunning = MutableStateFlow(false)
     override val serverIsRunning: StateFlow<Boolean> = _serverIsRunning

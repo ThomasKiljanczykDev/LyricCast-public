@@ -37,7 +37,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.SetlistItem
@@ -45,6 +44,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.components.LyricCastTextField
 import dev.thomas_kiljanczyk.lyriccast.core.ui.preview.PreviewData
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.FabListBottomSpacing
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.R
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import java.util.UUID
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -55,7 +55,7 @@ import kotlinx.coroutines.launch
 fun SetlistsScreen(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     onNavigateToSetlistControls: (UUID) -> Unit = {},
-    viewModel: SetlistsScreenViewModel = hiltViewModel(
+    viewModel: SetlistsScreenViewModel = metroViewModel(
         viewModelStoreOwner = LocalActivity.current!! as ViewModelStoreOwner
     )
 ) {

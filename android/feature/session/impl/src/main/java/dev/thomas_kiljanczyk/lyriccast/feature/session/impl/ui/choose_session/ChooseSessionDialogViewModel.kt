@@ -7,12 +7,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.DiscoveryState
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.TransportConfig
 import dev.thomas_kiljanczyk.lyriccast.feature.session.impl.model.GmsNearbySessionItem
-import javax.inject.Inject
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -45,8 +47,10 @@ sealed interface ChooseSessionDialogEvent {
     data object DiscoveryError : ChooseSessionDialogEvent
 }
 
-@HiltViewModel
-class ChooseSessionDialogViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class ChooseSessionDialogViewModel(
     private val payloadTransport: PayloadTransport
 ) : ViewModel() {
     companion object {

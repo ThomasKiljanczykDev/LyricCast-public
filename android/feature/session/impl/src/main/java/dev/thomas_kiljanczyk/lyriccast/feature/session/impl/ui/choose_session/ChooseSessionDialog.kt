@@ -32,10 +32,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.feature.session.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.session.impl.model.GmsNearbySessionItem
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.ImmutableList
@@ -47,7 +47,7 @@ fun ChooseSessionDialog(
     onDismiss: () -> Unit, onSessionSelected: (String) -> Unit
 ) {
     val dialogKey = remember { Uuid.random().toString() }
-    val viewModel: ChooseSessionDialogViewModel = hiltViewModel(key = dialogKey)
+    val viewModel: ChooseSessionDialogViewModel = metroViewModel(key = dialogKey)
 
     DisposableEffect(Unit) {
         viewModel.reset()

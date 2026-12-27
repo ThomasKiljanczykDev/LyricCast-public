@@ -4,16 +4,20 @@ package dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_controls
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.cast.framework.CastContext
-import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.playback.PlaybackController
 import dev.thomas_kiljanczyk.lyriccast.core.playback.PlaybackState
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import java.util.UUID
-import javax.inject.Inject
 import kotlinx.coroutines.flow.StateFlow
 
-@HiltViewModel
-class SongControlsViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class SongControlsViewModel(
     private val songsRepository: SongsRepository,
     private val playbackController: PlaybackController,
     private val castContext: CastContext?

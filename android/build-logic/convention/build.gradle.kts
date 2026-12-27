@@ -38,9 +38,9 @@ gradlePlugin {
             id = "lyriccast.android.feature"
             implementationClass = "AndroidFeatureConventionPlugin"
         }
-        register("androidHilt") {
-            id = "lyriccast.android.hilt"
-            implementationClass = "AndroidHiltConventionPlugin"
+        register("metro") {
+            id = "lyriccast.metro"
+            implementationClass = "MetroConventionPlugin"
         }
         register("kotlinQuality") {
             id = "lyriccast.kotlin.quality"

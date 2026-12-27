@@ -31,7 +31,6 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.color.BaseColors
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
@@ -41,6 +40,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.SongItem
 import dev.thomas_kiljanczyk.lyriccast.core.ui.components.SongFilters
 import dev.thomas_kiljanczyk.lyriccast.core.ui.components.SongItem
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.R
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import java.util.UUID
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toPersistentList
@@ -50,7 +50,7 @@ fun SetlistSongSelectionDialog(
     onDismiss: () -> Unit,
     onConfirm: (List<UUID>) -> Unit,
     currentSongIds: List<UUID> = emptyList(),
-    viewModel: SetlistSongSelectionDialogViewModel = hiltViewModel()
+    viewModel: SetlistSongSelectionDialogViewModel = metroViewModel()
 ) {
     val state = viewModel.state
 

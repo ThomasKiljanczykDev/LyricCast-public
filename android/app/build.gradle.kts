@@ -1,8 +1,7 @@
 plugins {
     alias(libs.plugins.lyriccast.android.application.compose)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.hilt)
+    alias(libs.plugins.lyriccast.metro)
     alias(libs.plugins.google.googleServices)
     alias(libs.plugins.firebase.crashlytics)
     alias(libs.plugins.baselineprofile)
@@ -27,7 +26,7 @@ android {
         versionCode = major * 100_000_000 + minor * 100_000 + patch * 100 + revision
         versionName = "$major.$minor.$patch${if (revision > 0) ".$revision" else ""}"
 
-        testInstrumentationRunner = "dev.thomas_kiljanczyk.lyriccast.core.testing.LyricCastTestRunner"
+        testInstrumentationRunner = "dev.thomas_kiljanczyk.lyriccast.AppTestRunner"
 
         val enableSeeding = (findProperty("enableSeeding") as? String).toBoolean()
         buildConfigField("boolean", "ENABLE_SEEDING", enableSeeding.toString())
@@ -160,8 +159,7 @@ dependencies {
     implementation(libs.google.castFramework)
     implementation(libs.androidx.mediaRouter)
 
-    implementation(libs.hilt)
-    ksp(libs.hiltCompiler)
+    implementation(libs.metrox.viewmodel.compose)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.crashlyticsKtx)
@@ -181,16 +179,10 @@ dependencies {
     }
     androidTestImplementation(libs.androidx.rules)
 
-    androidTestImplementation(libs.hiltTesting)
-    kspAndroidTest(libs.hiltCompiler)
-
     androidTestImplementation(projects.core.testing)
     androidTestImplementation(projects.core.dataTest)
     androidTestImplementation(projects.core.nearbyTest)
     androidTestImplementation(projects.core.castTest)
-
-    implementation(libs.androidx.compose.hilt)
-    implementation(libs.androidx.compose.hilt.lifecycle)
 
     implementation(libs.reorderable)
 

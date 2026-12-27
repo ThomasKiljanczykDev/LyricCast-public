@@ -8,16 +8,17 @@ import dev.thomas_kiljanczyk.lyriccast.core.domain.R
 import dev.thomas_kiljanczyk.lyriccast.core.model.SongItem
 import dev.thomas_kiljanczyk.lyriccast.datatransfer.models.CategoryDto
 import dev.thomas_kiljanczyk.lyriccast.datatransfer.models.SongDto
+import dev.zacsweers.metro.Inject
 import java.io.File
 import java.io.OutputStream
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.serialization.json.Json
 
-class ExportSongsUseCase @Inject constructor(
+@Inject
+class ExportSongsUseCase(
     @param:Dispatcher(LyricCastDispatchers.IO) private val ioDispatcher: CoroutineDispatcher
 ) {
     operator fun invoke(

@@ -9,11 +9,10 @@ import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
 import dev.thomas_kiljanczyk.lyriccast.core.model.Setlist
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.first
 
-class DataTransferRepositoryFakeImpl @Inject constructor(
+class DataTransferRepositoryFakeImpl(
     private val songsRepository: SongsRepository,
     private val setlistsRepository: SetlistsRepository,
     private val categoriesRepository: CategoriesRepository,

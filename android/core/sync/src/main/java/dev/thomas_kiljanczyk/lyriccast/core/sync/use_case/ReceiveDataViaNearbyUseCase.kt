@@ -7,14 +7,15 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.sync.GmsSyncMessage
 import dev.thomas_kiljanczyk.lyriccast.core.sync.R
 import dev.thomas_kiljanczyk.lyriccast.core.sync.toTransferData
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
 /**
  * Use case for receiving and importing application data from GMS Nearby Connections.
  */
-class ReceiveDataViaNearbyUseCase @Inject constructor(
+@Inject
+class ReceiveDataViaNearbyUseCase(
     private val dataTransferRepository: DataTransferRepository
 ) {
     companion object {

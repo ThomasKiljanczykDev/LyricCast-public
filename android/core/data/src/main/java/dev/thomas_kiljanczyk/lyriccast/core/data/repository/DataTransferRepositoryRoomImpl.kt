@@ -13,12 +13,11 @@ import dev.thomas_kiljanczyk.lyriccast.core.database.model.SongEntity
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
 import dev.thomas_kiljanczyk.lyriccast.core.model.Setlist
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
-internal class DataTransferRepositoryRoomImpl @Inject constructor(
+internal class DataTransferRepositoryRoomImpl(
     private val categoryDao: CategoryDao,
     private val songDao: SongDao,
     private val setlistDao: SetlistDao,

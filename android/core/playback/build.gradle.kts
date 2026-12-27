@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.lyriccast.android.library)
-    alias(libs.plugins.lyriccast.android.hilt)
+    alias(libs.plugins.lyriccast.metro)
 }
 
 android {

@@ -11,7 +11,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.session.SessionMessageCodec
 import dev.thomas_kiljanczyk.lyriccast.core.session.encode
 import dev.thomas_kiljanczyk.lyriccast.core.sync.R
 import dev.thomas_kiljanczyk.lyriccast.core.sync.toSyncMessage
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
@@ -24,7 +24,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 /**
  * Use case for sending all application data via GMS Nearby Connections.
  */
-class SendDataViaNearbyUseCase @Inject constructor(
+@Inject
+class SendDataViaNearbyUseCase(
     private val dataTransferRepository: DataTransferRepository,
     private val payloadTransport: PayloadTransport,
     private val codec: SessionMessageCodec,

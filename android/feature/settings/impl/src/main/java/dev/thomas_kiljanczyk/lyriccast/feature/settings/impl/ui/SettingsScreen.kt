@@ -36,7 +36,6 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ColorOption
@@ -50,6 +49,7 @@ import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.SUPPORT_EMAI
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.copySupportEmail
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.feedbackEmailIntent
 import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.delay
@@ -84,7 +84,7 @@ private fun PreviewSettingsTopBar() {
 @Composable
 fun SettingsScreen(
     onNavigateUp: () -> Unit,
-    viewModel: SettingsViewModel = hiltViewModel()
+    viewModel: SettingsViewModel = metroViewModel()
 ) {
     val state = viewModel.state
     val scope = rememberCoroutineScope()

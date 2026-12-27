@@ -45,7 +45,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.window.core.layout.WindowSizeClass
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.model.CategoryItem
@@ -59,6 +58,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.util.isHeightCompact
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.isWidthExpanded
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.R
 import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import java.util.UUID
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -71,7 +71,7 @@ private val MIN_EDITOR_CONTENT_HEIGHT = 480.dp
 fun SongEditorScreen(
     onNavigateUp: () -> Unit,
     songId: UUID? = null,
-    viewModel: SongEditorViewModel = hiltViewModel()
+    viewModel: SongEditorViewModel = metroViewModel()
 ) {
     val coroutineScope = rememberCoroutineScope()
 

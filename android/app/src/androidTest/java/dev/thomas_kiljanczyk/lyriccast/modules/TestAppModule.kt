@@ -5,11 +5,6 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.core.Serializer
 import androidx.datastore.dataStoreFile
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.components.SingletonComponent
-import dagger.hilt.testing.TestInstallIn
 import dev.thomas_kiljanczyk.lyriccast.application.AppSettingsSerializer
 import dev.thomas_kiljanczyk.lyriccast.common.di.ApplicationScope
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
@@ -17,24 +12,25 @@ import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
 import dev.thomas_kiljanczyk.lyriccast.common.helpers.UUIDv7
 import dev.thomas_kiljanczyk.lyriccast.core.cast.MessageTransport
 import dev.thomas_kiljanczyk.lyriccast.core.cast.SlidePresentationBus
+import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.CURRENT_ONBOARDING_VERSION
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.playback.PlaybackController
 import dev.thomas_kiljanczyk.lyriccast.core.session.SessionMessageCodec
-import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.CURRENT_ONBOARDING_VERSION
 import dev.thomas_kiljanczyk.lyriccast.datastore.proto.AppSettings
 import dev.thomas_kiljanczyk.lyriccast.di.AppModule
 import dev.thomas_kiljanczyk.lyriccast.shared.misc.PlaybackControllerImpl
 import dev.thomas_kiljanczyk.lyriccast.shared.misc.SlidePresentationBusImpl
-import java.io.File
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import java.io.File
 
-@Module
-@TestInstallIn(
-    components = [SingletonComponent::class],
-    replaces = [AppModule::class]
-)
+@BindingContainer
+@ContributesTo(AppScope::class, replaces = [AppModule::class])
 object TestAppModule {
     private const val TEST_DATASTORE_FILENAME = "settings"
 
@@ -79,8 +75,8 @@ object TestAppModule {
     }
 
     @Provides
-    @Singleton
-    fun provideDataStore(@ApplicationContext appContext: Context): DataStore<AppSettings> {
+    @SingleIn(AppScope::class)
+    fun provideDataStore(appContext: Context): DataStore<AppSettings> {
         var dataStore = dataStore
         if (dataStore == null) {
             dataStore = initializeDataStore(appContext)
@@ -91,7 +87,7 @@ object TestAppModule {
     }
 
     @Provides
-    @Singleton
+    @SingleIn(AppScope::class)
     fun provideSlidePresentationBus(
         castMessageTransport: MessageTransport?,
         payloadTransport: PayloadTransport,

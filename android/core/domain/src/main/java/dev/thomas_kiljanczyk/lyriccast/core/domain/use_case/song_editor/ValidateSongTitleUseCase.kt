@@ -1,9 +1,10 @@
 package dev.thomas_kiljanczyk.lyriccast.core.domain.use_case.song_editor
 
 import dev.thomas_kiljanczyk.lyriccast.core.model.enums.NameValidationState
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-class ValidateSongTitleUseCase @Inject constructor() {
+@Inject
+class ValidateSongTitleUseCase {
     operator fun invoke(
         songTitle: String,
         existingTitles: Set<String>,

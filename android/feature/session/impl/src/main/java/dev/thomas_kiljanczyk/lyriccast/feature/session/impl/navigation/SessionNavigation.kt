@@ -1,13 +1,13 @@
 
 package dev.thomas_kiljanczyk.lyriccast.feature.session.impl.navigation
 
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import dev.thomas_kiljanczyk.lyriccast.feature.session.impl.ui.session_client.SessionClientScreen
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -34,7 +34,7 @@ fun NavGraphBuilder.sessionClientScreen(
     ) {
         SessionClientScreen(
             onNavigateUp = onNavigateUp,
-            viewModel = hiltViewModel(key = SessionClientRoute.toString()),
+            viewModel = metroViewModel(key = SessionClientRoute.toString()),
         )
     }
 }

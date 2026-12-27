@@ -1,34 +1,17 @@
 package dev.thomas_kiljanczyk.lyriccast.core.nearby_test.di
 
 import com.google.android.gms.nearby.connection.ConnectionsClient
-import dagger.Binds
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.components.SingletonComponent
-import dagger.hilt.testing.TestInstallIn
-import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.di.NearbyModule
-import dev.thomas_kiljanczyk.lyriccast.core.nearby_test.fake.FakePayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.nearby_test.fake.TestConnectionsClient
-import javax.inject.Singleton
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
 
-@Module
-@TestInstallIn(
-    components = [SingletonComponent::class],
-    replaces = [NearbyModule::class]
-)
-abstract class TestNearbyModule {
+@BindingContainer
+@ContributesTo(AppScope::class, replaces = [NearbyModule::class])
+object TestNearbyModule {
 
-    @Binds
-    @Singleton
-    abstract fun bindsPayloadTransport(impl: FakePayloadTransport): PayloadTransport
-
-    companion object {
-        @Provides
-        @Singleton
-        fun provideFakePayloadTransport(): FakePayloadTransport = FakePayloadTransport()
-
-        @Provides
-        fun provideConnectionsClient(): ConnectionsClient = TestConnectionsClient()
-    }
+    @Provides
+    fun provideConnectionsClient(): ConnectionsClient = TestConnectionsClient()
 }

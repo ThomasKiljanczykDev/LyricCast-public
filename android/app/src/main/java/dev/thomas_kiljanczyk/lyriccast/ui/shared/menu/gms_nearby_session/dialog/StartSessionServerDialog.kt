@@ -26,12 +26,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.thomas_kiljanczyk.lyriccast.R
 import dev.thomas_kiljanczyk.lyriccast.application.LyricCastApplication
 import dev.thomas_kiljanczyk.lyriccast.core.designsystem.theme.LyricCastTheme
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.AdvertisingState
 import dev.thomas_kiljanczyk.lyriccast.core.ui.components.LyricCastTextField
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
 fun StartSessionServerDialog(
@@ -39,7 +39,7 @@ fun StartSessionServerDialog(
     onSessionStarted: () -> Unit,
     onShowPermissionDialog: (messageRes: Int) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: StartSessionServerDialogViewModel = hiltViewModel()
+    viewModel: StartSessionServerDialogViewModel = metroViewModel()
 ) {
     val state = viewModel.state
     val context = LocalContext.current

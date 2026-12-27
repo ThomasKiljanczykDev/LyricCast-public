@@ -1,11 +1,11 @@
 [versions]
 androidGradlePlugin = "9.5.3"
 desugarJdkLibs = "2.1.5"
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 ksp = "2.3.16"
 detekt = "2.0.0-alpha.8"
 detektComposeRules = "0.7.0"
-hilt = "2.60.1"
+metro = "1.6.1"
 protobufPlugin = "0.10.0"
 room = "2.8.4"
 nav = "2.10.0"
@@ -23,7 +23,6 @@ compose-material3-adaptive-navigation-suite = "1.5.0"
 compose-material-iconsExtended = "1.7.8"
 compose-activity = "1.13.1"
 compose-viewmodel = "2.11.1"
-compose-hilt = "1.4.0"
 
 coroutines = "1.11.0"
 coroutines-test = "1.11.0"
@@ -48,7 +47,6 @@ junit = "4.13.2"
 truth = "1.4.5"
 robolectric = "4.18.1"
 
-javaxInject = "1"
 reorderable = "3.1.0"
 rules = "1.7.0"
 uiautomator = "2.4.1"
@@ -60,6 +58,8 @@ foundationLayout = "1.13.1"
 composeScreenshot = "0.0.1-alpha16"
 
 [libraries]
+metrox-viewmodel = { module = "dev.zacsweers.metro:metrox-viewmodel", version.ref = "metro" }
+metrox-viewmodel-compose = { module = "dev.zacsweers.metro:metrox-viewmodel-compose", version.ref = "metro" }
 # Build-logic plugins
 android-gradlePlugin = { module = "com.android.tools.build:gradle", version.ref = "androidGradlePlugin" }
 kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
@@ -73,9 +73,6 @@ detekt-composeRules = { module = "io.nlopez.compose.rules:detekt", version.ref =
 # API for the house rule set in :config:detekt-rules
 detekt-api = { module = "dev.detekt:detekt-api", version.ref = "detekt" }
 
-hilt = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
-hiltCompiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
-hiltTesting = { module = "com.google.dagger:hilt-android-testing", version.ref = "hilt" }
 kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines-test" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
@@ -94,7 +91,6 @@ androidx-mediaRouter = { module = "androidx.mediarouter:mediarouter", version.re
 apache-commonsLang = { module = "org.apache.commons:commons-lang3", version.ref = "apacheCommonsLang" }
 zip4j = { module = "net.lingala.zip4j:zip4j", version.ref = "zip4j" }
 zstd = { module = "com.github.luben:zstd-jni", version.ref = "zstd" }
-javax-inject = { module = "javax.inject:javax.inject", version.ref = "javaxInject" }
 junit = { module = "junit:junit", version.ref = "junit" }
 google-truth = { module = "com.google.truth:truth", version.ref = "truth" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
@@ -124,8 +120,6 @@ androidx-compose-material3-adaptive-navigation-suite = { module = "androidx.comp
 androidx-compose-material-iconsExtended = { module = "androidx.compose.material:material-icons-extended", version.ref = "compose-material-iconsExtended" }
 androidx-compose-activity = { module = "androidx.activity:activity-compose", version.ref = "compose-activity" }
 androidx-compose-viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "compose-viewmodel" }
-androidx-compose-hilt = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "compose-hilt" }
-androidx-compose-hilt-lifecycle = { module = "androidx.hilt:hilt-lifecycle-viewmodel-compose", version.ref = "compose-hilt" }
 androidx-compose-navigation = { module = "androidx.navigation:navigation-compose", version.ref = "nav" }
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderable" }
 
@@ -141,12 +135,13 @@ androidx-compose-foundation-layout = { group = "androidx.compose.foundation", na
 android-screenshot-validation-api = { module = "com.android.tools.screenshot:screenshot-validation-api", version.ref = "composeScreenshot" }
 
 [plugins]
+metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
+lyriccast-metro = { id = "lyriccast.metro" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 protobuf = { id = "com.google.protobuf", version.ref = "protobufPlugin" }
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
@@ -162,6 +157,5 @@ lyriccast-android-application = { id = "lyriccast.android.application" }
 lyriccast-android-application-compose = { id = "lyriccast.android.application.compose" }
 lyriccast-android-feature = { id = "lyriccast.android.feature" }
 lyriccast-android-library = { id = "lyriccast.android.library" }
-lyriccast-android-hilt = { id = "lyriccast.android.hilt" }
 lyriccast-compose-library = { id = "lyriccast.compose.library" }
 lyriccast-kotlin-quality = { id = "lyriccast.kotlin.quality" }
