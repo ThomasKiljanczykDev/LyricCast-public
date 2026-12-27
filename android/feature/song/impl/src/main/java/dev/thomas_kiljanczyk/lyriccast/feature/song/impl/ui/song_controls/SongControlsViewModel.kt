@@ -3,7 +3,6 @@ package dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_controls
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.android.gms.cast.framework.CastContext
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.playback.PlaybackController
 import dev.thomas_kiljanczyk.lyriccast.core.playback.PlaybackState
@@ -19,18 +18,17 @@ import kotlinx.coroutines.flow.StateFlow
 @ContributesIntoMap(AppScope::class)
 class SongControlsViewModel(
     private val songsRepository: SongsRepository,
-    private val playbackController: PlaybackController,
-    private val castContext: CastContext?
+    private val playbackController: PlaybackController
 ) : ViewModel() {
 
     val state: StateFlow<PlaybackState> get() = playbackController.state
 
     init {
-        playbackController.bind(viewModelScope, castContext)
+        playbackController.bind(viewModelScope)
     }
 
     override fun onCleared() {
-        playbackController.unbind(castContext)
+        playbackController.unbind()
     }
 
     suspend fun loadSong(songId: Uuid) {

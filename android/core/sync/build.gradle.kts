@@ -1,26 +1,30 @@
 plugins {
-    alias(libs.plugins.lyriccast.android.library)
+    alias(libs.plugins.lyriccast.kmp.library)
     alias(libs.plugins.lyriccast.metro)
     alias(libs.plugins.kotlin.serialization)
 }
 
-android {
-    namespace = "dev.thomas_kiljanczyk.lyriccast.core.sync"
-}
+kotlin {
+    android {
+        // Sync progress and error messages.
+        androidResources.enable = true
+    }
 
-dependencies {
-    api(projects.core.nearby)
-    implementation(projects.core.common)
-    implementation(projects.core.model)
-    implementation(projects.core.session)
-    implementation(projects.core.data)
-    implementation(projects.core.dataTransfer)
-
-    implementation(libs.kotlinx.coroutines)
-    implementation(libs.kotlinx.serialization.json)
-
-    testImplementation(projects.core.nearbyTest)
-    testImplementation(libs.junit)
-    testImplementation(libs.google.truth)
-    testImplementation(libs.kotlinx.coroutines.test)
+    sourceSets {
+        commonMain.dependencies {
+            api(projects.core.nearby)
+            implementation(projects.core.common)
+            implementation(projects.core.model)
+            implementation(projects.core.session)
+            implementation(projects.core.data)
+            implementation(projects.core.dataTransfer)
+            implementation(libs.kotlinx.coroutines)
+            implementation(libs.kotlinx.serialization.json)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(projects.core.nearbyTest)
+            implementation(libs.junit)
+            implementation(libs.google.truth)
+        }
+    }
 }

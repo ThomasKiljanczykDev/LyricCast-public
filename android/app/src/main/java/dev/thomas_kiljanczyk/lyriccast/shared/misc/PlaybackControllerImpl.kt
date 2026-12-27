@@ -45,7 +45,8 @@ class PlaybackControllerImpl(
     private val payloadTransport: PayloadTransport,
     private val codec: SessionMessageCodec,
     private val mainDispatcher: CoroutineDispatcher,
-    private val defaultDispatcher: CoroutineDispatcher
+    private val defaultDispatcher: CoroutineDispatcher,
+    private val castContext: CastContext?
 ) : PlaybackController {
 
     private sealed interface Mode {
@@ -92,7 +93,7 @@ class PlaybackControllerImpl(
         setlist = currentSetlistContent
     )
 
-    override fun bind(scope: CoroutineScope, castContext: CastContext?) {
+    override fun bind(scope: CoroutineScope) {
         dataStore.data.onEach { settings ->
             val configuration = settings.getCastConfiguration()
             castConfiguration = configuration
@@ -134,7 +135,7 @@ class PlaybackControllerImpl(
         }
     }
 
-    override fun unbind(castContext: CastContext?) {
+    override fun unbind() {
         val listener = castSessionListener ?: return
         castSessionListener = null
         castContext?.sessionManager?.removeSessionManagerListener(listener)

@@ -1,22 +1,20 @@
 plugins {
-    alias(libs.plugins.lyriccast.android.library)
+    alias(libs.plugins.lyriccast.kmp.library)
     alias(libs.plugins.lyriccast.metro)
-    alias(libs.plugins.kotlin.serialization)
 }
 
-android {
-    namespace = "dev.thomas_kiljanczyk.lyriccast.core.nearby"
-}
-
-dependencies {
-    implementation(projects.core.common)
-    implementation(projects.core.session)
-
-    implementation(libs.kotlinx.coroutines)
-    implementation(libs.kotlinx.serialization.json)
-    implementation(libs.play.services.nearby)
-
-    testImplementation(libs.junit)
-    testImplementation(libs.google.truth)
-    testImplementation(libs.kotlinx.coroutines.test)
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation(projects.core.common)
+            // PayloadTransport exposes ReceivedPayload.
+            implementation(projects.core.session)
+            implementation(libs.kotlinx.coroutines)
+        }
+        androidMain.dependencies {
+            implementation(libs.androidx.annotation)
+            implementation(libs.androidx.coreKtx)
+            implementation(libs.play.services.nearby)
+        }
+    }
 }

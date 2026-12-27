@@ -3,7 +3,6 @@ package dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.setlist_controls
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.android.gms.cast.framework.CastContext
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SetlistsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.playback.PlaybackController
 import dev.thomas_kiljanczyk.lyriccast.core.playback.PlaybackState
@@ -18,7 +17,6 @@ import kotlinx.coroutines.flow.StateFlow
 @ViewModelKey
 @ContributesIntoMap(AppScope::class)
 class SetlistControlsViewModel(
-    private val castContext: CastContext?,
     private val setlistsRepository: SetlistsRepository,
     private val playbackController: PlaybackController
 ) : ViewModel() {
@@ -26,11 +24,11 @@ class SetlistControlsViewModel(
     val state: StateFlow<PlaybackState> get() = playbackController.state
 
     init {
-        playbackController.bind(viewModelScope, castContext)
+        playbackController.bind(viewModelScope)
     }
 
     override fun onCleared() {
-        playbackController.unbind(castContext)
+        playbackController.unbind()
     }
 
     suspend fun loadSetlist(setlistId: Uuid) {

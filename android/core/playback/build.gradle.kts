@@ -1,15 +1,12 @@
 plugins {
-    alias(libs.plugins.lyriccast.android.library)
-    alias(libs.plugins.lyriccast.metro)
+    alias(libs.plugins.lyriccast.kmp.library)
 }
 
-android {
-    namespace = "dev.thomas_kiljanczyk.lyriccast.core.playback"
-}
-
-dependencies {
-    api(projects.core.model)
-
-    implementation(libs.kotlinx.coroutines)
-    implementation(libs.google.castFramework)
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            api(projects.core.model)
+            implementation(libs.kotlinx.coroutines)
+        }
+    }
 }
