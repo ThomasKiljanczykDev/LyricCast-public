@@ -46,7 +46,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.components.SwipeToRevealBox
 import dev.thomas_kiljanczyk.lyriccast.core.ui.tutorial.TourAnchor
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.model.SetlistSongItem
 import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import sh.calvin.reorderable.ReorderableItem
@@ -57,7 +57,7 @@ fun SetlistEditorSongList(
     songs: List<SetlistSongItem>,
     isInSelectionMode: Boolean,
     onMoveSong: (Int, Int) -> Unit,
-    onSelectSong: (UUID, Boolean) -> Unit,
+    onSelectSong: (Uuid, Boolean) -> Unit,
     onRemoveSong: (Int) -> Unit,
     onDuplicateSong: (Int) -> Unit,
     onToggleSelectionMode: () -> Unit,
@@ -184,7 +184,7 @@ private fun SetlistSongItemPreview_Normal() {
         SetlistSongItem(
             songItem = SetlistSongItem(
                 song = SongItem(
-                    id = UUID.randomUUID(),
+                    id = Uuid.random(),
                     title = "Amazing Grace",
                     lyricsMap = persistentMapOf(),
                     presentation = persistentListOf(),
@@ -211,7 +211,7 @@ private fun SetlistSongItemPreview_Selected() {
             SetlistSongItem(
                 songItem = SetlistSongItem(
                     song = SongItem(
-                        id = UUID.randomUUID(),
+                        id = Uuid.random(),
                         title = "How Great Thou Art",
                         lyricsMap = persistentMapOf(),
                         presentation = persistentListOf(),

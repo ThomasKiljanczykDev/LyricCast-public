@@ -39,7 +39,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.util.currentWindowSizeClass
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.isWidthExpanded
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.R
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.launch
 
 /** Side-pane width for song info, running order and controls on expanded-width windows. */
@@ -47,7 +47,7 @@ private val CONTROLS_COLUMN_WIDTH = 400.dp
 
 @Composable
 fun SetlistControlsScreen(
-    setlistId: UUID,
+    setlistId: Uuid,
     onNavigateUp: () -> Unit,
     onNavigateToSettings: () -> Unit,
     viewModel: SetlistControlsViewModel = metroViewModel()

@@ -55,14 +55,14 @@ import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.setlist_editor.so
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.shared.preview.SetlistPreviewData
 import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun SetlistEditorScreen(
-    setlistId: UUID? = null,
-    presentation: List<UUID>? = null,
+    setlistId: Uuid? = null,
+    presentation: List<Uuid>? = null,
     onNavigateBack: () -> Unit,
     viewModel: SetlistEditorViewModel = metroViewModel()
 ) {
@@ -132,7 +132,7 @@ fun SetlistEditorScreen(
     onNavigateToSongSelection: () -> Unit,
     onSetlistNameChanged: (String) -> Unit,
     onToggleSelectionMode: () -> Unit,
-    onSelectSong: (UUID, Boolean) -> Unit,
+    onSelectSong: (Uuid, Boolean) -> Unit,
     onRemoveSelectedSongs: () -> Unit,
     onDuplicateSelectedSongs: () -> Unit,
     onMoveSong: (Int, Int) -> Unit,

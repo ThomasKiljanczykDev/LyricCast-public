@@ -11,7 +11,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.StateFlow
 
 @Inject
@@ -33,7 +33,7 @@ class SongControlsViewModel(
         playbackController.unbind(castContext)
     }
 
-    suspend fun loadSong(songId: UUID) {
+    suspend fun loadSong(songId: Uuid) {
         val song = songsRepository.getSong(songId)!!
         playbackController.loadSong(song)
     }

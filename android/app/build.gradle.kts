@@ -128,7 +128,6 @@ dependencies {
     implementation(projects.core.designsystem)
     implementation(projects.core.ui)
     implementation(projects.core.dataTransfer)
-    implementation(projects.core.datastoreProto)
     implementation(projects.core.database)
     implementation(projects.core.data)
     implementation(projects.core.domain)
@@ -152,7 +151,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.play.services.nearby)
 
-    implementation(libs.androidx.datastore)
+    implementation(libs.androidx.datastoreCore)
 
     implementation(libs.androidx.profileinstaller)
 
@@ -176,8 +175,7 @@ dependencies {
     androidTestImplementation(libs.androidx.test.extJunitKtx)
     androidTestImplementation(libs.androidx.test.espresso)
     androidTestImplementation(libs.androidx.test.espressoContrib) {
-        // TODO: nice to have - workaround for protobuf-lite test issues, try to remove it in the future
-        // Source: https://stackoverflow.com/questions/66154727/java-lang-nosuchmethoderror-no-static-method-registerdefaultinstance-with-fireb
+        // Its protobuf-lite clashes with Firebase's protobuf-javalite.
         exclude(module = "protobuf-lite")
     }
     androidTestImplementation(libs.androidx.rules)
@@ -190,7 +188,4 @@ dependencies {
     implementation(libs.reorderable)
 
     implementation(libs.kotlinx.collections.immutable)
-
-    implementation(libs.apache.commonsLang)
-    implementation(libs.zip4j)
 }

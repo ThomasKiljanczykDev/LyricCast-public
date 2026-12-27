@@ -1,10 +1,10 @@
 package dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings
 
 import androidx.datastore.core.DataStore
+import dev.thomas_kiljanczyk.lyriccast.core.model.settings.AppSettings
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ColorOption
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ControlButtonHeightOption
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ThemeOption
-import dev.thomas_kiljanczyk.lyriccast.datastore.proto.AppSettings
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
@@ -27,57 +27,43 @@ class SettingsRepository(
 
     suspend fun updateOnboardingCompletedVersion(version: Int) {
         dataStore.updateData { currentSettings ->
-            currentSettings.toBuilder()
-                .setOnboardingCompletedVersion(version)
-                .build()
+            currentSettings.copy(onboardingCompletedVersion = version)
         }
     }
 
     suspend fun updateTheme(theme: ThemeOption) {
         dataStore.updateData { currentSettings ->
-            currentSettings.toBuilder()
-                .setAppTheme(theme.value)
-                .build()
+            currentSettings.copy(appTheme = theme.value)
         }
     }
 
     suspend fun updateButtonHeight(height: ControlButtonHeightOption) {
         dataStore.updateData { currentSettings ->
-            currentSettings.toBuilder()
-                .setControlButtonsHeight(height.value)
-                .build()
+            currentSettings.copy(controlButtonsHeight = height.value)
         }
     }
 
     suspend fun updateBlankEnabled(enabled: Boolean) {
         dataStore.updateData { currentSettings ->
-            currentSettings.toBuilder()
-                .setBlankOnStart(enabled)
-                .build()
+            currentSettings.copy(blankOnStart = enabled)
         }
     }
 
     suspend fun updateBackgroundColor(color: ColorOption) {
         dataStore.updateData { currentSettings ->
-            currentSettings.toBuilder()
-                .setBackgroundColor(color.value)
-                .build()
+            currentSettings.copy(backgroundColor = color.value)
         }
     }
 
     suspend fun updateFontColor(color: ColorOption) {
         dataStore.updateData { currentSettings ->
-            currentSettings.toBuilder()
-                .setFontColor(color.value)
-                .build()
+            currentSettings.copy(fontColor = color.value)
         }
     }
 
     suspend fun updateMaxFontSize(size: Int) {
         dataStore.updateData { currentSettings ->
-            currentSettings.toBuilder()
-                .setMaxFontSize(size)
-                .build()
+            currentSettings.copy(maxFontSize = size)
         }
     }
 }

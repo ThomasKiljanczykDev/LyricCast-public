@@ -6,7 +6,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -21,7 +21,7 @@ class SetlistsRepositoryFakeImpl : SetlistsRepository {
         return setlistFlow
     }
 
-    override suspend fun getSetlist(id: UUID): Setlist? {
+    override suspend fun getSetlist(id: Uuid): Setlist? {
         return setlists.firstOrNull { it.id == id }
     }
 
@@ -35,7 +35,7 @@ class SetlistsRepositoryFakeImpl : SetlistsRepository {
         setlistFlow.emit(setlists.toList())
     }
 
-    override suspend fun deleteSetlists(setlistIds: Collection<UUID>) {
+    override suspend fun deleteSetlists(setlistIds: Collection<Uuid>) {
         setlists.removeIf { it.id in setlistIds }
         setlistFlow.emit(setlists.toList())
     }

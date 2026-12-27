@@ -7,7 +7,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.Category
 import dev.thomas_kiljanczyk.lyriccast.core.model.SaveCategoryResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.zacsweers.metro.Inject
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 @Inject
 class SaveCategoryUseCase(
@@ -16,7 +16,7 @@ class SaveCategoryUseCase(
     suspend operator fun invoke(
         name: String,
         colorValue: Int,
-        categoryId: UUID?
+        categoryId: Uuid?
     ): SaveCategoryResult {
         return try {
             val category = Category(

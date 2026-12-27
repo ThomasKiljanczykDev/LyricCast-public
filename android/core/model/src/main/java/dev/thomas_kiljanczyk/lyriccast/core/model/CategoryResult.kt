@@ -1,6 +1,6 @@
 package dev.thomas_kiljanczyk.lyriccast.core.model
 
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 sealed class SaveCategoryResult {
     data class Success(val category: Category) : SaveCategoryResult()
@@ -9,6 +9,6 @@ sealed class SaveCategoryResult {
 
 sealed class DeleteCategoriesResult {
     data class Success(val deletedCount: Int) : DeleteCategoriesResult()
-    data class CategoriesInUse(val categoryIds: List<UUID>) : DeleteCategoriesResult()
+    data class CategoriesInUse(val categoryIds: List<Uuid>) : DeleteCategoriesResult()
     data class Error(val message: UiText) : DeleteCategoriesResult()
 }

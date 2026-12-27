@@ -9,6 +9,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.cast.getCastConfiguration
 import dev.thomas_kiljanczyk.lyriccast.core.model.Setlist
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
 import dev.thomas_kiljanczyk.lyriccast.core.model.SongItem
+import dev.thomas_kiljanczyk.lyriccast.core.model.settings.AppSettings
 import dev.thomas_kiljanczyk.lyriccast.core.model.settings.ControlButtonHeightOption
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.playback.PlaybackController
@@ -21,7 +22,6 @@ import dev.thomas_kiljanczyk.lyriccast.core.session.SetlistContent
 import dev.thomas_kiljanczyk.lyriccast.core.session.SetlistSongContent
 import dev.thomas_kiljanczyk.lyriccast.core.session.ShowLyricsContent
 import dev.thomas_kiljanczyk.lyriccast.core.session.decodeOrNull
-import dev.thomas_kiljanczyk.lyriccast.datastore.proto.AppSettings
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow

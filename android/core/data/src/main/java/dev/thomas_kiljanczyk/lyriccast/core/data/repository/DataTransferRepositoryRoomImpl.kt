@@ -1,6 +1,6 @@
 package dev.thomas_kiljanczyk.lyriccast.core.data.repository
 
-import androidx.room.Transaction
+import androidx.room3.Transaction
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
 import dev.thomas_kiljanczyk.lyriccast.core.database.dao.CategoryDao

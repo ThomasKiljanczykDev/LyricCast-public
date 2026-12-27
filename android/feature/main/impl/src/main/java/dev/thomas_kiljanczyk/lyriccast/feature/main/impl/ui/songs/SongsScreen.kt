@@ -30,7 +30,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.ui.state.MutableSongFilterState
 import dev.thomas_kiljanczyk.lyriccast.core.ui.state.SongFilterState
 import dev.thomas_kiljanczyk.lyriccast.core.ui.util.FabListBottomSpacing
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -38,7 +38,7 @@ import kotlinx.collections.immutable.toImmutableList
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SongsScreen(
-    onNavigateToSongControls: (UUID) -> Unit = {},
+    onNavigateToSongControls: (Uuid) -> Unit = {},
     viewModel: SongsScreenViewModel = metroViewModel(
         viewModelStoreOwner = LocalActivity.current!! as ViewModelStoreOwner
     )
@@ -69,7 +69,7 @@ fun SongsScreen(
     onSelectCategory: (CategoryItem?) -> Unit,
     onEnterSelectionMode: () -> Unit,
     onToggleSongSelection: (SongItem) -> Unit,
-    onNavigateToSongControls: (UUID) -> Unit = {}
+    onNavigateToSongControls: (Uuid) -> Unit = {}
 ) {
     val hapticFeedback = LocalHapticFeedback.current
 

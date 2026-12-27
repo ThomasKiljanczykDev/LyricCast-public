@@ -7,7 +7,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.domain.R
 import dev.thomas_kiljanczyk.lyriccast.core.model.DeleteSongsResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.zacsweers.metro.Inject
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.first
 
 @Inject
@@ -20,7 +20,7 @@ class DeleteSongsUseCase(
     }
 
     suspend operator fun invoke(
-        songIds: List<UUID>
+        songIds: List<Uuid>
     ): DeleteSongsResult {
         if (songIds.isEmpty()) {
             return DeleteSongsResult.Success(0)
@@ -43,7 +43,7 @@ class DeleteSongsUseCase(
         }
     }
 
-    private suspend fun checkSongsInUse(songIds: List<UUID>): List<UUID> {
+    private suspend fun checkSongsInUse(songIds: List<Uuid>): List<Uuid> {
         return try {
             val allSetlists = setlistsRepository.getAllSetlists().first()
             val usedSongIds = allSetlists.flatMap { setlist ->

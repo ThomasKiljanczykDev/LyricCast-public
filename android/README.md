@@ -179,8 +179,8 @@ This project consists of:
 * `app` - the application shell: app-level DI wiring, the `NavDisplay` that stitches feature routes
   together, and `MainActivity` (theme, deep-link/file-open intent consumption)
 * `core/*` - foundation and cross-cutting modules with no feature-specific UI, e.g. `common`,
-  `model`, `database` (Room), `data`, `domain`, `data-transfer` (LyricCast/OpenSong format
-  converters), `designsystem`, `ui`, `datastore-proto`, `session`, `nearby`, `cast`, `playback`,
+  `model`, `database` (Room 3), `data`, `domain`, `data-transfer` (LyricCast/OpenSong format
+  converters), `designsystem`, `ui`, `session`, `nearby`, `cast`, `playback`,
   `navigation` (back stack and deep links), `sync` (import plumbing), plus `testing`/`data-test` and the
   `*-test` fixture modules used by the modules above
 * `feature/*/impl` - one module per user-facing feature area (`category`, `main`, `session`,

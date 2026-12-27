@@ -13,7 +13,6 @@ dependencies {
     implementation(projects.core.common)
     implementation(projects.core.session)
     api(projects.core.model)
-    implementation(projects.core.datastoreProto)
 
     implementation(libs.kotlinx.coroutines)
     implementation(libs.kotlinx.serialization.json)

@@ -6,7 +6,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -21,7 +21,7 @@ class SongsRepositoryFakeImpl : SongsRepository {
         return songFlow
     }
 
-    override suspend fun getSong(id: UUID): Song? {
+    override suspend fun getSong(id: Uuid): Song? {
         return songs.firstOrNull { it.id == id }
     }
 
@@ -35,7 +35,7 @@ class SongsRepositoryFakeImpl : SongsRepository {
         songFlow.emit(songs.toList())
     }
 
-    override suspend fun deleteSongs(songIds: Collection<UUID>) {
+    override suspend fun deleteSongs(songIds: Collection<Uuid>) {
         songs.removeIf { it.id in songIds }
         songFlow.emit(songs.toList())
     }

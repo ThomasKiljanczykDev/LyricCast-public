@@ -7,12 +7,12 @@ import androidx.compose.runtime.setValue
 import dev.thomas_kiljanczyk.lyriccast.common.extensions.normalize
 import dev.thomas_kiljanczyk.lyriccast.core.model.CategoryItem
 import dev.thomas_kiljanczyk.lyriccast.core.model.SongItem
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 interface SongFilterState {
     val searchText: String
     val selectedCategory: CategoryItem?
-    val selectedCategoryId: UUID?
+    val selectedCategoryId: Uuid?
     val showOnlySelected: Boolean
     val normalizedSearchText: String
 

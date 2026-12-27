@@ -24,5 +24,5 @@ dependencies {
     testImplementation(projects.core.testing)
     testImplementation(libs.kotlinx.coroutines.test)
     // The client ViewModel builds a SettingsRepository over a test DataStore.
-    testImplementation(libs.androidx.datastore)
+    testImplementation(libs.androidx.datastoreCore)
 }

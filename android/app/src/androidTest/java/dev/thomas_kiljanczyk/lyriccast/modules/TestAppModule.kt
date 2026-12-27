@@ -2,10 +2,9 @@ package dev.thomas_kiljanczyk.lyriccast.modules
 
 import android.content.Context
 import androidx.datastore.core.DataStore
-import androidx.datastore.core.DataStoreFactory
-import androidx.datastore.core.Serializer
-import androidx.datastore.dataStoreFile
-import dev.thomas_kiljanczyk.lyriccast.application.AppSettingsSerializer
+import androidx.datastore.core.okio.OkioSerializer
+import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.AppSettingsSerializer
+import dev.thomas_kiljanczyk.lyriccast.core.data.repository.settings.createSettingsDataStore
 import dev.thomas_kiljanczyk.lyriccast.common.di.ApplicationScope
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
@@ -16,7 +15,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.model.onboarding.CURRENT_ONBOARDING_
 import dev.thomas_kiljanczyk.lyriccast.core.nearby.PayloadTransport
 import dev.thomas_kiljanczyk.lyriccast.core.playback.PlaybackController
 import dev.thomas_kiljanczyk.lyriccast.core.session.SessionMessageCodec
-import dev.thomas_kiljanczyk.lyriccast.datastore.proto.AppSettings
+import dev.thomas_kiljanczyk.lyriccast.core.model.settings.AppSettings
 import dev.thomas_kiljanczyk.lyriccast.di.AppModule
 import dev.thomas_kiljanczyk.lyriccast.shared.misc.PlaybackControllerImpl
 import dev.thomas_kiljanczyk.lyriccast.shared.misc.SlidePresentationBusImpl
@@ -27,6 +26,7 @@ import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import okio.Path.Companion.toPath
 import java.io.File
 
 @BindingContainer
@@ -47,24 +47,19 @@ object TestAppModule {
      */
     var initialOnboardingVersion: Int = CURRENT_ONBOARDING_VERSION
 
-    private val testSerializer = object : Serializer<AppSettings> by AppSettingsSerializer {
+    private val testSerializer = object : OkioSerializer<AppSettings> by AppSettingsSerializer {
         override val defaultValue: AppSettings
-            get() = AppSettingsSerializer.defaultValue.toBuilder()
-                .setOnboardingCompletedVersion(initialOnboardingVersion)
-                .build()
+            get() = AppSettingsSerializer.defaultValue.copy(onboardingCompletedVersion = initialOnboardingVersion)
     }
 
     fun initializeDataStore(appContext: Context): DataStore<AppSettings> {
         dataStoreFile?.delete()
 
         val newDataStoreFile =
-            appContext.dataStoreFile("$TEST_DATASTORE_FILENAME-${UUIDv7.randomUUID()}")
+            appContext.filesDir.resolve("datastore/$TEST_DATASTORE_FILENAME-${UUIDv7.randomUUID()}")
         dataStoreFile = newDataStoreFile
 
-        return DataStoreFactory.create(
-            produceFile = { newDataStoreFile },
-            serializer = testSerializer
-        )
+        return createSettingsDataStore(testSerializer) { newDataStoreFile.absolutePath.toPath() }
     }
 
     fun cleanupDataStore() {

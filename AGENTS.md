@@ -7,7 +7,7 @@ Machine-facing summary for AI coding agents working in this repo.
 **LyricCast** — song-lyrics database + Google Cast presenter for Android. Product overview in
 [`README.md`](README.md).
 
-- `android/` — Kotlin / Jetpack Compose client. Metro, Room, Proto DataStore, Navigation 3
+- `android/` — Kotlin / Jetpack Compose client. Metro, Room 3, DataStore (kotlinx ProtoBuf), Navigation 3
   Compose. `app` + `core/*` + `feature/*`.
 
 ## Commands (`cd android/`)

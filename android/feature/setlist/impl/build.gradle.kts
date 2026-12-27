@@ -17,7 +17,7 @@ dependencies {
     implementation(projects.core.dataTransfer)
     implementation(libs.onboard.tour)
 
-    implementation(libs.androidx.datastore)
+    implementation(libs.androidx.datastoreCore)
     implementation(libs.androidx.compose.activity)
     implementation(libs.androidx.compose.material3.adaptive)
     implementation(libs.google.castFramework)

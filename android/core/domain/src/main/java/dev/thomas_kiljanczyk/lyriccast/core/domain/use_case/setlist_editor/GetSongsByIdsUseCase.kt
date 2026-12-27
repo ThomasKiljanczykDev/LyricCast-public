@@ -4,7 +4,7 @@ import android.util.Log
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.SongsRepository
 import dev.thomas_kiljanczyk.lyriccast.core.model.Song
 import dev.zacsweers.metro.Inject
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 @Inject
 class GetSongsByIdsUseCase(
@@ -14,7 +14,7 @@ class GetSongsByIdsUseCase(
         const val TAG = "GetSongsByIdsUseCase"
     }
 
-    suspend operator fun invoke(songIds: List<UUID>): List<Song> {
+    suspend operator fun invoke(songIds: List<Uuid>): List<Song> {
         return try {
             val songs = songIds.mapNotNull { songId ->
                 val song = songsRepository.getSong(songId)

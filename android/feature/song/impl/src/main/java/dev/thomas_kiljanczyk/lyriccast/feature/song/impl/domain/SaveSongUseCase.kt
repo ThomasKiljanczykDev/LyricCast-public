@@ -14,7 +14,7 @@ import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.R
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.model.SaveSongResult
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_editor.LyricsSection
 import dev.zacsweers.metro.Inject
-import java.util.UUID
+import kotlin.uuid.Uuid
 
 @Inject
 class SaveSongUseCase(
@@ -26,7 +26,7 @@ class SaveSongUseCase(
     }
 
     suspend operator fun invoke(
-        songId: UUID?,
+        songId: Uuid?,
         title: String,
         sections: List<LyricsSection>,
         category: CategoryItem?,

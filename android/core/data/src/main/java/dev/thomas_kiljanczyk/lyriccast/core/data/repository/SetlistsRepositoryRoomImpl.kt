@@ -9,7 +9,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.transform
@@ -40,7 +40,7 @@ internal class SetlistsRepositoryRoomImpl(
             }
     }
 
-    override suspend fun getSetlist(id: UUID): Setlist? {
+    override suspend fun getSetlist(id: Uuid): Setlist? {
         return runCatching {
             withContext(ioDispatcher) {
                 val setlistEntity = setlistDao.getSetlist(id) ?: return@withContext null
@@ -62,7 +62,7 @@ internal class SetlistsRepositoryRoomImpl(
         }
     }
 
-    override suspend fun deleteSetlists(setlistIds: Collection<UUID>) {
+    override suspend fun deleteSetlists(setlistIds: Collection<Uuid>) {
         withContext(ioDispatcher) {
             setlistDao.deleteSetlists(setlistIds)
         }

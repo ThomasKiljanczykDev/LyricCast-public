@@ -7,7 +7,7 @@ import dev.thomas_kiljanczyk.lyriccast.core.domain.R
 import dev.thomas_kiljanczyk.lyriccast.core.model.DeleteCategoriesResult
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.zacsweers.metro.Inject
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.first
 
 @Inject
@@ -16,7 +16,7 @@ class DeleteCategoriesUseCase(
     private val songsRepository: SongsRepository
 ) {
     suspend operator fun invoke(
-        categoryIds: List<UUID>
+        categoryIds: List<Uuid>
     ): DeleteCategoriesResult {
         if (categoryIds.isEmpty()) {
             return DeleteCategoriesResult.Success(0)
@@ -34,7 +34,7 @@ class DeleteCategoriesUseCase(
         }
     }
 
-    private suspend fun checkCategoriesInUse(categoryIds: List<UUID>): List<UUID> {
+    private suspend fun checkCategoriesInUse(categoryIds: List<Uuid>): List<Uuid> {
         return try {
             val allSongs = songsRepository.getAllSongs().first()
             val usedCategoryIds = allSongs.mapNotNull { song -> song.category?.id }.toSet()

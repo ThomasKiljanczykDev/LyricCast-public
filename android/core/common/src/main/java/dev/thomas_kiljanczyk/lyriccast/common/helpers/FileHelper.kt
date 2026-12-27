@@ -1,15 +1,14 @@
 package dev.thomas_kiljanczyk.lyriccast.common.helpers
 
 import android.util.Log
+import dev.thomas_kiljanczyk.lyriccast.common.zip.ZipStreamReader
+import dev.thomas_kiljanczyk.lyriccast.common.zip.ZipStreamWriter
 import java.io.File
+import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
-import net.lingala.zip4j.io.inputstream.ZipInputStream
-import net.lingala.zip4j.io.outputstream.ZipOutputStream
-import net.lingala.zip4j.model.LocalFileHeader
-import net.lingala.zip4j.model.ZipParameters
-import net.lingala.zip4j.model.enums.CompressionLevel
-import net.lingala.zip4j.model.enums.CompressionMethod
+import kotlinx.io.asSink
+import kotlinx.io.asSource
 
 object FileHelper {
     private const val TAG = "FileHelper"
@@ -17,81 +16,53 @@ object FileHelper {
     fun unzip(inputStream: InputStream, targetLocation: String) {
         Log.d(TAG, "Unzipping stream to '$targetLocation'")
 
-        createDirectory(targetLocation)
-        ZipInputStream(inputStream).use { zipInputStream ->
+        val target = File(targetLocation)
+        createDirectory(target)
+        ZipStreamReader(inputStream.asSource()).use { reader ->
             while (true) {
-                val entry: LocalFileHeader = zipInputStream.nextEntry ?: break
-                val filePath = "$targetLocation/${entry.fileName}"
+                val entry = reader.nextEntry() ?: break
+                val file = resolveInside(target, entry.name)
 
                 if (entry.isDirectory) {
-                    createDirectory(filePath)
+                    createDirectory(file)
                 } else {
-                    File(filePath).outputStream().use { it.write(zipInputStream.readBytes()) }
-                    Log.v(TAG, "Unzipped file at $filePath")
+                    file.parentFile?.let(::createDirectory)
+                    file.outputStream().use { reader.copyEntryTo(it.asSink()) }
+                    Log.v(TAG, "Unzipped file at ${file.path}")
                 }
             }
         }
     }
 
+    // Entry names are untrusted.
+    private fun resolveInside(target: File, name: String): File {
+        val file = File(target, name).canonicalFile
+        if (!file.path.startsWith(target.canonicalPath + File.separator)) {
+            throw IOException("ZIP entry '$name' escapes the target directory")
+        }
+        return file
+    }
+
     fun zip(outputStream: OutputStream, sourceLocation: String): Boolean {
         Log.d(TAG, "Zipping files from '$sourceLocation'")
-        createDirectory(sourceLocation)
+        val source = File(sourceLocation)
+        createDirectory(source)
 
-        val fileList = File(sourceLocation).listFiles() ?: return false
+        if (source.listFiles() == null) {
+            return false
+        }
 
-        val zipOut = ZipOutputStream(outputStream)
-        val parameters = ZipParameters()
-        parameters.compressionMethod = CompressionMethod.DEFLATE
-        parameters.compressionLevel = CompressionLevel.NORMAL
-        for (file in fileList) {
-            if (file.isDirectory) {
-                zipDirectory(zipOut, file, parameters)
-            } else {
-                parameters.fileNameInZip = file.name
-                zipOut.putNextEntry(parameters)
-                zipOut.write(file.readBytes())
-                zipOut.closeEntry()
+        ZipStreamWriter(outputStream.asSink()).use { writer ->
+            source.walk().filter { it.isFile }.forEach { file ->
+                writer.putEntry(file.relativeTo(source).invariantSeparatorsPath, file.readBytes())
             }
         }
-        zipOut.close()
         return true
     }
 
-    private fun zipDirectory(
-        outputStream: ZipOutputStream,
-        directory: File,
-        parameters: ZipParameters,
-        outputPath: String = directory.path
-    ) {
-        val fileList = directory.listFiles() ?: return
-        for (file in fileList) {
-            val outputFilePath = "$outputPath/${file.name}"
-            if (file.isDirectory) {
-                zipDirectory(outputStream, file, parameters, outputFilePath)
-                continue
-            }
-
-            parameters.fileNameInZip = outputFilePath
-            outputStream.putNextEntry(parameters)
-            outputStream.write(file.readBytes())
-            outputStream.closeEntry()
-        }
-    }
-
-    private fun createDirectory(path: String?) {
-        if (path.isNullOrBlank()) {
-            return
-        }
-
-        val file = File(path)
-        if (!file.exists()) {
-            if (File(path).mkdirs()) {
-                Log.d(TAG, "'$path' directory creation succeeded")
-            } else {
-                Log.d(TAG, "'$path' directory creation failed")
-            }
-        } else {
-            Log.d(TAG, "'$path' already exists")
+    private fun createDirectory(directory: File) {
+        if (!directory.isDirectory && !directory.mkdirs()) {
+            Log.d(TAG, "'${directory.path}' directory creation failed")
         }
     }
 }

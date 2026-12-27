@@ -14,7 +14,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
@@ -66,7 +66,7 @@ class CategoryManagerViewModel(
         }.toPersistentList()
     }
 
-    fun selectCategory(categoryId: UUID, selected: Boolean) {
+    fun selectCategory(categoryId: Uuid, selected: Boolean) {
         val categoryIndex =
             state.categories.indexOfFirst { categoryItem -> categoryItem.id == categoryId }
         if (categoryIndex == -1) return

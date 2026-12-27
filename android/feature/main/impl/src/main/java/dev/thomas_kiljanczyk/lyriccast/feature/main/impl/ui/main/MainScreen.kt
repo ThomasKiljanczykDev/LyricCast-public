@@ -74,7 +74,7 @@ import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.songs.SongsScreenSta
 import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.ui.songs.SongsScreenViewModel
 import dev.thomas_kiljanczyk.onboard.tour.tourAnchor
 import dev.zacsweers.metrox.viewmodel.metroViewModel
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.launch
 
 enum class MainTab(val titleRes: Int, val icon: ImageVector) {
@@ -93,12 +93,12 @@ private val NAV_BAR_FAB_CLEARANCE = 80.dp
 fun MainScreen(
     activity: ComponentActivity,
     onNavigateToSettings: () -> Unit = {},
-    onNavigateToSongEditor: (UUID?) -> Unit = {},
-    onNavigateToSetlistEditor: (UUID?, List<UUID>?) -> Unit = { _, _ -> },
+    onNavigateToSongEditor: (Uuid?) -> Unit = {},
+    onNavigateToSetlistEditor: (Uuid?, List<Uuid>?) -> Unit = { _, _ -> },
     onNavigateToCategoryManager: () -> Unit = {},
     onNavigateToSessionClient: () -> Unit = {},
-    onNavigateToSongControls: (UUID) -> Unit = {},
-    onNavigateToSetlistControls: (UUID) -> Unit = {},
+    onNavigateToSongControls: (Uuid) -> Unit = {},
+    onNavigateToSetlistControls: (Uuid) -> Unit = {},
     onStartSessionServer: () -> Unit = {},
     viewModel: MainScreenViewModel = metroViewModel()
 ) {
@@ -150,12 +150,12 @@ fun MainScreen(
     onNavigateToSettings: () -> Unit,
     pendingImport: PendingImport? = null,
     onClearPendingImport: () -> Unit = {},
-    onNavigateToSongEditor: (UUID?) -> Unit = {},
-    onNavigateToSetlistEditor: (UUID?, List<UUID>?) -> Unit = { _, _ -> },
+    onNavigateToSongEditor: (Uuid?) -> Unit = {},
+    onNavigateToSetlistEditor: (Uuid?, List<Uuid>?) -> Unit = { _, _ -> },
     onNavigateToCategoryManager: () -> Unit = {},
     onNavigateToSessionClient: () -> Unit = {},
-    onNavigateToSongControls: (UUID) -> Unit = {},
-    onNavigateToSetlistControls: (UUID) -> Unit = {},
+    onNavigateToSongControls: (Uuid) -> Unit = {},
+    onNavigateToSetlistControls: (Uuid) -> Unit = {},
     // This module never invokes another feature module's screens/navigation directly: the caller
     // (the app-level NavHost) decides what "start a session as server" actually navigates to.
     onStartSessionServer: () -> Unit = {},

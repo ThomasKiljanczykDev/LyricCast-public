@@ -11,7 +11,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metrox.viewmodel.ViewModelKey
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.StateFlow
 
 @Inject
@@ -33,7 +33,7 @@ class SetlistControlsViewModel(
         playbackController.unbind(castContext)
     }
 
-    suspend fun loadSetlist(setlistId: UUID) {
+    suspend fun loadSetlist(setlistId: Uuid) {
         val setlist = setlistsRepository.getSetlist(setlistId)!!
         playbackController.loadSetlist(setlist)
     }

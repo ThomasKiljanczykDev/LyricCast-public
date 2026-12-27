@@ -5,7 +5,7 @@ import androidx.navigation3.runtime.NavKey
 import dev.thomas_kiljanczyk.lyriccast.core.navigation.uriDeepLink
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.setlist_controls.SetlistControlsScreen
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.setlist_editor.SetlistEditorScreen
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -43,8 +43,8 @@ fun EntryProviderScope<NavKey>.setlistEditorEntry(
     onNavigateBack: () -> Unit,
 ) {
     entry<SetlistEditorRoute> { route ->
-        val setlistId = route.setlistId?.let { UUID.fromString(it) }
-        val presentation = route.presentation?.map { UUID.fromString(it) }
+        val setlistId = route.setlistId?.let { Uuid.parse(it) }
+        val presentation = route.presentation?.map { Uuid.parse(it) }
 
         SetlistEditorScreen(
             setlistId = setlistId,
@@ -59,7 +59,7 @@ fun EntryProviderScope<NavKey>.setlistControlsEntry(
     onNavigateToSettings: () -> Unit,
 ) {
     entry<SetlistControlsRoute> { route ->
-        val setlistId = UUID.fromString(route.setlistId)
+        val setlistId = Uuid.parse(route.setlistId)
 
         SetlistControlsScreen(
             setlistId = setlistId,

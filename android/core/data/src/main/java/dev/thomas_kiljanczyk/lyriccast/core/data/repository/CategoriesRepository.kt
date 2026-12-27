@@ -1,7 +1,7 @@
 package dev.thomas_kiljanczyk.lyriccast.core.data.repository
 
 import dev.thomas_kiljanczyk.lyriccast.core.model.Category
-import java.util.UUID
+import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.Flow
 
 interface CategoriesRepository {
@@ -10,5 +10,5 @@ interface CategoriesRepository {
 
     suspend fun upsertCategory(category: Category)
 
-    suspend fun deleteCategories(categoryIds: Collection<UUID>)
+    suspend fun deleteCategories(categoryIds: Collection<Uuid>)
 }
