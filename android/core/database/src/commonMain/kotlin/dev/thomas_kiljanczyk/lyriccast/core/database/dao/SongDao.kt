@@ -2,11 +2,10 @@ package dev.thomas_kiljanczyk.lyriccast.core.database.dao
 
 import androidx.room3.Dao
 import androidx.room3.Delete
-import androidx.room3.Insert
-import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Transaction
 import androidx.room3.Update
+import androidx.room3.Upsert
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.LyricsSectionEntity
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.SongEntity
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.SongWithLyricsAndCategory
@@ -26,16 +25,16 @@ interface SongDao {
     @Query("SELECT * FROM songs WHERE id = :id")
     suspend fun getSong(id: Uuid): SongWithLyricsAndCategory?
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertSong(song: SongEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertSongs(songs: List<SongEntity>)
 
     @Update
     suspend fun updateSong(song: SongEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertLyricsSections(sections: List<LyricsSectionEntity>)
 
     @Query("DELETE FROM lyrics_sections WHERE songId = :songId")

@@ -1,11 +1,12 @@
 package dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.navigation
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import dev.thomas_kiljanczyk.lyriccast.common.extensions.toUuidOrNull
 import dev.thomas_kiljanczyk.lyriccast.core.navigation.uriDeepLink
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.setlist_controls.SetlistControlsScreen
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.ui.setlist_editor.SetlistEditorScreen
-import kotlin.uuid.Uuid
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -43,8 +44,8 @@ fun EntryProviderScope<NavKey>.setlistEditorEntry(
     onNavigateBack: () -> Unit,
 ) {
     entry<SetlistEditorRoute> { route ->
-        val setlistId = route.setlistId?.let { Uuid.parse(it) }
-        val presentation = route.presentation?.map { Uuid.parse(it) }
+        val setlistId = route.setlistId?.toUuidOrNull()
+        val presentation = route.presentation?.mapNotNull { it.toUuidOrNull() }
 
         SetlistEditorScreen(
             setlistId = setlistId,
@@ -57,9 +58,15 @@ fun EntryProviderScope<NavKey>.setlistEditorEntry(
 fun EntryProviderScope<NavKey>.setlistControlsEntry(
     onNavigateUp: () -> Unit,
     onNavigateToSettings: () -> Unit,
+    onInvalidSetlistId: () -> Unit,
 ) {
     entry<SetlistControlsRoute> { route ->
-        val setlistId = Uuid.parse(route.setlistId)
+        // Deep links can carry any string.
+        val setlistId = route.setlistId.toUuidOrNull()
+        if (setlistId == null) {
+            LaunchedEffect(Unit) { onInvalidSetlistId() }
+            return@entry
+        }
 
         SetlistControlsScreen(
             setlistId = setlistId,

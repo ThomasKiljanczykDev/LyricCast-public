@@ -7,6 +7,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import dev.thomas_kiljanczyk.lyriccast.core.navigation.Navigator
 import dev.thomas_kiljanczyk.lyriccast.feature.category.impl.navigation.CategoryManagerRoute
+import dev.thomas_kiljanczyk.lyriccast.feature.main.impl.navigation.MainRoute
 import dev.thomas_kiljanczyk.lyriccast.feature.session.impl.navigation.SessionClientRoute
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.navigation.SetlistControlsRoute
 import dev.thomas_kiljanczyk.lyriccast.feature.setlist.impl.navigation.SetlistEditorRoute
@@ -58,5 +59,9 @@ class LyricCastAppState(
 
     fun navigateToSetlistControls(setlistId: Uuid) {
         navigator.push(SetlistControlsRoute(setlistId = setlistId.toString()))
+    }
+
+    fun returnToMain() {
+        navigator.replaceAll(listOf(MainRoute))
     }
 }

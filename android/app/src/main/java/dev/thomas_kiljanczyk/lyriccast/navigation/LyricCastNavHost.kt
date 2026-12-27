@@ -99,12 +99,14 @@ fun LyricCastNavHost(
             songEditorEntry(onNavigateUp = onNavigateUp)
             songControlsEntry(
                 onNavigateUp = onNavigateUp,
-                onNavigateToSettings = appState::navigateToSettings
+                onNavigateToSettings = appState::navigateToSettings,
+                onInvalidSongId = appState::returnToMain
             )
             setlistEditorEntry(onNavigateBack = onNavigateUp)
             setlistControlsEntry(
                 onNavigateUp = onNavigateUp,
-                onNavigateToSettings = appState::navigateToSettings
+                onNavigateToSettings = appState::navigateToSettings,
+                onInvalidSetlistId = appState::returnToMain
             )
             categoryManagerEntry(onNavigateUp = onNavigateUp)
             sessionClientEntry(onNavigateUp = onNavigateUp)
