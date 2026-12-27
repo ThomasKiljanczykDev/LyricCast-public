@@ -1,11 +1,12 @@
 package dev.thomas_kiljanczyk.lyriccast.feature.song.impl.navigation
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import dev.thomas_kiljanczyk.lyriccast.common.extensions.toUuidOrNull
 import dev.thomas_kiljanczyk.lyriccast.core.navigation.uriDeepLink
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_controls.SongControlsScreen
 import dev.thomas_kiljanczyk.lyriccast.feature.song.impl.ui.song_editor.SongEditorScreen
-import kotlin.uuid.Uuid
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -40,7 +41,7 @@ fun EntryProviderScope<NavKey>.songEditorEntry(
     onNavigateUp: () -> Unit,
 ) {
     entry<SongEditorRoute> { route ->
-        val songId = route.songId?.let { Uuid.parse(it) }
+        val songId = route.songId?.toUuidOrNull()
 
         SongEditorScreen(
             songId = songId,
@@ -52,9 +53,15 @@ fun EntryProviderScope<NavKey>.songEditorEntry(
 fun EntryProviderScope<NavKey>.songControlsEntry(
     onNavigateUp: () -> Unit,
     onNavigateToSettings: () -> Unit,
+    onInvalidSongId: () -> Unit,
 ) {
     entry<SongControlsRoute> { route ->
-        val songId = Uuid.parse(route.songId)
+        // Deep links can carry any string.
+        val songId = route.songId.toUuidOrNull()
+        if (songId == null) {
+            LaunchedEffect(Unit) { onInvalidSongId() }
+            return@entry
+        }
 
         SongControlsScreen(
             songId = songId,

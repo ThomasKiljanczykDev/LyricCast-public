@@ -104,28 +104,46 @@ class DatabaseBehaviourTest {
         assertThat(database.songDao().getSong(song.id)!!.song.categoryId).isNull()
     }
 
-    // REPLACE deletes the old row, so foreign key actions run on every upsert of an existing row.
     @Test
-    fun replacingACategoryClearsItFromItsSongs() = runBlocking {
+    fun savingAnExistingCategoryKeepsItOnItsSongs(): Unit = runBlocking {
         database.categoryDao().upsertCategory(category)
         val song = song("A", category)
         database.songDao().insertSong(song)
+        val renamed = category.copy(name = "Renamed")
 
-        database.categoryDao().upsertCategory(category.copy(name = "Renamed"))
+        database.categoryDao().upsertCategory(renamed)
+        database.categoryDao().upsertCategories(listOf(renamed))
 
-        assertThat(database.songDao().getSong(song.id)!!.song.categoryId).isNull()
+        assertThat(database.songDao().getSong(song.id)!!.category).isEqualTo(renamed)
     }
 
     @Test
-    fun replacingASongRemovesItFromSetlists() = runBlocking {
+    fun savingAnExistingSongKeepsItInSetlists(): Unit = runBlocking {
         val song = song("A")
         database.songDao().insertSong(song)
         val setlist = SetlistEntity(UUIDv7.randomUUID(), "Sunday")
         database.setlistDao().upsertSetlistWithSongs(setlist, listOf(song.id))
 
         database.songDao().upsertSongWithLyrics(song.copy(title = "B"), emptyList())
+        database.songDao().upsertSongsWithLyrics(mapOf(song.copy(title = "C") to emptyList()))
 
-        assertThat(database.setlistDao().getSetlistSongs(setlist.id)).isEmpty()
+        assertThat(database.setlistDao().getSongsForSetlist(setlist.id).map { it.song.title })
+            .containsExactly("C")
+    }
+
+    @Test
+    fun savingAnExistingSetlistReplacesItsNameAndSongs(): Unit = runBlocking {
+        val first = song("A")
+        val second = song("B")
+        database.songDao().insertSongs(listOf(first, second))
+        val setlist = SetlistEntity(UUIDv7.randomUUID(), "Sunday")
+        database.setlistDao().upsertSetlistWithSongs(setlist, listOf(first.id))
+
+        database.setlistDao().upsertSetlistsWithSongs(mapOf(setlist.copy(name = "Monday") to listOf(second.id)))
+
+        assertThat(database.setlistDao().getSetlist(setlist.id)!!.name).isEqualTo("Monday")
+        assertThat(database.setlistDao().getSongsForSetlist(setlist.id).map { it.song.title })
+            .containsExactly("B")
     }
 
     @Test

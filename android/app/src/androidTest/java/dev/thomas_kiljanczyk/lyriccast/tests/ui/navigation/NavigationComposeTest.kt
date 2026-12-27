@@ -135,6 +135,34 @@ class NavigationComposeTest {
     }
 
     @Test
+    fun malformedSongControlsLinkReturnsToMain() {
+        launch("song/controls/not-a-uuid")
+
+        waitForMain()
+    }
+
+    @Test
+    fun malformedSetlistControlsLinkReturnsToMain() {
+        launch("setlist/controls/not-a-uuid")
+
+        waitForMain()
+    }
+
+    @Test
+    fun malformedSongEditorLinkOpensAnEmptyEditor() {
+        launch("song/editor?songId=not-a-uuid")
+
+        waitForText("Song editor")
+    }
+
+    @Test
+    fun malformedSetlistEditorLinkOpensAnEmptyEditor() {
+        launch("setlist/editor?setlistId=not-a-uuid")
+
+        waitForText("Setlist Editor")
+    }
+
+    @Test
     fun upReturnsToMain() {
         launch()
         openSongEditor()

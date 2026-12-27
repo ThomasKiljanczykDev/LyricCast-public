@@ -2,10 +2,9 @@ package dev.thomas_kiljanczyk.lyriccast.core.database.dao
 
 import androidx.room3.Dao
 import androidx.room3.Delete
-import androidx.room3.Insert
-import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
 import androidx.room3.Transaction
+import androidx.room3.Upsert
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.SetlistEntity
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.SetlistSongCrossRef
 import dev.thomas_kiljanczyk.lyriccast.core.database.model.SongWithLyricsAndCategory
@@ -37,13 +36,13 @@ interface SetlistDao {
     )
     suspend fun getSongsForSetlist(setlistId: Uuid): List<SongWithLyricsAndCategory>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertSetlist(setlist: SetlistEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertSetlists(setlists: List<SetlistEntity>)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertSetlistSongs(crossRefs: List<SetlistSongCrossRef>)
 
     @Query("DELETE FROM setlist_songs WHERE setlistId = :setlistId")
