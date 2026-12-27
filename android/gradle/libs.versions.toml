@@ -59,6 +59,7 @@ foundationLayout = "1.13.1"
 composeScreenshot = "0.0.1-alpha16"
 
 [libraries]
+androidx-annotation = { module = "androidx.annotation:annotation", version = "1.11.0" }
 metrox-viewmodel = { module = "dev.zacsweers.metro:metrox-viewmodel", version.ref = "metro" }
 metrox-viewmodel-compose = { module = "dev.zacsweers.metro:metrox-viewmodel-compose", version.ref = "metro" }
 # Build-logic plugins

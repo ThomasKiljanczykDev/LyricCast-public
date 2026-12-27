@@ -6,6 +6,7 @@ import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
 import dev.thomas_kiljanczyk.lyriccast.common.helpers.FileHelper
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DataTransferRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DatabaseTransferData
+import dev.thomas_kiljanczyk.lyriccast.core.data.repository.messageRes
 import dev.thomas_kiljanczyk.lyriccast.core.model.ImportOptions
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.datatransfer.enums.ImportFormat
@@ -68,7 +69,7 @@ class ImportDataUseCase(
         val transferData: DatabaseTransferData =
             getImportData(cacheDir, inputStream) ?: return null
         return dataTransferRepository.importData(transferData, importOptions)
-            .map { UiText.StringResource(it) }
+            .map { UiText.StringResource(it.messageRes) }
     }
 
     private suspend fun importOpenSong(
@@ -90,7 +91,7 @@ class ImportDataUseCase(
         } ?: return null
 
         return dataTransferRepository.importSongs(importedSongs, importOptions)
-            .map { UiText.StringResource(it) }
+            .map { UiText.StringResource(it.messageRes) }
     }
 
     private suspend fun getImportData(

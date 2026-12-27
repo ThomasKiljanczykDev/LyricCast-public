@@ -2,6 +2,7 @@ package dev.thomas_kiljanczyk.lyriccast.core.sync.use_case
 
 import android.util.Log
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DataTransferRepository
+import dev.thomas_kiljanczyk.lyriccast.core.data.repository.messageRes
 import dev.thomas_kiljanczyk.lyriccast.core.model.ImportOptions
 import dev.thomas_kiljanczyk.lyriccast.core.model.UiText
 import dev.thomas_kiljanczyk.lyriccast.core.sync.GmsSyncMessage
@@ -57,7 +58,7 @@ class ReceiveDataViaNearbyUseCase(
             )
 
             dataTransferRepository.importData(transferData, importOptions).collect { messageId ->
-                emit(UiText.StringResource(messageId))
+                emit(UiText.StringResource(messageId.messageRes))
             }
 
             emit(UiText.StringResource(R.string.sync_import_successful))
