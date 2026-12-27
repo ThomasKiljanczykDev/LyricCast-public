@@ -1,5 +1,9 @@
 import com.android.build.api.dsl.LibraryExtension
+import dev.thomas_kiljanczyk.lyriccast.buildlogic.applyLintPolicy
+import dev.thomas_kiljanczyk.lyriccast.buildlogic.configureAndroid
+import dev.thomas_kiljanczyk.lyriccast.buildlogic.configureDesugaring
 import dev.thomas_kiljanczyk.lyriccast.buildlogic.configureDetekt
+import dev.thomas_kiljanczyk.lyriccast.buildlogic.library
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.tasks.testing.Test
@@ -10,20 +14,12 @@ import org.gradle.kotlin.dsl.withType
 class AndroidLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-            with(pluginManager) {
-                apply("com.android.library")
-            }
-
+            pluginManager.apply("com.android.library")
             configureDetekt()
 
             extensions.configure<LibraryExtension> {
-                compileSdk {
-                    version = release(37) { minorApiLevel = 1 }
-                }
-
-                defaultConfig {
-                    minSdk = 29
-                }
+                configureAndroid()
+                lint { applyLintPolicy() }
 
                 buildTypes {
                     release {
@@ -31,23 +27,6 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                             getDefaultProguardFile("proguard-android-optimize.txt"),
                             "proguard-rules.pro"
                         )
-
-                        ndk {
-                            debugSymbolLevel = "FULL"
-                        }
-                    }
-                }
-
-                compileOptions {
-                    sourceCompatibility = org.gradle.api.JavaVersion.VERSION_17
-                    targetCompatibility = org.gradle.api.JavaVersion.VERSION_17
-                    isCoreLibraryDesugaringEnabled = true
-                }
-
-                testOptions {
-                    unitTests {
-                        isIncludeAndroidResources = true
-                        isReturnDefaultValues = true
                     }
                 }
             }
@@ -56,17 +35,15 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 failOnNoDiscoveredTests.set(false)
             }
 
+            configureDesugaring()
+
             // Material 3 dynamic colors need AppCompat resources at test time
-            val libs =
-                extensions.getByType(org.gradle.api.artifacts.VersionCatalogsExtension::class.java)
-                    .named("libs")
             dependencies {
-                add("coreLibraryDesugaring", libs.findLibrary("android-desugarJdkLibs").get())
-                add("testImplementation", libs.findLibrary("android-material").get())
-                add("testImplementation", libs.findLibrary("androidx-appcompat").get())
-                add("androidTestImplementation", libs.findLibrary("android-material").get())
-                add("androidTestImplementation", libs.findLibrary("androidx-appcompat").get())
-                add("androidTestImplementation", libs.findLibrary("androidx-test-runner").get())
+                "testImplementation"(library("android-material"))
+                "testImplementation"(library("androidx-appcompat"))
+                "androidTestImplementation"(library("android-material"))
+                "androidTestImplementation"(library("androidx-appcompat"))
+                "androidTestImplementation"(library("androidx-test-runner"))
             }
         }
     }

@@ -4,12 +4,7 @@ plugins {
 }
 
 android {
-    defaultConfig {
-        minSdk = 27
-    }
-
     namespace = "dev.thomas_kiljanczyk.lyriccast.core.model"
-    testOptions.unitTests.isIncludeAndroidResources = true
 }
 
 dependencies {
