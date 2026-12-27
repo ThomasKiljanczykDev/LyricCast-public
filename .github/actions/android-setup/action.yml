@@ -21,7 +21,7 @@ runs:
 
     - name: Write google-services.json stub
       shell: bash
-      working-directory: android/app
+      working-directory: app
       run: |
         cat > google-services.json <<'JSON'
         {

@@ -11,7 +11,19 @@ on:
     branches:
       - main
     paths:
-      - 'android/**'
+      - 'app/**'
+      - 'baselineprofile/**'
+      - 'build-logic/**'
+      - 'config/**'
+      - 'core/**'
+      - 'feature/**'
+      - 'gradle/**'
+      - 'tools/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - 'lint.xml'
       - '.github/workflows/ci-android.yml'
       - '.github/actions/android-setup/**'
       - '.github/actions/free-disk-space/**'
@@ -23,10 +35,6 @@ permissions:
 concurrency:
   group: ci-android-${{ github.ref }}
   cancel-in-progress: true
-
-defaults:
-  run:
-    working-directory: android
 
 jobs:
   changes:
@@ -44,7 +52,19 @@ jobs:
         with:
           filters: |
             android:
-              - 'android/**'
+              - 'app/**'
+              - 'baselineprofile/**'
+              - 'build-logic/**'
+              - 'config/**'
+              - 'core/**'
+              - 'feature/**'
+              - 'gradle/**'
+              - 'tools/**'
+              - '*.gradle.kts'
+              - 'gradle.properties'
+              - 'gradlew'
+              - 'gradlew.bat'
+              - 'lint.xml'
               - '.github/workflows/ci-android.yml'
               - '.github/actions/android-setup/**'
               - '.github/actions/free-disk-space/**'
@@ -77,7 +97,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: detekt-reports
-          path: 'android/**/build/reports/detekt/'
+          path: '**/build/reports/detekt/'
           if-no-files-found: ignore
 
   assemble:
@@ -109,7 +129,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: unit-test-reports
-          path: 'android/**/build/reports/tests/'
+          path: '**/build/reports/tests/'
           if-no-files-found: ignore
 
   instrumented-tests:
@@ -180,7 +200,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: instrumented-test-reports-${{ matrix.label }}
-          path: 'android/**/build/reports/androidTests/'
+          path: '**/build/reports/androidTests/'
           if-no-files-found: ignore
 
   # The required status check. Downstream jobs skip when lint/detekt skip; skipped counts as passed.
@@ -192,8 +212,6 @@ jobs:
     steps:
       - name: Fail if any job failed or was cancelled
         if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
-        # No checkout here, so the workflow's default `android` directory does not exist.
-        working-directory: .
         run: |
           echo "::error::Job results: ${{ join(needs.*.result, ', ') }}"
           exit 1
