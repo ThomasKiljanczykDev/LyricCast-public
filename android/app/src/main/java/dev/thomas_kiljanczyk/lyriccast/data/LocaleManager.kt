@@ -11,6 +11,7 @@ import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.LanguageOpti
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.LocaleManager as LocaleManagerInterface
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.SettingsConstants
 import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.SupportedLanguages
+import dev.thomas_kiljanczyk.lyriccast.feature.settings.impl.domain.toLocaleListCompat
 import dev.thomas_kiljanczyk.lyriccast.shared.misc.allowingThreadDiskReads
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject

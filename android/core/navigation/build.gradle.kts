@@ -1,15 +1,18 @@
 plugins {
-    alias(libs.plugins.lyriccast.android.library)
+    alias(libs.plugins.lyriccast.kmp.library)
 }
 
-android {
-    namespace = "dev.thomas_kiljanczyk.lyriccast.core.navigation"
-}
-
-dependencies {
-    api(libs.androidx.navigation3.runtime)
-    api(libs.kotlinx.serialization.json)
-
-    testImplementation(libs.junit)
-    testImplementation(libs.google.truth)
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            api(libs.androidx.navigation3.runtime)
+            api(libs.kotlinx.serialization.json)
+        }
+        listOf("androidHostTest", "jvmTest").forEach {
+            getByName(it).dependencies {
+                implementation(libs.junit)
+                implementation(libs.google.truth)
+            }
+        }
+    }
 }

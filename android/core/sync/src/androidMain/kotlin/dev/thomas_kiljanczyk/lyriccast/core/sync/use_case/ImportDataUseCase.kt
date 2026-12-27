@@ -1,9 +1,9 @@
 package dev.thomas_kiljanczyk.lyriccast.core.sync.use_case
 
-import android.util.Log
 import dev.thomas_kiljanczyk.lyriccast.common.di.Dispatcher
 import dev.thomas_kiljanczyk.lyriccast.common.di.LyricCastDispatchers
 import dev.thomas_kiljanczyk.lyriccast.common.helpers.FileHelper
+import dev.thomas_kiljanczyk.lyriccast.common.helpers.logError
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DataTransferRepository
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.DatabaseTransferData
 import dev.thomas_kiljanczyk.lyriccast.core.data.repository.messageRes
@@ -86,7 +86,7 @@ class ImportDataUseCase(
         } catch (exception: CancellationException) {
             throw exception
         } catch (exception: Exception) {
-            Log.e(TAG, "Error while importing songs", exception)
+            logError(TAG, "Error while importing songs", exception)
             null
         } ?: return null
 
@@ -129,7 +129,7 @@ class ImportDataUseCase(
         } catch (exception: CancellationException) {
             throw exception
         } catch (exception: Exception) {
-            Log.e(TAG, "Error while importing data", exception)
+            logError(TAG, "Error while importing data", exception)
             null
         } finally {
             importDir.deleteRecursively()

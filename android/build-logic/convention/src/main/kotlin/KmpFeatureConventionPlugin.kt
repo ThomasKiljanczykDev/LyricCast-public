@@ -15,7 +15,9 @@ class KmpFeatureConventionPlugin : Plugin<Project> {
 
             extensions.configure<KotlinMultiplatformExtension> {
                 sourceSets.getByName("commonMain").dependencies {
+                    implementation(project(":core:common"))
                     implementation(project(":core:designsystem"))
+                    implementation(project(":core:navigation"))
                     implementation(project(":core:ui"))
 
                     implementation(library("compose-material-iconsExtended"))
@@ -24,10 +26,8 @@ class KmpFeatureConventionPlugin : Plugin<Project> {
                     implementation(library("jetbrains-lifecycle-runtime-compose"))
                     implementation(library("metrox-viewmodel"))
                     implementation(library("metrox-viewmodel-compose"))
+                    implementation(library("androidx-navigation3-runtime"))
                     implementation(library("kotlinx-serialization-json"))
-                }
-                sourceSets.getByName("androidMain").dependencies {
-                    implementation(project(":core:navigation"))
                 }
             }
         }

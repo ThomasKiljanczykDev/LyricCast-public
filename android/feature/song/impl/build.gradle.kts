@@ -6,7 +6,7 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(projects.core.common)
+            implementation(projects.core.cast)
             implementation(projects.core.model)
             implementation(projects.core.data)
             implementation(projects.core.domain)
@@ -15,7 +15,6 @@ kotlin {
             implementation(libs.compose.material3.adaptive)
         }
         androidMain.dependencies {
-            implementation(projects.core.cast)
             implementation(libs.google.castFramework)
         }
     }
