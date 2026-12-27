@@ -17,6 +17,11 @@ kotlin {
             implementation(libs.compose.material3.adaptive)
             implementation(libs.reorderable)
         }
+        getByName("androidHostTest").dependencies {
+            implementation(projects.core.dataTest)
+            implementation(libs.junit)
+            implementation(libs.google.truth)
+        }
         androidMain.dependencies {
             implementation(libs.androidx.compose.activity)
             implementation(libs.google.castFramework)
